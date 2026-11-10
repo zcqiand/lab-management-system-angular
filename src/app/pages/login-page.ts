@@ -1,7 +1,7 @@
 // LoginPage — M01.F05.I03（SSO OAuth 2.0 授权码流）纯 orchestrator，镜像 nextjs /login。
 // 移植自 lab-management-system-react/src/pages/LoginPage.tsx（REQ-2026-031）。
 //
-// 对齐 nextjs 模型（2026-08-19 OAuth 2.0 收口）：登录全部委托 saas 身份平台走
+// 对齐 nextjs 模型（2026-08-19 OAuth 2.0 收口）：登录全部委托 SaaS 多租户多应用身份平台走
 // OAuth 2.0 授权码模式（RFC 6749），lab 后端 confidential client（持 client_secret）。
 // 两分支：
 //   1. URL 带 ?code=&state=（saas 已授权）→ 验 state（防 CSRF）→ POST /api/auth/sso/callback
@@ -222,7 +222,9 @@ export class LoginPageComponent {
     }
 
     // 阶段 2：无回调参数 → 调 authorize 让 saas 跳过来
-    this.status.set(`未登录，正在跳 saas 身份平台（backend=${this.apiMode}）…`);
+    this.status.set(
+      `未登录，正在跳 SaaS 多租户多应用身份平台（backend=${this.apiMode}）…`,
+    );
     // from 存 sessionStorage 随 state 走（redirect_uri 保持裸 /login 精确匹配白名单）
     if (from) sessionStorage.setItem(SSO_FROM_STORAGE_KEY, from);
     // 幂等：effect 多次跑时复用已存的 csrfState，避免用不同 state 覆盖

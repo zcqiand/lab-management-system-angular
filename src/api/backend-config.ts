@@ -87,7 +87,7 @@ export function getApiMode(): string {
   return getActiveBackend().mode;
 }
 
-/** saas 身份平台展示地址（SSO 跳板说明行用；真跳转走 lab 后端 authorize 端点） */
+/** SaaS 多租户多应用身份平台展示地址（SSO 跳板说明行用；真跳转走 lab 后端 authorize 端点） */
 export function getSaasBaseUrl(): string {
   return IS_PROD_BUILD() ? "https://saas-nextjs.xiangru.uk" : "http://localhost:5101";
 }
