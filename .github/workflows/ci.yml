@@ -1,0 +1,217 @@
+name: ci
+
+# lab-management-system-angular (Angular SPA)
+# 推送链:
+# - branch push(master/main)→ 只跑 test(对齐门禁 L1-L4,stack.json 同形状)
+# - tag push(v<X>.<Y>.<Z>-<YYYYMMDD>) → test + docker build & push + VPS 部署
+# 镜像名/SSH 路径/部署脚本用 ${{ github.event.repository.name }} 避免跨仓劫持。
+#
+# 2026-12-07 进 deploy 链（人裁 2026-12-06，saas-angular 先例 + lab-react 真链路基座）：
+# L4 真链路起真 lab-nextjs :5201 + lab-rules :5214（global-setup 复用已健康进程）。
+on:
+  push:
+    branches: [main, master]
+    tags:
+      - "v*"
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # L4 真链路（vue/react/angular 同款基座）：ng test(unit-test builder=vitest+jsdom)
+    # 经 tests/global-setup.ts 起真 lab-nextjs :5201 + rules :5214，需要 ephemeral PG
+    # （服务容器，凭据随容器销毁，非真实 secret）。scratch DB = lab_p2_test
+    # （不碰 lab_dev/lab_test，与 lab-react CI 命名一致但 service container 隔离）。
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lab_p2_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # 真化基座用 DB（migrate + seed + nextjs dev 同一连接串，job 级注入全局生效；
+      # global-setup 库身份探针比对 :5201 目标库与此值，同源才放行。
+      # DATABASE_URL 只认 process.env，禁 .env.local 回落——global-setup T10-R1①）
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lab_p2_test
+      # JWT 铸造（tests/global-setup.ts）+ nextjs :5201 / rules :5214 验签：
+      # CI 域自洽值（>=32 bytes），只在本 job 的 globalSetup 与 sibling 进程间
+      # 保持一致，非部署 secret。TTL 两键是家族契约值（requireKey 缺即 throw，
+      # ADR-0019 fail-fast——saas-react L4 假红教训，见 lab-react ci.yml 同注）。
+      LAB_JWT_SECRET: ci-lab-jwt-secret-phase2-0123456789abcdef
+      LAB_JWT_ISSUER: lab-management-system
+      LAB_JWT_TTL_SECONDS: "3600"
+      LAB_JWT_REFRESH_TTL_SECONDS: "604800"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          registry-url: https://registry.npmmirror.com/
+      - name: Checkout shared sibling
+        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-shared.git ../lab-management-system-shared
+      # msw sibling 仅为 nextjs sibling 的 file: 依赖 @lab/management-system-msw
+      # 提供目录（部分路由仍吃 fixtures 形状层）；本仓测试不引 msw 源码
+      - name: Checkout msw sibling
+        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-msw.git ../lab-management-system-msw
+      # nextjs sibling（真化基座起真服务）；其 file: 依赖 @lab/management-system-msw
+      # 指向已 clone 的 msw sibling
+      - name: Checkout nextjs sibling
+        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-nextjs.git ../lab-management-system-nextjs
+      - name: Install nextjs sibling dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: ../lab-management-system-nextjs
+      - name: gen:shared (nextjs sibling)
+        run: npm run gen:shared
+        working-directory: ../lab-management-system-nextjs
+      # rules sibling（global-setup 2.5 步 :5214 活体是测试前置，CI 无 rules 兄弟仓
+      # → 自拉起 spawn ENOENT，lab-react v0.3.10 起未真上线同坑）
+      - name: Checkout rules sibling
+        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-rules.git ../lab-management-system-rules
+      - name: Install rules sibling dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: ../lab-management-system-rules
+      # 本仓无 gen:shared（orval 生成物已提交进 src/api/endpoints）——angular 骨架
+      # 与 vue/react 的差异，缺这步是故意的。
+      - name: Install dependencies
+        run: npm ci
+      # 真化基座前置：schema 迁移 + 种子灌库（upsert 幂等，对 lab_p2_test）。
+      # seed-db.mjs require pg（dependencies），migrate-db.mjs 走 drizzle-kit
+      # （devDependencies）——不能 --omit=dev，这里必须全量装。
+      - name: Install shared sibling dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: ../lab-management-system-shared
+      - name: Migrate DB
+        run: node scripts/migrate-db.mjs
+        working-directory: ../lab-management-system-shared
+        # drizzle.config.ts 强制读 PG_* 五件套(即便 DATABASE_URL 已设)—— 显式注入
+        env:
+          PG_HOST: localhost
+          PG_PORT: "5432"
+          PG_USER: postgres
+          PG_PASSWORD: postgres
+          PG_DATABASE: lab_p2_test
+      - name: Seed DB
+        run: node scripts/seed-db.mjs
+        working-directory: ../lab-management-system-shared
+      # global-setup 会复用已健康服务：CI 里没有现成的，这里先拉起并探活，
+      # 失败时倒日志便于排障
+      - name: Start nextjs :5201
+        working-directory: ../lab-management-system-nextjs
+        run: |
+          nohup npm run dev > /tmp/nextjs-dev.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5201/api/health | grep -q '"ok":true'; then
+              echo "nextjs :5201 healthy"; exit 0
+            fi
+            sleep 2
+          done
+          echo "nextjs :5201 探活超时"; tail -50 /tmp/nextjs-dev.log; exit 1
+      # 路由预热（廉价保险，vue 0ff5ddf / saas-angular 首航同族根因）：CI 冷机
+      # dev server 懒编译，首个命中路由的请求吃冷编译 404 → 组件错误态（真化
+      # L4 连红在册）。L4 前把全部 GET 路由打一遍（无 Bearer 401 即达目的——
+      # 编译发生在 handler 执行前）。
+      - name: Warm dev routes (cold-compile ahead of L4)
+        working-directory: ../lab-management-system-nextjs
+        run: |
+          routes=$(grep -rlE "export (async function|const) GET" src/app/api --include=route.ts \
+            | sed -e 's|^src/app/api||' -e 's|/route\.ts$||' | grep -v '\[' )
+          for r in $routes; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:5201/api$r")
+            echo "warm /api$r -> $code"
+          done
+      # rules :5214 活体（global-setup 2.5/5 会复用已健康进程）。DATABASE_URL/
+      # LAB_JWT_* 全部继承 job 级 env——global-setup 铸 token 与 rules 验签同值
+      # by construction；此处只补 rules boot 必需的其余键（CORS boot requireEnv；
+      # saas 五键 lazy，给 dev 值防 lazy requireEnv 炸）。
+      - name: Start rules :5214
+        working-directory: ../lab-management-system-rules
+        env:
+          SERVER_PORT: "5214"
+          LAB_CORS_ALLOWED_ORIGINS: http://localhost:5201
+          SAAS_IDP_URL: http://localhost:5101
+          LAB_SAAS_CLIENT_ID: lab-management
+          LAB_SAAS_SERVICE_USER: alice
+          LAB_SAAS_SERVICE_PASSWORD: dev123456
+          LAB_SAAS_SERVICE_CLIENT_ID: lab-management
+        run: |
+          nohup npm run dev > /tmp/rules-dev.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5214/healthz | grep -q '"ok":true'; then
+              echo "rules :5214 healthy"; exit 0
+            fi
+            sleep 2
+          done
+          echo "rules :5214 探活超时"; tail -50 /tmp/rules-dev.log; exit 1
+      - name: L1 format
+        run: npx --no -- prettier --check src tests
+      - name: L2 lint
+        run: npx --no -- eslint src
+      - name: L3 build
+        run: npm run build
+      - name: L4 test
+        run: npx --no -- ng test
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/')
+    concurrency:
+      group: deploy-${{ github.event.repository.name }}-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
+            ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{ github.ref_name }}
+
+      - name: Pull image and restart container on VPS
+        uses: appleboy/ssh-action@v1
+        # v0.2.12 起 deploy 脚本自举 nginx vhost，需要 NGINX_* vars 转发
+        # （lab-react 同款；deploy 脚本有默认值，vars 未配也能跑）
+        env:
+          NGINX_DOMAIN: ${{ vars.NGINX_DOMAIN }}
+          NGINX_CERT_BASENAME: ${{ vars.NGINX_CERT_BASENAME }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: NGINX_DOMAIN,NGINX_CERT_BASENAME
+          script: |
+            # 自举: 首次部署无 /home/deploy/<repo>/ 时自动建 + 每次都重拉 deploy 脚本
+            # （无条件 curl 重拉——脚本修复进 master 即生效）
+            set -e
+            REPO="${{ github.event.repository.name }}"
+            DEPLOY_DIR="/home/deploy/$REPO"
+            mkdir -p "$DEPLOY_DIR"
+            cd "$DEPLOY_DIR"
+            curl -fsSL "https://raw.githubusercontent.com/zcqiand/${REPO}/refs/heads/master/deploy/${REPO}.sh" -o "$REPO.sh"
+            chmod +x "$REPO.sh"
+            # deploy 脚本自举 nginx vhost 时要拉模板（首次部署没有）
+            if [ ! -f "nginx-vps.conf.example" ]; then
+              curl -fsSL "https://raw.githubusercontent.com/zcqiand/${REPO}/refs/heads/master/deploy/nginx-vps.conf.example" -o "nginx-vps.conf.example" || true
+            fi
+            sh "$REPO.sh" "${{ secrets.DOCKER_USERNAME }}" "${{ secrets.DOCKER_PASSWORD }}" "${{ github.ref_name }}"
