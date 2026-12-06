@@ -83,8 +83,8 @@ const EMPTY_BODY: ReceiptBody = {
           <h1>接样管理</h1>
           <p class="desc">M03.F01 接样单 CRUD 与提交</p>
         </div>
-        <!-- @entry M03.F01.I02 新建接样按钮 -->
-        <button mat-button (click)="openCreate()" data-fn="M03.F01.I02">新建接样</button>
+        <!-- @entry M03.F01.I03 新建接样按钮（REQ-2026-043 锚位重排：创建接口语义） -->
+        <button mat-button (click)="openCreate()" data-fn="M03.F01.I03">新建接样</button>
       </div>
 
       @if (notice(); as msg) {
@@ -95,8 +95,10 @@ const EMPTY_BODY: ReceiptBody = {
       }
 
       <div class="toolbar">
+        <!-- @entry M03.F01.I11 三态过滤器（REQ-2026-043 新树行，接样页语义正主；越界旧锚退役） -->
         <select
           class="flow-select"
+          data-fn="M03.F01.I11"
           [value]="flowFilter()"
           (change)="flowFilter.set($any($event.target).value)"
         >
@@ -162,22 +164,25 @@ const EMPTY_BODY: ReceiptBody = {
                 <td class="muted-xs">{{ r.createdAt?.slice(0, 10) ?? "—" }}</td>
                 <td class="ops">
                   @if (r.flowStatus === "receiving") {
+                    <!-- 提交调 /api/receipts/receiving/act（M03.F01.I08 act 端点页面级
+                         消费），不挂页面 data-fn（REQ-2026-043：旧 I04 假锚退役） -->
                     <button
                       mat-button
                       (click)="submitReceipt(r.id)"
                       [disabled]="submitting() === r.id"
-                      data-fn="M03.F01.I04"
                     >
                       提交
                     </button>
                   }
-                  <button mat-button (click)="openEdit(r)">编辑</button>
+                  <button mat-button (click)="openEdit(r)" data-fn="M03.F01.I04">
+                    编辑
+                  </button>
                   @if (r.flowStatus === "receiving") {
                     <button
                       mat-button
                       class="danger"
                       (click)="askDelete(r)"
-                      data-fn="M03.F01.I03"
+                      data-fn="M03.F01.I05"
                     >
                       删除
                     </button>
@@ -564,8 +569,9 @@ export class ReceiptsListComponent {
       </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <!-- @entry M03.F01.I02 表单内保存（新建/编辑共用同一按钮） -->
-      <button mat-button (click)="submit()" data-fn="M03.F01.I02">保存</button>
+      <!-- 表单提交面=I03 创建/I04 更新（锚在新建/编辑按钮），保存按钮是表单工程设施不挂锚
+          （REQ-2026-043：旧 I02 假锚退役） -->
+      <button mat-button (click)="submit()">保存</button>
     </mat-dialog-actions>
   `,
   styles: [

@@ -1,37 +1,27 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "REQ-2026-031 lab-angular 全量前端同步——GA 收官：人工验收记录 + 131 行已上线 + L5 阻断修正（7 锚补齐 + I05 退回），gate L0-L5 全绿",
+  "current_task": "REQ-2026-043 锚位重排镜像批收官（全门 L0-L5 exit 0）——待提交推送",
   "done": [
-    "L-T0 基建收官（d3cc55a）：真化测试桥（global-setup 五步+bridge config+helpers）、契约层、AuthStoreService 4 态 FSM、壳层、LoginPage SSO orchestrator；gate L0-L5 全绿",
-    "L-T1 字典页批 M06.F01-F08 全批收官（40eadcf/b579c96/330481f，40 fnTest）",
-    "L-T2 码表4页 M04.F06-F09 + 合同 M02.F01 收官（df79969/0af6fee，15 fnTest）",
-    "L-T3① 接样 M03.F01+F09 收官（2aba342/c5619ae，7 fnTest）：列表三态过滤/新建编辑删除/提交推进/详情页/流程历史/报告预览壳",
-    "L-T3② 任务分配 M03.F02 + 数据录入 M03.F03 收官（13f6ffd/87d8f70，5 fnTest）",
-    "L-T3③ 域卡满版批收官（7b98079③a→c2eba64 lint，gate 全绿 d719673）：ParamCardBase 九键契约 + 11 具体卡 + registry 满版 12 槽；models 55/55 绿",
-    "L-T3③-tail 收官（e071849，gate 全绿）：SampleExtFieldsModal（M03.F01.I07）+ ReportPreviewModal docx 渲染链真化 + src/data/templates 整迁 + tests/infrastructure-anchors",
-    "L-T4 报告流批收官（42fdf5e，gate L0-L5 全绿 135 条目）：ReportPhasePage 共享组件 + 4 page wrapper（审核/批准/发放/归档）+ SummaryList（/summary+/dashboard+/ 同渲染）+ 树镜像 22 行 + 15 fnTest，全量 129/129 绿",
-    "L-T5 树核销收官（1653ef0，gate 138 条目全绿）：①F 级 26 行 规划→开发中（mirror 免批②，--apply 焚令牌 da993b2→cd1eed8）②镜像登记 M00.F01.I01（当前用户会话）+ M06.F06.I03（创建技术要求）/I04（更新技术要求）——采用 shared BASE 编号，react 已废弃 legacy I03 行不入镜像（废弃行不入镜像惯例），故无废弃人批动作③后端探针旁证：铸 JWT 打 /api/receipts?flowStatus=review 200 total=30",
-    "路由 parity 复核：react 26 业务路由 ↔ angular 26 一一对应（仅 `*` vs `**` 404 语法差异）",
-    "GA 翻转收官：①REQ-2026-031 §7 人工验收记录落档（2026-11-03 用户会话拍板）②mirror 免批③ 131 行（26F+105I）开发中→已上线③L5 阻断修正：7 个 UI 入口锚补齐（inspection-capability-list + summary-list 补 react 同款 // @entry 注释块）+ M05.F01.I05（见证率，本仓未实现、react 同项规划中）人工 --approve 退回开发中，gate L0-L5 全绿（138 条目）"
+    "接样页四锚错位归位正典：新建=I03/编辑=I04/删除=I05/过滤器=I11；提交按钮退役 I04 假锚（act I08 页面级消费）；表单保存退役 I02 假锚；任务分配页取消任务按钮回活（M03.F02.I03，cancelAssign + PUT /task assigneeName=''，失败走 error 条）",
+    "人员列占位 ??→||（清空回空串非 null——vue 正典「空串非 nullish」陷阱 angular 形）",
+    "测试三件：receipts-list.spec ID 翻转（提交转普通 it）；receipts-list.anchors.spec 新增源级守卫 4 例（import.meta.url 免 cwd）；task-assignment-list.spec 取消任务真链路（WS-TEST-T9 建提交安排取消全链+残行清扫）",
+    "树三提案：I11 mirror --apply 免批；F01.I02/I03/I04 与 F02.I02/I03 --approve（依据=用户「挂账按推荐修复」+2026-12-05 人裁批+三仓同源，在案）；令牌三焚归档在案",
+    "红灯取证：守卫 3 红 + 取消 1 红（/tmp/lab-angular-anchors-red.log、lab-angular-realtask-red.log）后转绿；全门 L0-L5 exit 0"
   ],
-  "next": "REQ-2026-031 已全闭环（代码+树+GA）。后续可选项：①M05.F01.I05 见证率（开发中，react 同项也规划中，待后端 witnessStats 端点）②遗留搭车：lab-react L4 竞态真修（未提交，另批）",
+  "next": "①git add -A + commit + push（提交面=8 改+1 新 spec；commit 尾 Co-Authored-By: Claude Code）②盯 push CI ③挂账另批：print SPA 直连镜像（react fc6c504 正典）、86 处树行文分歧人裁、suite gitlink 推进（angular 本批+前批 591b0fa+rules 65a5952）",
   "open_questions": [],
   "deprecated": [
-    "lab JWT 铸 token 打 /api/auth/me 必 401（快照只由真 login 写入）——探针只打 /api/contracts 或带真登录态的端点",
-    "jsdom 测试 url 必须 :5201 同源；zoneless 卡测试 native input 事件后必须 fixture.detectChanges() 才能断言 DOM 文本",
-    "长 CJK 文件 Write 会采样退化——CJK 重文件 Write 后必须 grep 回验",
-    "features/<dir>/ api 面路径深度 ../../../api（models/ 下 ../../../../api）；compactParams flowStatus 字面量补 as FlowStatus；output 禁 on 前缀（cardChange/submitted/closed）；NgComponentOutlet 普通字段不带调用括号；模板 computed/signal 一律带 ()；模板禁直调全局（Number()/String()→组件方法）",
-    "angular tsc/lint 严于 react 两处：noPropertyAccessFromIndexSignature（索引签名点访问→方括号）+ no-irregular-whitespace（react 拷入件字面 U+3000/U+2000 全转 \\u3000 文本）；模板花括号转义用 {{ \"{\" }} 不认 react 的 {'{'}",
-    "npm 依赖走 registry.npmmirror.com + --legacy-peer-deps；docx 三件套也走镜像",
-    "eslint no-unused-vars 不豁免 _ 前缀参数——spec 收尾跑 gate 前先自扫未用 import",
-    "ng test --include 相对 src/ 解析（tests/ 目录规格须 ../tests/** 前缀，已配）；@/ 别名已配 tsconfig paths",
-    "python 替换 CJK 字面量 chr(0x3000) 构造才稳；prettier --write 归一 react 拷入件属预期",
-    "**input.required + constructor 直调 load = NG0950**（空表两行骗过 rows>1 假绿）——afterNextRender(() => void this.load()) 才对；**裸挂页组件 spec 必须 realChainHttpProviders()**（只给 zoneless 把 GET 打到 about:blank 数据恒空不报错）；插值 data-testid 用 [attr.data-testid]",
-    "树 L5 悬空引用=mirror 树缺 I 级登记——tree-change.json（mirror:true）→ --report → --apply 免批 → 写 function-tree.md（状态=开发中，废弃行不入镜像）",
-    "**GA 后 L5 把「无 UI 入口」从告警升为阻断**（开发中只是 WARN）——镜像登记/推进时以 gate L5 是否阻断为准；angular 拷 react 件时 // @entry 注释块必须随拷（data-fn 与 @entry 两锚型，FN_ID 映射表里的字符串字面量不算锚）；mirror 变更类只许 规划→开发中 / 开发中→已上线，GA 后退回属类外变更须人工 --approve",
-    "**gate.py 必须从 suite 根跑**（angular 仓 cwd 下 scripts/gate.py 不存在，exit 2 假红）；gate --all 输出有缓冲，日志要等 gate.py 结束才落盘；gate 转后台后长时间 0 CPU=挂死，杀进程重跑（2026-11-03 实证）",
-    "**gate --all 禁传单一 DATABASE_URL**（2026-11-04 四轮实证：lab_test 传入→saas 家族 8 仓 L4 连错族库秒败假红；不带 export 走 gate-inject .env.test 即全绿 GATE_ALL_EXIT=0）+ harmonyos 双仓须 SDK PATH/DEVECO_SDK_HOME 同调用 export；总账 gate-all-single-database-url-cross-family-fake-red"
+    "**每条 Bash 命令必须自带绝对 cd**——本批再实证：后台裸跑无 cd 落 angular 仓根 gate.py 不存在（GATE_EXIT=2 假完成）；pre_bash_guard 拦「scripts/ + > 文件重定向」组合，gate 走 run_in_background 裸命令让任务输出文件当日志",
+    "管道 tail 吞 vitest 全部进度输出=假挂死错觉；长跑一律 > 直写文件 + Monitor tail -f 过滤行",
+    "waitFor 默认 1s——真链路断言（PUT+refetch）必须显式 timeout 30_000；angular 占位模板 ?? 容不了空串要用 ||",
+    "5201 nextjs dev server 是 global-setup 自拉（PID 落 tmpdir），杀它会 fail-fast；5214 rules dev server 常驻复用（pid 3856）",
+    "ng test --include 可多旗标；DATABASE_URL 由 gate 表驱动注入（L4_DB_INJECT_REPOS），手动跑须自 export",
+    "npm 依赖走 registry.npmmirror.com + --legacy-peer-deps",
+    "**GA 后 L5 把「无 UI 入口」升为阻断**——镜像登记/推进以 gate L5 是否阻断为准；@entry 注释块必须随拷（data-fn 与 @entry 两锚型）",
+    "ng test --include 相对 src/ 解析；@/ 别名已配 tsconfig paths",
+    "**input.required + constructor 直调 load = NG0950**——afterNextRender(() => void this.load()) 才对；裸挂页组件 spec 必须 realChainHttpProviders()；插值 data-testid 用 [attr.data-testid]",
+    "eslint no-unused-vars 不豁免 _ 前缀参数——spec 收尾先自扫未用 import"
   ],
-  "last_gate_passed_at": "2026-11-04"
+  "last_gate_passed_at": "2026-12-06"
 }

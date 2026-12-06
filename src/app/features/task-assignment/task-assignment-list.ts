@@ -104,7 +104,7 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
                 </td>
                 <td>{{ r.projectName ?? "—" }}</td>
                 <td>
-                  {{ r.assigneeName ?? "待安排" }}
+                  {{ r.assigneeName || "待安排" }}
                 </td>
                 <td>{{ r.plannedTestDate ?? "—" }}</td>
                 <td class="stage">
@@ -115,6 +115,18 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
                   <button mat-button (click)="openAssign(r)" data-fn="M03.F02.I01">
                     安排
                   </button>
+                  @if (r.assigneeName) {
+                    <!-- @entry M03.F02.I03 任务取消（已安排的接样单「取消任务」按钮，
+                         清空 assignee + plannedTestDate；REQ-2026-043 镜像批回活） -->
+                    <button
+                      mat-button
+                      class="danger"
+                      (click)="cancelAssign(r)"
+                      data-fn="M03.F02.I03"
+                    >
+                      取消任务
+                    </button>
+                  }
                 </td>
               </tr>
             }
@@ -278,6 +290,20 @@ export class TaskAssignmentListComponent {
       this.notice.set("任务已安排");
       await this.load();
     });
+  }
+
+  // 任务取消——M03.F02.I03：清空 assigneeName/assigneeId/plannedTestDate，回到未分配态。
+  // 任务字段走契约专用端点 PUT /api/receipts/{id}/task（UpdateSampleReceiptRequest
+  // 不含 assignee* 字段）。REQ-2026-043 镜像批回活（vue handleCancelAssign 同语义，
+  // angular 惯用形：失败走页内 error 条非 alert）；行保持已安排态可重试。
+  async cancelAssign(r: SampleReceipt): Promise<void> {
+    this.error.set(null);
+    try {
+      await firstValueFrom(this.api.receiptsAssignTask(r.id, { assigneeName: "" }));
+      await this.load();
+    } catch (err) {
+      this.error.set((err as { message?: string }).message || "取消任务失败");
+    }
   }
 }
 

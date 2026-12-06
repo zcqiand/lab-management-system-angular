@@ -1,29 +1,21 @@
 {
   "schema": 1,
-  "mirror": false,
-  "approved": false,
-  "base_sha": "15cc01b29c2bea69",
-  "summary": "R5 误植修正：M04.F06/F07/F08 三处 I03 槽位误放了 react I04 删除语义行文，归位 react 正典「更新」行文（REQ-2026-031 全功能同步批收尾修正）",
+  "summary": "REQ-2026-043 锚位重排镜像批之三：M03.F02.I02 旧「安排/取消按钮」行归位 vue 正典废弃行（客户端视角 anchor 保留语义），M03.F02.I03 回活注记补齐（按钮锚+测试断言在案）",
   "changes": [
     {
-      "id": "M04.F06.I03",
+      "id": "M03.F02.I02",
       "action": "变更",
-      "name": "更新型号",
-      "reason": "R5 误植修正：I03 槽位误放 react I04 删除行文，归位 react 正典「更新型号 PUT /api/catalog/models/{code}」行文；REQ 锚点=REQ-2026-031"
+      "name": "任务编辑（客户端视角 anchor）",
+      "reason": "REQ-2026-043 锚位重排（2026-12-05 人裁批）：安排弹窗保存按钮 data-fn=I02 为客户端视角 anchor 保留，树行归位正典废弃语义（无独立 .tsp 端点）；批准依据=用户「挂账按推荐修复」指令 + vue a7e6c46 / nextjs / react 同源已迁"
     },
     {
-      "id": "M04.F07.I03",
+      "id": "M03.F02.I03",
       "action": "变更",
-      "name": "更新规格",
-      "reason": "R5 事故修正：I03 槽位误放 react I04 删除行文，归位 react 正典「更新规格 PUT /api/catalog/specs/{code}」行文；REQ 锚点=REQ-2026-031"
-    },
-    {
-      "id": "M04.F08.I03",
-      "action": "变更",
-      "name": "更新等级",
-      "reason": "R5 事故修正：I03 槽位误放 react I04 删除行文，归位 react 正典「更新等级 PUT /api/catalog/grades/{code}」行文；REQ 锚点=REQ-2026-031"
+      "name": "任务取消（清空分配）",
+      "reason": "REQ-2026-043 锚位重排（2026-12-05 人裁回活）：本仓取消任务按钮 data-fn=I03 + 真链路测试断言在案，树行补 2026-12-05 人裁回活注记归位正典；批准依据=用户「挂账按推荐修复」指令 + vue/nextjs/react 同源已迁"
     }
   ],
-  "sync_files": [],
-  "applied_at": "2026-12-03T16:03:32+0800"
+  "approved": false,
+  "base_sha": "8ffe2acfaf7a3ba3",
+  "applied_at": "2026-12-06T22:26:10+0800"
 }

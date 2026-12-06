@@ -2,13 +2,17 @@
 // lab-management-system-react/tests/features/receipts/receiptsList.dom.test.tsx，
 // 真链路语义 1:1）。react 弹窗/toast → MatDialog/页内成功条。
 //
+// REQ-2026-043 锚位重排（镜像 vue a7e6c46 / react c95521e 正典）：新建=I03、
+// 编辑=I04、删除=I05、I11 三态过滤器、提交走 act 端点不挂页面锚（I08 页面级消费）。
+// 锚位守卫另见 receipts-list.anchors.spec.ts（源级，不进 trace）。
+//
 // 数据源：lab_dev.sample_receipts（globalSetup 每次跑前 upsert shared 种子）。
 // 写路径（POST /api/receipts/receiving/act）用 WS-TEST-T8 前缀新建行承载：
 // commissionDate=2099 使其稳定排在列表首位，afterEach 删行回收，不碰种子行。
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { Router } from "@angular/router";
 import { fireEvent, screen, waitFor } from "@testing-library/dom";
-import { afterEach, beforeEach, describe, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { firstValueFrom } from "rxjs";
 
 import { fnTest } from "../../../../tests/fn";
@@ -116,7 +120,7 @@ describe("M03.F01 接样管理", () => {
     },
   );
 
-  fnTest(["M03.F01.I02"], "接样管理：新建按钮开弹窗", async () => {
+  fnTest(["M03.F01.I03"], "接样管理：新建按钮开弹窗", async () => {
     await renderList();
     await waitRows();
     fireEvent.click(screen.getByRole("button", { name: "新建接样" }));
@@ -125,7 +129,7 @@ describe("M03.F01 接样管理", () => {
     });
   });
 
-  fnTest(["M03.F01.I03"], "接样管理：行内删除按钮开确认弹窗", async () => {
+  fnTest(["M03.F01.I05"], "接样管理：行内删除按钮开确认弹窗", async () => {
     await renderList();
     await waitRows();
     // 仅 flowStatus='receiving' 的接样单渲染删除按钮（已提交单据无删除）
@@ -143,57 +147,55 @@ describe("M03.F01 接样管理", () => {
     });
   });
 
-  fnTest(
-    ["M03.F01.I04"],
-    "接样管理：提交按钮调真 POST /api/receipts/receiving/act 推进 receiving → task_assignment",
-    async () => {
-      // 隔离：新建 TEST 行（不碰种子行），commissionDate 放未来使其稳定排列表首
-      const created = await firstValueFrom(
-        receipts.receiptsCreateReceipt({
-          contractId: "CONTRACT-001",
-          commissionCode: "WS-TEST-T8-0001",
-          commissionDate: "2099-12-31",
-          projectName: "T8 真链路写路径用例",
-          clientUnit: "T8 测试委托单位",
-          testCategory: "见证取样",
-          sampleSource: "现场",
-          categoryCode: "RN-101",
-          receivedBy: "t8-tester",
-        }),
-      );
-      createdId = created.id;
-      expect(createdId).toBeTruthy();
+  // 提交调 /api/receipts/receiving/act（M03.F01.I08 act 端点页面级消费，REQ-2026-043
+  // 锚位重排：act 端点不挂页面 data-fn 锚）——工程设施语义用普通 it，不进 trace。
+  it("接样管理：提交按钮调真 POST /api/receipts/receiving/act 推进 receiving → task_assignment", async () => {
+    // 隔离：新建 TEST 行（不碰种子行），commissionDate 放未来使其稳定排列表首
+    const created = await firstValueFrom(
+      receipts.receiptsCreateReceipt({
+        contractId: "CONTRACT-001",
+        commissionCode: "WS-TEST-T8-0001",
+        commissionDate: "2099-12-31",
+        projectName: "T8 真链路写路径用例",
+        clientUnit: "T8 测试委托单位",
+        testCategory: "见证取样",
+        sampleSource: "现场",
+        categoryCode: "RN-101",
+        receivedBy: "t8-tester",
+      }),
+    );
+    createdId = created.id;
+    expect(createdId).toBeTruthy();
 
-      await renderList();
-      // TEST 行 commissionDate=2099 按委托日期倒序必排第一行
-      await waitFor(() => {
+    await renderList();
+    // TEST 行 commissionDate=2099 按委托日期倒序必排第一行
+    await waitFor(() => {
+      fixture.detectChanges();
+      expect(screen.getByText("WS-TEST-T8-0001")).toBeTruthy();
+    });
+    const beforeSubmit = screen.queryAllByRole("button", { name: "提交" }).length;
+    await waitFor(
+      () => {
         fixture.detectChanges();
-        expect(screen.getByText("WS-TEST-T8-0001")).toBeTruthy();
-      });
-      const beforeSubmit = screen.queryAllByRole("button", { name: "提交" }).length;
-      await waitFor(
-        () => {
-          fixture.detectChanges();
-          expect(
-            screen.queryAllByRole("button", { name: "提交" }).length,
-          ).toBeGreaterThan(0);
-        },
-        { timeout: 30_000 },
-      );
-      fireEvent.click(screen.queryAllByRole("button", { name: "提交" })[0]!);
-      // 真 flow 落库：成功提示 + 该行提交按钮随列表刷新消失
-      await waitFor(() => {
-        fixture.detectChanges();
-        expect(screen.getByText("接样单已提交到任务安排")).toBeTruthy();
-      });
-      await waitFor(() => {
-        fixture.detectChanges();
-        expect(screen.queryAllByRole("button", { name: "提交" }).length).toBe(
-          beforeSubmit - 1,
+        expect(screen.queryAllByRole("button", { name: "提交" }).length).toBeGreaterThan(
+          0,
         );
-      });
-      const after = await firstValueFrom(receipts.receiptsGetReceipt(createdId));
-      expect(after.flowStatus).toBe("task_assignment");
-    },
-  );
+      },
+      { timeout: 30_000 },
+    );
+    fireEvent.click(screen.queryAllByRole("button", { name: "提交" })[0]!);
+    // 真 flow 落库：成功提示 + 该行提交按钮随列表刷新消失
+    await waitFor(() => {
+      fixture.detectChanges();
+      expect(screen.getByText("接样单已提交到任务安排")).toBeTruthy();
+    });
+    await waitFor(() => {
+      fixture.detectChanges();
+      expect(screen.queryAllByRole("button", { name: "提交" }).length).toBe(
+        beforeSubmit - 1,
+      );
+    });
+    const after = await firstValueFrom(receipts.receiptsGetReceipt(createdId));
+    expect(after.flowStatus).toBe("task_assignment");
+  });
 });
