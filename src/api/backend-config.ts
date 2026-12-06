@@ -92,6 +92,17 @@ export function getSaasBaseUrl(): string {
   return IS_PROD_BUILD() ? "https://saas-nextjs.xiangru.uk" : "http://localhost:5101";
 }
 
+/** rules 域微服务（rules 域直连镜像批 2026-12-06，镜像 react bc68603 同名批）。
+ *  rules 域 8 组端点（calculation-methods / technical-requirements /
+ *  param-interfaces / report-name-interfaces / report-names / catalog / calc /
+ *  inspection{standards,parameters,links/standard-parameter}）浏览器跨域直连
+ *  rules 5214（rules 侧 CORS 白名单放行本仓 dev origin :5212）；分流判定 SSOT
+ *  见 src/api/rules-dispatch.ts。angular 无构建期 env 注入点——IS_PROD_BUILD()
+ *  构建形态判（getSaasBaseUrl 同款），deploy 链接入时 prod 域名即取真值。 */
+export function getRulesApiUrl(): string {
+  return IS_PROD_BUILD() ? "https://lab-rules.xiangru.uk" : "http://localhost:5214";
+}
+
 /** 写运行时覆盖；注册表外 mode 直接 throw（防脏值静默失效） */
 export function setBackendOverride(mode: BackendMode): void {
   const hit = KNOWN_BACKENDS.find((b) => b.mode === mode);

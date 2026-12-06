@@ -421,6 +421,13 @@ export class CategoryDictListComponent {
   // B6 加载态：首屏即视为加载中（首帧不渲染空表壳）
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  // 过期响应守卫计数器（react bc68603 fetchSeq 同款）：load() 每次发起自增，
+  // 响应只有 seq 等于当前值才允许写状态——树默认选中（loadObjects 触发）与
+  // 用户点击选中两次 list 请求并发，真链路下响应乱序，先发的旧选中响应后到
+  // 会把新选中行冲回旧值（rules 直连镜像批 L4 在册红实证：点「钢筋」后 P2 行
+  // 先渲染、被迟到的水泥空响应覆盖，牌号锚永久消失）。seq 落后的响应（含
+  // finally 的 loading 落定）一律丢弃，只有最新请求有权写状态。
+  private fetchSeq = 0;
 
   ngOnInit(): void {
     void this.loadObjects();
@@ -467,6 +474,7 @@ export class CategoryDictListComponent {
     }
     this.loading.set(true);
     this.error.set(null);
+    const seq = ++this.fetchSeq;
     try {
       const res = await firstValueFrom(
         this.resource().list({
@@ -475,13 +483,15 @@ export class CategoryDictListComponent {
           inspectionObjectCode: code,
         }),
       );
+      if (seq !== this.fetchSeq) return;
       const items = [...(res.items ?? [])];
       items.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
       this.items.set(items);
     } catch (e) {
+      if (seq !== this.fetchSeq) return;
       this.error.set((e as Error).message || "加载失败");
     } finally {
-      this.loading.set(false);
+      if (seq === this.fetchSeq) this.loading.set(false);
     }
   }
 

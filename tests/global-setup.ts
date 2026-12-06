@@ -36,7 +36,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ANGULAR_ROOT = resolve(HERE, "..");
 const SHARED = resolve(ANGULAR_ROOT, "../lab-management-system-shared");
 const NEXTJS = resolve(ANGULAR_ROOT, "../lab-management-system-nextjs");
+const RULES = resolve(ANGULAR_ROOT, "../lab-management-system-rules");
 const BASE = "http://localhost:5201";
+const RULES_BASE = "http://localhost:5214";
 const NEXTJS_ENV_FILE = resolve(NEXTJS, ".env.local");
 
 /**
@@ -78,6 +80,22 @@ const readKey = (key: string): string => {
 async function healthOk(timeoutMs = 5_000): Promise<boolean> {
   try {
     const res = await fetch(`${BASE}/api/health`, {
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return false;
+    const body = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    return body?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+/** rules /healthz 健康探针（Fastify 家族契约，body {ok:true}）。
+ *  rules 域 8 组端点的活体（2026-11-23 直连改造后 nextjs 无同名 route，
+ *  2026-12-06 rules 直连镜像批起本仓 rules 域请求浏览器直连 5214）。 */
+async function rulesHealthOk(timeoutMs = 5_000): Promise<boolean> {
+  try {
+    const res = await fetch(`${RULES_BASE}/healthz`, {
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) return false;
@@ -135,6 +153,31 @@ export default async function ({
     }
   } else {
     console.log("[global-setup] 2/5 :5201 已健康，复用现有进程（不重启不杀树）");
+  }
+
+  // 2.5 rules :5214——rules 域 8 组端点的活体（react bc68603 同款；2026-11-23
+  //     直连改造后 nextjs 无同名 route）。DATABASE_URL 显式注入（process env
+  //     优先级高于 node --env-file，rules .env 的指向不会反灌）；SERVER_PORT
+  //     家族统一键。
+  if (!(await rulesHealthOk())) {
+    console.log("[global-setup] 2.5/5 :5214 不健康，拉起 own rules dev 进程…");
+    const child = spawn("npm", ["run", "dev"], {
+      cwd: RULES,
+      stdio: "ignore",
+      env: { ...process.env, DATABASE_URL: dbUrl, SERVER_PORT: "5214" },
+      shell: true,
+      detached: true,
+    });
+    if (child.pid) {
+      writeFileSync(resolve(tmpdir(), "lab-angular-test-rules.pid"), String(child.pid));
+    }
+    if (!(await waitFor(rulesHealthOk, 120_000))) {
+      throw new Error(
+        `fail-fast: rules :5214 /healthz 探活超时（PID ${child.pid ?? "?"}）——核对 rules 仓 .env（LAB_JWT_* 等 fail-fast 键）`,
+      );
+    }
+  } else {
+    console.log("[global-setup] 2.5/5 :5214 已健康，复用现有进程（不重启不杀树）");
   }
 
   // 3. 铸真 JWT（HS256，claim 形状对齐 lab-nextjs src/lib/auth/jwt.ts 的 JwtClaims：
@@ -216,9 +259,11 @@ export default async function ({
   await client.connect();
   try {
     await client.query(
+      // created_at/updated_at 省略走 DEFAULT now()——ADR-0055 re-baseline 后两列是
+      // timestamptz NOT NULL，空串直插必 22007（探针自 2026-12-03 定性的在册红）。
       `INSERT INTO contracts (id, contract_code, client_unit, project_name,
-         construction_unit, witness_unit, witness, tenant_id, status, created_at, updated_at)
-       VALUES ($1, $2, '探针', '探针', '探针', '探针', '探针', $3, 'active', '', '')`,
+         construction_unit, witness_unit, witness, tenant_id, status)
+       VALUES ($1, $2, '探针', '探针', '探针', '探针', '探针', $3, 'active')`,
       [randomUUID(), markerCode, tenantIds[0]],
     );
     try {

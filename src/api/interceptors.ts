@@ -10,10 +10,16 @@ import { HttpErrorResponse, HttpInterceptorFn } from "@angular/common/http";
 import { catchError, throwError } from "rxjs";
 import { getApiBaseUrl } from "./backend-config";
 import { TOKEN_STORAGE_KEYS } from "./contracts";
+import { resolveRulesBase } from "./rules-dispatch";
 
 export const apiBaseUrlInterceptor: HttpInterceptorFn = (req, next) => {
   // 绝对 URL（真化测试直打 baseUrl / 外部跳转）不加工
   if (/^https?:\/\//.test(req.url)) return next(req);
+  // rules 域直连分流（2026-12-06 镜像 react bc68603；前缀 SSOT 见
+  // rules-dispatch.ts）——rules 域 8 组端点前缀换 rules 服务，其余维持
+  // nextjs 单 URL 链路。rules 侧 CORS 白名单放行本仓 dev origin。
+  const rulesBase = resolveRulesBase(req.url);
+  if (rulesBase) return next(req.clone({ url: rulesBase + req.url }));
   return next(req.clone({ url: getApiBaseUrl() + req.url }));
 };
 
