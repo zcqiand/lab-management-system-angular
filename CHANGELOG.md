@@ -25,6 +25,16 @@
   nextjs deploy 生效）；lab-rules deploy 脚本 bootstrap/reconcile 两处补
   lab-angular prod origin（angular 浏览器直连 rules 面）。GitHub Secrets 5 件
   首配待灌（DOCKER×2/VPS×3，值与家族仓同源）。
+- fix(deps): **@angular/animations 锁漂移 22.2.0→22.2.4（首推 CI ERESOLVE 根修，
+  与 harness-snake @types/node 26→24 同族首推锁漂移坑）**——lockfile 里
+  animations@22.2.0 的 peer 要求 core 精确 22.2.0，而树里 core 已 ^22.2.0 解析
+  到 22.2.4 → CI `npm ci`（npm 11 strict peer）ERESOLVE 拒装（2026-12-07 首推
+  run 16:08Z 实录）。修法=animations 钉 exact 22.2.4（saas-angular 正典同值；
+  -E 精确钉防 ^ 浮到 22.3.0——22.3.0 peer 反要求 core 22.3.0 会二次爆）。
+  本地 `npm ci` exit 0 复证（754 packages）。**坑注记**：本机修 lock 期间
+  `npm ci` 两度 EPERM unlink esbuild.exe 腰斩 node_modules——esbuild 进程被
+  在跑的 vitest/ng test 握锁，npm ci 先删后装、删完才撞锁；杀净本仓目录下
+  esbuild/node 残留后一次过。修复批 node_modules 动过 → 全门重跑覆盖。
 
 - feat(receipts): REQ-2026-043 锚位重排镜像批（镜像 vue a7e6c46 / react c95521e / nextjs 正典，2026-12-05 人裁批；本批执行依据=用户「挂账按推荐修复」）。接样页四锚错位挂法归位语义正主：新建=I03（创建接口）、编辑=I04（更新接口）、删除=I05（删除接口）、三态过滤器挂 I11（新树行，镜像 shared 146 行免批通道）；提交按钮退役旧 I04 假锚（act 端点 M03.F01.I08 页面级消费不挂页面锚，peers 同形）；表单弹窗保存按钮退役旧 I02 假锚（提交面=I03/I04 已由新建/编辑锚承载）。任务分配页取消任务按钮回活（M03.F02.I03，data-fn + @entry，已安排行才渲染，PUT /api/receipts/{id}/task assigneeName='' 清空，失败走页内 error 条可重试——vue alert 语义的 angular 惯用形）；人员列占位 `??`→`||`（清空后服务端回空串非 null，nullish 合并不显示「待安排」——vue 正典「空串非 nullish」陷阱注记的 angular 形）；安排弹窗保存 data-fn=I02 保留（客户端视角 anchor，树行归位正典废弃语义）。测试面三件：receipts-list.spec ID 翻转（I02→I03 新建 / I03→I05 删除 / 提交转普通 it 工程设施）、receipts-list.anchors.spec 新增（源级守卫 4 例，镜像 vue receiptsListAnchors.dom.test.ts，import.meta.url 免 cwd 依赖）、task-assignment-list.spec 取消任务真链路（TEST 行 WS-TEST-T9 承载：建→提交→安排→取消→行回待安排+DB 真值收尾，beforeEach 残行清扫+afterEach 回收）。树三提案（I11 mirror --apply 免批；F01.I02/I03/I04 与 F02.I02/I03 --approve，依据在案）+ 守卫 3 红/取消 1 红取证后转绿。
 - feat(rules): rules 域直连镜像批（镜像 react bc68603，收口 2026-11-24 起在册 L4 红 ×6 文件 15 例）——src/api/rules-dispatch.ts 新增（与 nextjs/react 逐字对齐：RULES_DOMAIN_PREFIXES 10 前缀尾斜杠锁边界，/api/inspection 的 objects/specialties/links/object-* 仍归 nextjs）；backend-config getRulesApiUrl（dev localhost:5214 / prod lab-rules.xiangru.uk，IS_PROD_BUILD 判，getSaasBaseUrl 同款——angular 无构建期 env 注入点）；apiBaseUrlInterceptor 同一 SSOT 分流（orval 生成物全走相对路径+HttpClient，functional interceptor 是唯一接线点）；tests/global-setup 步骤 2.5 rules 5214 活体探活缺则 detached spawn（PID 落档，120s fail-fast）；CategoryDictList fetchSeq 过期响应守卫（落后响应含 finally loading 一律丢弃——默认选中与点击选中并发乱序，旧响应后到冲回新行，brands 种子穿透实锤）。前置件：rules 仓 LAB_CORS_ALLOWED_ORIGINS 补本仓 dev origin :5212（.env.example 同批）。L4 129/129 全绿（码表 spec 12 例 260s→3.2s），全门 L0-L5 exit 0。
