@@ -37,12 +37,10 @@ export function requirementLabel(r: TechnicalRequirement): string {
   return parts ? `${parts}${unit}` : r.remark || "—";
 }
 
-/** 卡片 onChange 回传的局部补丁（test-records 请求体字段子集）。 */
+/** 卡片 onChange 回传的局部补丁（test-records 请求体字段子集）。
+ * requirementCode 已随契约退役（ADR-0056）——卡片只上报 requirement 文本。 */
 export type ParamCardPatch = Partial<
-  Pick<
-    TestRecord,
-    "standardCode" | "requirementCode" | "requirement" | "result" | "verdict"
-  >
+  Pick<TestRecord, "standardCode" | "requirement" | "result" | "verdict">
 >;
 
 /**

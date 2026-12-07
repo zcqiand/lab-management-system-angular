@@ -4,6 +4,7 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { TestRecordExt } from "./testRecordExt";
 
 export interface TestRecord {
   id: string;
@@ -11,7 +12,8 @@ export interface TestRecord {
   sampleId: string;
   parameterCode: string;
   standardCode?: string;
-  requirementCode?: string;
+  /** 动态表单采集数据（key-value 原值 + 计算产物快照），缺省 {}。 */
+  ext: TestRecordExt;
   requirement: string;
   result: string;
   verdict?: string;

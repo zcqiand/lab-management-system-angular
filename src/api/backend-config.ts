@@ -103,6 +103,17 @@ export function getRulesApiUrl(): string {
   return IS_PROD_BUILD() ? "https://lab-rules.xiangru.uk" : "http://localhost:5214";
 }
 
+/** print 渲染服务（print 渲染服务 SPA 直连移植批 2026-12-07，镜像 react fc6c504，
+ *  nextjs 7262ce0 语义正典）。报告预览三步链（GET /api/print/templates 反查
+ *  templateCode → GET /templates/{code}/schema fieldKeys → POST /render）浏览器
+ *  跨域直连 print 5215（print 侧 CORS 白名单放行本仓 dev/prod origin，print 仓
+ *  8a63d0d + e742dfa）；Bearer JWT 随直连请求透传。angular 无构建期 env 注入点
+ *  ——IS_PROD_BUILD() 构建形态判（getRulesApiUrl 同款），deploy 链接入时 prod
+ *  域名即取真值。 */
+export function getPrintApiUrl(): string {
+  return IS_PROD_BUILD() ? "https://lab-print.xiangru.uk" : "http://localhost:5215";
+}
+
 /** 写运行时覆盖；注册表外 mode 直接 throw（防脏值静默失效） */
 export function setBackendOverride(mode: BackendMode): void {
   const hit = KNOWN_BACKENDS.find((b) => b.mode === mode);

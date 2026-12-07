@@ -62,7 +62,6 @@ const EMPTY_FORM: Record<string, string> = {
   inspectionParameterCode: "",
   testingStandardCode: "",
   algorithmType: "manual",
-  specimenCount: "1",
   roundingRule: "",
   remark: "",
 };
@@ -129,15 +128,6 @@ const EMPTY_FORM: Record<string, string> = {
               <mat-option [value]="a.value">{{ a.label }}</mat-option>
             }
           </mat-select>
-        </mat-form-field>
-        <mat-form-field>
-          <mat-label>试件数量</mat-label>
-          <input
-            matInput
-            name="specimenCount"
-            type="number"
-            [(ngModel)]="form['specimenCount']"
-          />
         </mat-form-field>
         <mat-form-field>
           <mat-label>修约规则</mat-label>
@@ -237,8 +227,8 @@ export class CalcMethodFormDialogComponent {
         <div class="card">
           <h2>计算方法维护</h2>
           <p class="desc">
-            M06.F05 计算方法（复合主键：检测项目 + 检测参数）——算法类型 + 试件数量 +
-            修约规则
+            M06.F05 计算方法（复合主键：检测项目 + 检测参数）——算法类型 + 修约规则
+            （specimenCount 已随契约退役，ADR-0056）
           </p>
 
           <div class="toolbar">
@@ -272,7 +262,6 @@ export class CalcMethodFormDialogComponent {
                   <th>检测参数</th>
                   <th>判定标准</th>
                   <th>算法类型</th>
-                  <th>试件数量</th>
                   <th>备注</th>
                   <th class="w32">操作</th>
                 </tr>
@@ -304,7 +293,6 @@ export class CalcMethodFormDialogComponent {
                         algoLabel(row.algorithmType)
                       }}</span>
                     </td>
-                    <td>{{ row.specimenCount }}</td>
                     <td class="muted-xs">{{ row.remark ?? "-" }}</td>
                     <td class="ops">
                       <button
@@ -525,7 +513,6 @@ export class CalculationMethodListComponent {
           inspectionParameterCode: editing.inspectionParameterCode,
           testingStandardCode: editing.testingStandardCode ?? "",
           algorithmType: editing.algorithmType,
-          specimenCount: String(editing.specimenCount ?? 1),
           roundingRule: editing.roundingRule ?? "",
           remark: editing.remark ?? "",
         }
@@ -556,7 +543,6 @@ export class CalculationMethodListComponent {
       inspectionParameterCode: form["inspectionParameterCode"] ?? "",
       testingStandardCode: form["testingStandardCode"] || undefined,
       algorithmType: form["algorithmType"] as CalculationAlgorithmType,
-      specimenCount: Number(form["specimenCount"]) || 1,
       roundingRule: form["roundingRule"] || undefined,
       remark: form["remark"] || undefined,
     };

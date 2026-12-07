@@ -19,7 +19,7 @@ const VERDICT_OPTIONS = ["合格", "不合格", "符合", "不符合"] as const;
     <div class="card">
       <div class="head">
         <span class="name">
-          {{ parameter().canonicalName || parameter().name
+          {{ parameter().name
           }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
         </span>
       </div>
@@ -40,7 +40,7 @@ const VERDICT_OPTIONS = ["合格", "不合格", "符合", "不符合"] as const;
         <div>
           <label>技术要求</label>
           <select
-            [value]="record()?.requirementCode ?? ''"
+            [value]="selectedReqKey()"
             (change)="onReqChange($any($event.target).value)"
             [disabled]="readOnly()"
           >
@@ -142,10 +142,18 @@ export class DefaultParamCardComponent extends ParamCardBase {
     return this.techReqs().filter((r) => r.inspectionParameterCode === p.code);
   });
 
+  // requirementCode 已随契约退役（ADR-0056）——落库只有 requirement 文本，
+  // 回显按标签反查 option key；未命中回退空（选「—」）。
+  protected readonly selectedReqKey = computed(() => {
+    const saved = this.record()?.requirement;
+    if (!saved) return "";
+    const hit = this.reqOptions().find((r) => requirementLabel(r) === saved);
+    return hit ? techReqKey(hit) : "";
+  });
+
   protected onReqChange(value: string): void {
     const found = this.reqOptions().find((r) => techReqKey(r) === value);
     this.emitChange({
-      requirementCode: value,
       requirement: found ? requirementLabel(found) : "",
     });
   }

@@ -4,14 +4,12 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
-import type { ExtFieldDef } from "./extFieldDef";
 
 export interface UpdateInspectionReportNameRequest {
   name?: string;
   fullName?: string;
   templatePath?: string;
   summaryName?: string;
-  extFields?: ExtFieldDef[];
   description?: string;
   sortOrder?: number;
 }

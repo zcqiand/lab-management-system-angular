@@ -9,9 +9,7 @@ import type { CreateParamInterfaceRequestConfig } from "./createParamInterfaceRe
 export interface CreateParamInterfaceRequest {
   code: string;
   name?: string;
-  componentPath: string;
   description?: string;
-  isOfficial?: boolean;
-  sortOrder?: number;
+  version?: number;
   config?: CreateParamInterfaceRequestConfig;
 }

@@ -4,6 +4,7 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { RetestMode } from "./retestMode";
 import type { FlowStatus } from "./flowStatus";
 import type { FlowHistoryEntry } from "./flowHistoryEntry";
 import type { ReceiptResult } from "./receiptResult";
@@ -37,6 +38,7 @@ export interface SampleReceipt {
   testStartDate?: string;
   testEndDate?: string;
   originalRecordNo?: string;
+  retestMode?: RetestMode;
   remark?: string;
   judgmentBasis?: string[];
   testingBasis?: string[];

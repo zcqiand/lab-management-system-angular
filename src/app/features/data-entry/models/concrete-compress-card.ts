@@ -54,8 +54,7 @@ export function parseRecordResult(raw: string | undefined): {
   template: `
     <div class="card">
       <div class="name">
-        {{ parameter().canonicalName || parameter().name
-        }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
+        {{ parameter().name }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
       </div>
       <table>
         <thead>

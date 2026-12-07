@@ -4,11 +4,11 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
-import type { ParamInterfaceLinkConfig } from "./paramInterfaceLinkConfig";
 
 export interface ParamInterfaceLink {
   inspectionParameterCode: string;
   paramInterfaceCode: string;
   reportNameCode?: string;
-  config?: ParamInterfaceLinkConfig;
+  /** 绑定的检测依据 code，可空=不限依据。 */
+  inspectionStandardCode?: string;
 }

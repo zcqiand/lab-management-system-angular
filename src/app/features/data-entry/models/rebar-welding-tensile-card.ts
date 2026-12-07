@@ -52,7 +52,7 @@ function autoVerdict(
     <div class="card">
       <div class="head">
         <span class="name">
-          {{ parameter().canonicalName || parameter().name
+          {{ parameter().name
           }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
           <span class="sub">3 试件 / JGJ/T 27-2014</span>
         </span>

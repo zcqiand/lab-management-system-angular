@@ -22,8 +22,6 @@ export interface CreateSampleRequest {
   supplyUnit?: string;
   arrivalDate?: string;
   samplingDate?: string;
-  curingCondition?: string;
-  age?: string;
   ext?: CreateSampleRequestExt;
   remark?: string;
 }

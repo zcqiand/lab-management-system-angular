@@ -24,8 +24,6 @@ export interface Sample {
   supplyUnit?: string;
   arrivalDate?: string;
   samplingDate?: string;
-  curingCondition?: string;
-  age?: string;
   ext: SampleExt;
   remark?: string;
   createdAt: string;

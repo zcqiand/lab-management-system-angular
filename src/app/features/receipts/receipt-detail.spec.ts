@@ -1,6 +1,6 @@
 // M03.F09 接样单详情 DOM 测试（REQ-2026-031 L-T3①，移植自
 // lab-management-system-react/tests/features/receipts/receiptDetail.dom.test.tsx，
-// 真链路语义 1:1；报告预览弹窗本批为占位壳——docx 渲染链独立切片）。
+// 真链路语义 1:1；报告预览弹窗走 print 渲染服务 SPA 直连（fc6c504 同款）。
 //
 // 数据源：lab_dev.sample_receipts（GET /api/receipts/:id）。
 // 锚定 shared 种子首行 RECEIPT-FM-0001（globalSetup 每次跑前 upsert，固定 id +

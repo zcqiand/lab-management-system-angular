@@ -4,8 +4,11 @@
 //
 // 简化版（对齐 nextjs REF，单 Tab 而非 2 Tab）：
 //   - 顶部筛选条（keyword input，Enter/搜索按钮触发）
-//   - 表格：编码 / 组件路径 / 排序
+//   - 表格：编码 / 名称 / 版本
 //   - 关联参数走 /inspection-parameter-param-interfaces 端点，本批只做主表 CRUD
+//
+// 契约形变（ADR-0056，react b90189f 同批收口）：componentPath/isOfficial/sortOrder
+// 已随契约退役，界面真源 = config 表单结构 schema（{ title?, fields[], computed?, params? }）。
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
@@ -23,6 +26,18 @@ import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { ParamInterfacesService } from "../../../api/endpoints/param-interfaces/param-interfaces.service";
 import { compactParams } from "../../../api/params";
 import type { ParamInterface } from "../../../api/endpoints/model/paramInterface";
+
+/** config JSON 文本 → 契约 config 对象；空串=不传（undefined）；非法 JSON → null（调用方报错）。 */
+function parseConfig(text: string): Record<string, unknown> | null | undefined {
+  if (!(text ?? "").trim()) return undefined;
+  try {
+    const v: unknown = JSON.parse(text);
+    if (v === null || typeof v !== "object" || Array.isArray(v)) return null;
+    return v as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
 
 @Component({
   selector: "app-param-interface-form-dialog",
@@ -61,12 +76,22 @@ import type { ParamInterface } from "../../../api/endpoints/model/paramInterface
           />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>组件路径 *</mat-label>
-          <input matInput name="componentPath" [(ngModel)]="body.componentPath" />
+          <mat-label>名称</mat-label>
+          <input matInput name="name" [(ngModel)]="body.name" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>排序</mat-label>
-          <input matInput name="sortOrder" type="number" [(ngModel)]="body.sortOrder" />
+          <mat-label>描述</mat-label>
+          <input matInput name="description" [(ngModel)]="body.description" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>表单结构 config（JSON 对象，可空）</mat-label>
+          <textarea
+            matInput
+            name="configText"
+            class="config-text"
+            rows="6"
+            [(ngModel)]="body.configText"
+          ></textarea>
         </mat-form-field>
       </div>
     </mat-dialog-content>
@@ -100,6 +125,11 @@ import type { ParamInterface } from "../../../api/endpoints/model/paramInterface
       mat-form-field {
         width: 100%;
       }
+      .config-text {
+        font-family: monospace;
+        font-size: 0.8125rem;
+        min-height: 8rem;
+      }
     `,
   ],
 })
@@ -115,28 +145,38 @@ export class ParamInterfaceFormDialogComponent {
   body = this.data.editing
     ? {
         code: this.data.editing.code,
-        componentPath: this.data.editing.componentPath,
-        sortOrder: String(this.data.editing.sortOrder ?? 0),
+        name: this.data.editing.name ?? "",
+        description: this.data.editing.description ?? "",
+        configText: this.data.editing.config
+          ? JSON.stringify(this.data.editing.config, null, 2)
+          : "",
       }
-    : { code: "", componentPath: "", sortOrder: "0" };
+    : { code: "", name: "", description: "", configText: "" };
 
   /** 接口失败留在弹窗并显示错误（react toast 语义）。 */
   async submit(): Promise<void> {
     this.saveError.set(null);
-    const payload = {
-      componentPath: this.body.componentPath,
-      sortOrder: Number(this.body.sortOrder) || 0,
-    };
+    const config = parseConfig(this.body.configText);
+    if (config === null) {
+      this.saveError.set("config 非合法 JSON 对象");
+      return;
+    }
     try {
       if (this.data.editing) {
         await firstValueFrom(
-          this.api.paramInterfacesUpdateParamInterface(this.data.editing.code, payload),
+          this.api.paramInterfacesUpdateParamInterface(this.data.editing.code, {
+            name: this.body.name || undefined,
+            description: this.body.description || undefined,
+            config,
+          }),
         );
       } else {
         await firstValueFrom(
           this.api.paramInterfacesCreateParamInterface({
             code: this.body.code,
-            ...payload,
+            name: this.body.name || undefined,
+            description: this.body.description || undefined,
+            config,
           }),
         );
       }
@@ -209,7 +249,7 @@ export class ParamInterfaceConfirmDialogComponent {
             <mat-label>搜索</mat-label>
             <input
               matInput
-              placeholder="按编码 / 组件路径搜索"
+              placeholder="按编码 / 名称搜索"
               [value]="keyword()"
               (input)="keyword.set($any($event.target).value)"
               (keyup.enter)="load()"
@@ -229,8 +269,8 @@ export class ParamInterfaceConfirmDialogComponent {
             <thead>
               <tr>
                 <th>编码</th>
-                <th>组件路径</th>
-                <th>排序</th>
+                <th>名称</th>
+                <th>版本</th>
                 <th class="ops">操作</th>
               </tr>
             </thead>
@@ -243,8 +283,8 @@ export class ParamInterfaceConfirmDialogComponent {
               @for (r of items(); track r.code) {
                 <tr data-fn="M06.F08.I01">
                   <td class="mono">{{ r.code }}</td>
-                  <td class="mono">{{ r.componentPath }}</td>
-                  <td class="muted-xs">{{ r.sortOrder }}</td>
+                  <td>{{ r.name ?? "—" }}</td>
+                  <td class="muted-xs">{{ r.version }}</td>
                   <td class="ops">
                     <button mat-button (click)="openEdit(r)">编辑</button>
                     <button mat-button class="danger" (click)="askDelete(r)">删除</button>

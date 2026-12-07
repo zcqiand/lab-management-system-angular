@@ -77,9 +77,6 @@ const param = (code: string, name: string, unit?: string): InspectionParameter =
   ({
     code,
     name,
-    rawName: name,
-    canonicalName: name,
-    aliases: [],
     unit,
     sourceType: "official",
     sortOrder: 1,

@@ -27,7 +27,7 @@ const MANUAL_VERDICTS = ["合格", "不合格"] as const;
     <div class="card">
       <div class="head">
         <span class="name">
-          {{ parameter().canonicalName || parameter().name
+          {{ parameter().name
           }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
         </span>
         <span
@@ -244,7 +244,13 @@ export class StrengthCardBaseComponent extends ParamCardBase {
     effect(() => {
       if (this.reqInitialized()) return;
       const first = this.reqOptions()[0];
-      const initial = this.record()?.requirementCode ?? (first ? techReqKey(first) : "");
+      // requirementCode 已随契约退役（ADR-0056）——落库只有 requirement 文本，
+      // 回显按标签反查 option；未命中回退首个 verified 要求。
+      const saved = this.record()?.requirement;
+      const byLabel = saved
+        ? this.reqOptions().find((r) => requirementLabel(r) === saved)
+        : undefined;
+      const initial = byLabel ? techReqKey(byLabel) : first ? techReqKey(first) : "";
       this.reqId.set(initial);
       this.reqInitialized.set(true);
     });
@@ -287,7 +293,6 @@ export class StrengthCardBaseComponent extends ParamCardBase {
       this.cardChange()({
         ...patch,
         verdict: autoVerdict(res.mean, req),
-        requirementCode: nextReqId,
         requirement: req ? requirementLabel(req) : "",
       });
     } else if (manualVerdict !== undefined) {

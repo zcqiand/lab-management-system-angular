@@ -134,9 +134,6 @@ const param = (code: string, name: string): InspectionParameter =>
   ({
     code,
     name,
-    rawName: name,
-    canonicalName: name,
-    aliases: [],
     unit: "MPa",
     sourceType: "official",
     sortOrder: 1,
@@ -145,7 +142,6 @@ const param = (code: string, name: string): InspectionParameter =>
   }) as InspectionParameter;
 
 const verifiedReq: TechnicalRequirement = {
-  tenantId: "TENANT-TEST",
   inspectionObjectCode: "OBJ-SP01-P1",
   inspectionParameterCode: "IP-0556",
   judgmentStandardCode: "GB 175-2023",
@@ -213,8 +209,8 @@ fnTest(
     fillLoads(el, "80"); // → 50 MPa ≥ 17
     const last = patches.at(-1)!;
     expect(last.verdict).toBe("合格");
-    // 契约实体无 id：requirementCode 现在是复合键 techReqKey（判定标准|品牌|型号|等级|规格）
-    expect(last.requirementCode).toBe("GB 175-2023||||");
+    // requirementCode 已随契约退役（ADR-0056）：卡片只上报 requirement 展示文本
+    expect(last.requirement).toBe("≥ 17");
   },
 );
 

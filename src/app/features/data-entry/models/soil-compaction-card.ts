@@ -109,7 +109,7 @@ function parseResult(raw: string | undefined, count: number): CompactionPoint[] 
   template: `
     <div class="card" data-fn="M03.F03.I03">
       <div class="head">
-        <span class="name">{{ parameter().canonicalName || parameter().name }}</span>
+        <span class="name">{{ parameter().name }}</span>
         <span class="sub">GB/T 50123-2019 击实试验</span>
       </div>
 

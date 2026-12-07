@@ -110,7 +110,7 @@ function parseResult(raw: string | undefined, count: number): ParsedState {
   template: `
     <div class="card" data-fn="M03.F03.I03">
       <div class="head">
-        <span class="name">{{ parameter().canonicalName || parameter().name }}</span>
+        <span class="name">{{ parameter().name }}</span>
         <label class="max-label">
           最大干密度（g/cm³）：
           <input

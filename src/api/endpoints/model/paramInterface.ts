@@ -9,10 +9,10 @@ import type { ParamInterfaceConfig } from "./paramInterfaceConfig";
 export interface ParamInterface {
   code: string;
   name?: string;
-  componentPath: string;
   description?: string;
-  isOfficial?: boolean;
-  sortOrder: number;
+  /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
+  version: number;
+  /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
   config?: ParamInterfaceConfig;
   createdAt: string;
   updatedAt: string;

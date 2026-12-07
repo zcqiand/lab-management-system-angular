@@ -5,7 +5,7 @@
 // UI 模式（对齐 REF nextjs ReceiptDetailPage）：
 //   - 接样信息表（委托书 / 工程 / 取样 / 检测类别 / 流程状态 / 报告参数等）
 //   - 流程历史时间线（M03.F09.I02，flowHistory 全部条目按 at 倒序）
-//   - 「报告预览」按钮（M03.F09.I03）→ 弹窗（L-T3③-tail 真化：docx 渲染链在
+//   - 「报告预览」按钮（M03.F09.I03）→ 弹窗（print 渲染服务 SPA 直连链在
 //     data-entry/report-preview-modal，本组件只是 mat-dialog 薄壳宿主）
 //   - 「返回」按钮 → history back
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
@@ -263,7 +263,7 @@ export class ReceiptDetailComponent {
 
 /**
  * 报告预览弹窗宿主（mat-dialog 薄壳）。真链路在 data-entry 域的
- * ReportPreviewModalComponent（docxtemplater 填充 → docx-preview 渲染，
+ * ReportPreviewModalComponent（print 渲染服务 SPA 直连三步链，fc6c504 同款；
  * REQ-2026-031 L-T3③-tail 真化）；标题「报告预览 — {委托书编号}」由其内部
  * header 提供（react ReportPreviewModal 同源），无模板分支语义 1:1。
  */

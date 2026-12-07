@@ -22,7 +22,22 @@ import {
   signal,
 } from "@angular/core";
 
-import type { ExtFieldDef } from "../../../api/endpoints/model/extFieldDef";
+/**
+ * 扩展属性补录的字段定义（2026-11-10 人裁：来源改为报告名称界面 schema 的 fields，
+ * 由 schema 形状 { field, label, type: input/number/select, required?, options? } 映射——
+ * orval ExtFieldDef 已随契约退役，react b90189f ExtFieldDefLike 同款）。
+ * type 可省 → 按 text 渲染。
+ */
+export interface ExtFieldDefLike {
+  key: string;
+  label: string;
+  type?: "text" | "number" | "date" | "select";
+  required?: boolean;
+  options?: string[];
+  tag?: string;
+  /** 录入位置（原 ExtFieldDefSource；'receipt'=走接样单字段，本版仍只落 Sample.ext）。 */
+  source?: string;
+}
 
 @Component({
   selector: "app-sample-ext-fields-modal",
@@ -161,8 +176,8 @@ import type { ExtFieldDef } from "../../../api/endpoints/model/extFieldDef";
 })
 export class SampleExtFieldsModalComponent {
   readonly open = input(false);
-  /** 当前报告类别的 ext 字段定义（来自 InspectionReportName.extFields）。空数组 → 弹窗直接关闭。 */
-  readonly extFields = input.required<ExtFieldDef[]>();
+  /** 当前报告类别的 ext 字段定义（来自报告名称界面 schema fields）。空数组 → 弹窗直接关闭。 */
+  readonly extFields = input.required<ExtFieldDefLike[]>();
   /** 当前样品的 ext 现状（首次进入时填进表单），可能为空对象。 */
   readonly initialExt = input<Record<string, string> | undefined>(undefined);
   /** 模板中的占位符 tag → 字段 key 映射（extField.tag ?? extField.key）。补录说明用。 */

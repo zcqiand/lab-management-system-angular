@@ -4,7 +4,6 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
-import type { ExtFieldDef } from "./extFieldDef";
 
 export interface InspectionReportName {
   code: string;
@@ -12,7 +11,6 @@ export interface InspectionReportName {
   fullName?: string;
   templatePath?: string;
   summaryName?: string;
-  extFields?: ExtFieldDef[];
   description?: string;
   sortOrder: number;
   createdAt: string;

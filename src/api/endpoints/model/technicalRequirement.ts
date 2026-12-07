@@ -10,7 +10,6 @@ import type { RequirementJudgmentMode } from "./requirementJudgmentMode";
 import type { RequirementVerificationStatus } from "./requirementVerificationStatus";
 
 export interface TechnicalRequirement {
-  tenantId: string;
   inspectionObjectCode: string;
   inspectionParameterCode: string;
   judgmentStandardCode: string;

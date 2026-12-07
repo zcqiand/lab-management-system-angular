@@ -346,7 +346,7 @@ export class DataEntryComponent {
             }
             @for (p of parameters(); track p.code) {
               <option [value]="p.code" [selected]="p.code === activeParamCode()">
-                {{ p.canonicalName || p.name }}
+                {{ p.name }}
               </option>
             }
           </select>

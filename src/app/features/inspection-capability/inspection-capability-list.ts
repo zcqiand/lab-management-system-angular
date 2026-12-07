@@ -911,8 +911,6 @@ export class InspectionCapabilityListComponent {
             this.api.inspectionDictionaryCreateParameter({
               code: (form["code"] as string) ?? "",
               name: (form["name"] as string) ?? "",
-              rawName: (form["name"] as string) ?? "",
-              canonicalName: (form["name"] as string) ?? "",
               unit: (form["unit"] as string) || undefined,
               sourceType: ((form["sourceType"] as string) ||
                 "custom") as InspectionParameterSourceType,

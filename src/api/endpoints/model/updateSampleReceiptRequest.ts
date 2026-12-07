@@ -4,6 +4,7 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { RetestMode } from "./retestMode";
 
 export interface UpdateSampleReceiptRequest {
   contractId?: string;
@@ -32,6 +33,7 @@ export interface UpdateSampleReceiptRequest {
   testStartDate?: string;
   testEndDate?: string;
   originalRecordNo?: string;
+  retestMode?: RetestMode;
   remark?: string;
   judgmentBasis?: string[];
   testingBasis?: string[];

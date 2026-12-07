@@ -5,4 +5,7 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。
+ */
 export type ParamInterfaceConfig = { [key: string]: unknown };

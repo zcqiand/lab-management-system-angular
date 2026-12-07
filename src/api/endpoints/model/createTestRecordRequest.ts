@@ -4,12 +4,13 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { CreateTestRecordRequestExt } from "./createTestRecordRequestExt";
 
 export interface CreateTestRecordRequest {
   sampleId: string;
   parameterCode: string;
   standardCode?: string;
-  requirementCode?: string;
+  ext?: CreateTestRecordRequestExt;
   requirement: string;
   result: string;
   verdict?: string;

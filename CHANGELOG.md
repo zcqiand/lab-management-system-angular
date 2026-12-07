@@ -4,6 +4,82 @@
 
 ## [Unreleased]
 
+### print 渲染服务 SPA 直连移植批（2026-12-07，镜像 lab-react fc6c504；print 仓 CORS 同批 e742dfa）
+
+- feat(preview): **docx 兜底退役 + print 渲染服务 SPA 直连移植批（镜像 lab-react
+  fc6c504 正典；print 仓 8a63d0d CORS 白名单放行本仓 dev/prod origin，
+  deploy 侧存量 reconcile 正典=lab-nextjs 30cdb3d，print 仓同批 e742dfa）**——
+  ReportPreviewModal 重写为 print 直连唯一路径（三步链 GET /api/print/templates
+  反查 templateCode（basename 全等）→ GET /templates/{code}/schema fieldKeys →
+  POST /render {templateCode,fields} → PDF blob；仅 URL 前缀换
+  `getPrintApiUrl()`（backend-config.ts 新增，IS_PROD_BUILD 分流
+  `https://lab-print.xiangru.uk` / dev `http://localhost:5215`——angular 无
+  VITE_* 注入点，react 的 env 四件改形按仓内现状对齐为 backend-config 常量分流，
+  语义等价偏差已注记）；错误面：5xx/不可达=「打印服务不可达」、print 语义
+  {code,message} 原样上浮、登记面外（PDF_TEMPLATES 或 print manifest 任一不含）
+  显式「模板未登记」禁前缀推导（ADR-0019 同款 fail-fast 口径）；Bearer JWT 直连
+  透传（localStorage `lab.accessToken` 与 orval config 同源）；打印=打印专用
+  iframe contentWindow.print（pdfUrl 未就绪早退、contentWindow 缺失 console.error
+  不降级 window.print）；iframe blob: URL 绑定经 DomSanitizer
+  bypassSecurityTrustResourceUrl 信任（Angular 安全语义特有环节，react 无此步；
+  raw URL 留 signal 供 revoke/打印判定）。docx 删件 ×89（public/templates 全目录
+  59 = 30 docx + 29 inject.json + src/data/templates docx ×30；src inject.json
+  ×29 保留照 react 正典）；docx-preview/docxtemplater/pizzip 依赖三件出；
+  orval regen 产 print/calc/report-name-interfaces SDK（API 面只认生成物，
+  regen 后 `prettier --write "src/api/endpoints/**/*"` 收敛格式噪声——orval
+  原始输出未过 prettier）；manifests.ts 整文件对齐 react post-commit 版
+  （PDF_TEMPLATES 30 项回放 + 68 格陈旧欠账 repoint + 随批 bonus 收 110 死源
+  repoint ×6 格——react 后续 110 repoint 批未单回放 angular，本批整文件复制
+  一次对齐，向 shared 单源收敛）；report-template-data.ts 摘
+  ensureAllDocxTags/ensureAllDocxTagsFromBuffer、新增
+  resolveTemplateCode（react 同款）；receipt-detail.ts 两处 docx 渲染链注释改
+  print 直连措辞。
+- feat(contract): **shared 契约漂移收口随批（angular 欠 react b90189f 批，regen
+  反映 shared 413cb67 后契约，消费面镜像 react 收敛做法）**——
+  `requirementCode` 退役（ADR-0056）：ParamCardPatch 摘 requirementCode、
+  DefaultParamCard/StrengthCardBase 落库只上报 requirement 文本、回显按
+  requirementLabel 标签反查 option（strength-card-base 初始化
+  byLabel 反查 + default-param-card selectedReqKey computed）；
+  `Sample.age/curingCondition` 退役：assembleConcreteReport 改 `s.ext?.["age"]` /
+  `s.ext?.["curingCondition"]`（react 同款）；`CalculationMethod.specimenCount`
+  摘除：calculation-method-list 表格列/表单试件数量输入/EMPTY_FORM/编辑回填/
+  save payload 五处摘除（react 同款）；`ParamInterface.componentPath/isOfficial/
+  sortOrder` 摘除：param-interface-list 表格列改 编码/名称/版本、弹窗表单改
+  code+name+description+config JSON（textarea + parseConfig：空串不传/非 JSON
+  对象报错，react 逐字镜像）；`InspectionParameter` 四字段
+  （rawName/canonicalName/methodText/aliases）退役消费面收敛 10 处模板面
+  （canonicalName||name→name ×9 卡片 + data-entry.ts）+ 提交面 1 处
+  （inspection-capability-list createParameter 摘 rawName/canonicalName 两键）
+  + spec fixture ×6（cement-strength/concrete-cards/particle-gradation/
+  rebar-mech/rebar-welding/soil-cards 删 fixture 行）；ExtFieldDef 退役：
+  sample-ext-fields-modal 本地 `ExtFieldDefLike`、report-name-list extFields
+  面退役（textarea/payload/断言，react b90189f 消费态镜像）；cement-strength
+  spec 断言按新契约形状改写（requirement 文本 `≥ 17` + fixture 摘 tenantId）。
+- test(preview): **新测试 report-preview-modal.spec.ts 8 例（镜像 react
+  pdfPreviewModal.dom.test.tsx 成 Angular spec 形，fnTest 挂 M03.F09.I03，
+  全离线）**——SamplesService/TestRecordsService useValue stub +
+  `vi.stubGlobal` fetch 按 `http://localhost:5215` 前缀分流三端点 +
+  `vi.hoisted`+`vi.mock` generated JSON 实现报告名称主数据逐用例可写（react 走
+  SDK 装载、angular 为构建期静态 import——语义等价偏差已注记文件头）；
+  URL.createObjectURL/revokeObjectURL beforeAll mock；覆盖 三步链 happy path/
+  5xx 不可达红条/语义 message 上浮/登记面外「模板未登记」/无 PDF_TEMPLATES
+  命中同语义/打印分流 iframe/关闭 revoke。红-first 经 phase lock（写测试入红→
+  gate --only L4 红证落 `.state/red.json`→`phase.py --to green`→实现落位；
+  angular 栈不在 phase_paths 映射 hook 不拦，纪律照走——映射补录挂账在案）。
+  **正式门 5 假红根修回放（2026-12-07，探针三面取证）**：首版 8 例中 5 例假红，
+  根因①=JSON 模块 vi.mock 不生效（JSON 模块绕过 vitest mock 注册表——探针实锤
+  alias 导入返回真 JSON 非 live 数组；且组件 RN→templatePath 索引是模块作用域
+  Object.fromEntries 快照，逐用例改数组本就到不了 pickTemplateUrl/
+  registeredBasename）→ 组件改出 `loadReportNameTemplates` 装载缝（生产装载
+  generated JSON 一次，测试逐用例重装载——镜像 react initReportTemplateData
+  运行时装载语义，react 是 SDK 运行时取数本就可逐用例覆写）；run 的 extFields
+  查询同缝改读仓行集；根因②=zoneless TestBed 下 effect cleanup 四面不冲洗
+  （重跑/destroy/TestBed.tick/whenStable 探针全空）→ 销毁面 revoke 改挂
+  `DestroyRef.onDestroy`（探针实证同步可靠；effect cleanup 保留作重跑面语义）。
+  修后 8/8 绿。
+  **同步清单**：print 仓同批 e742dfa（deploy 脚本三处 + .env.example/.env.test
+  + CHANGELOG）；react/nextjs 只读未触碰。
+
 ### prod 部署链新建批（2026-12-06 人裁：angular X15 进 deploy 链，saas-angular 同款形状）
 
 - chore(deploy 链五件套+模板)：Dockerfile（node:24-alpine builder `npm run build`

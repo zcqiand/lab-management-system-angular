@@ -48,7 +48,7 @@ interface NumericConfig {
     <div class="card">
       <div class="head">
         <span class="name">
-          {{ parameter().canonicalName || parameter().name
+          {{ parameter().name
           }}{{ parameter().unit ? "（" + parameter().unit + "）" : "" }}
           <span class="sub">
             {{ count() }} 组{{

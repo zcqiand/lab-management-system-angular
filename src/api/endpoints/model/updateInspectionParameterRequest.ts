@@ -8,10 +8,6 @@ import type { InspectionParameterSourceType } from "./inspectionParameterSourceT
 
 export interface UpdateInspectionParameterRequest {
   name?: string;
-  rawName?: string;
-  canonicalName?: string;
-  methodText?: string;
-  aliases?: string[];
   unit?: string;
   sourceType?: InspectionParameterSourceType;
   sortOrder?: number;

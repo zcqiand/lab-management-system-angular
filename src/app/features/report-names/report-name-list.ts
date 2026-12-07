@@ -1,11 +1,14 @@
-// M06.F07 报告名称维护 — 列表 + MatDialog 弹窗（基础信息 + extFields 模板）。
+// M06.F07 报告名称维护 — 列表 + MatDialog 弹窗（基础信息）。
 // 移植自 lab-management-system-react/src/features/report-names/ReportNameList.tsx
 //（REQ-2026-031 L-T1③，行为 1:1；react Dialog → MatDialog，toast → 弹窗内错误条）。
 //
 // 简化版（对齐 nextjs REF，单 Tab 而非 5 Tab）：
 //   - 顶部筛选条（keyword input，Enter/搜索按钮触发）
 //   - 表格：编码 / 简称 / 全称 / 模板路径 / 排序
-//   - extFields 是 JSON 数组字符串（textarea 输入），保存时 JSON.parse
+//
+// 契约形变：InspectionReportName.extFields 已随 ExtFieldDef 退役（shared 413cb67
+// 契约漂移收口，react b90189f 同款）——样品扩展属性界面真源改为报告名称界面
+//（report-name-interfaces，schema 驱动），维护页另批。
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
@@ -24,10 +27,9 @@ import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { ReportNamesService } from "../../../api/endpoints/report-names/report-names.service";
 import { compactParams } from "../../../api/params";
 import type { InspectionReportName } from "../../../api/endpoints/model/inspectionReportName";
-import type { ExtFieldDef } from "../../../api/endpoints/model/extFieldDef";
 import { ReportNameLinkDialogComponent } from "./report-name-link-dialog";
 
-/** 表单体：extFieldsText 是 textarea 里的 JSON 数组字符串。 */
+/** 表单体。 */
 interface ReportNameBody {
   code: string;
   name: string;
@@ -35,7 +37,6 @@ interface ReportNameBody {
   templatePath: string;
   description: string;
   sortOrder: string;
-  extFieldsText: string;
 }
 
 @Component({
@@ -58,8 +59,7 @@ interface ReportNameBody {
         @if (data.editing) {
           修改字段后保存。
         } @else {
-          创建一条报告名称记录。extFields 为 JSON 数组格式，例如
-          <code>[&#123;key:"x",label:"X"&#125;]</code>。
+          创建一条报告名称记录。
         }
       </p>
       @if (saveError(); as err) {
@@ -91,16 +91,6 @@ interface ReportNameBody {
           <input matInput name="description" [(ngModel)]="body.description" />
         </mat-form-field>
       </div>
-      <mat-form-field>
-        <mat-label>扩展属性 extFields（JSON 数组）</mat-label>
-        <textarea
-          matInput
-          name="extFieldsText"
-          class="mono"
-          rows="6"
-          [(ngModel)]="body.extFieldsText"
-        ></textarea>
-      </mat-form-field>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
       <button mat-button (click)="ref.close(false)">取消</button>
@@ -156,7 +146,6 @@ export class ReportNameFormDialogComponent {
         templatePath: this.data.editing.templatePath ?? "",
         description: this.data.editing.description ?? "",
         sortOrder: String(this.data.editing.sortOrder ?? 0),
-        extFieldsText: JSON.stringify(this.data.editing.extFields ?? [], null, 2),
       }
     : {
         code: "",
@@ -165,24 +154,11 @@ export class ReportNameFormDialogComponent {
         templatePath: "",
         description: "",
         sortOrder: "0",
-        extFieldsText: "[]",
       };
 
-  /** extFields 解析 + 提交；解析失败/接口失败留在弹窗并显示错误（react toast 语义）。 */
+  /** 提交；接口失败留在弹窗并显示错误（react toast 语义）。 */
   async submit(): Promise<void> {
     this.saveError.set(null);
-    let extFields: ExtFieldDef[];
-    try {
-      const v: unknown = JSON.parse(this.body.extFieldsText);
-      if (!Array.isArray(v)) {
-        this.saveError.set("extFields 必须是 JSON 数组");
-        return;
-      }
-      extFields = v as ExtFieldDef[];
-    } catch (e) {
-      this.saveError.set(`extFields 解析失败：${(e as Error).message}`);
-      return;
-    }
     const payload = {
       code: this.body.code,
       name: this.body.name,
@@ -190,7 +166,6 @@ export class ReportNameFormDialogComponent {
       templatePath: this.body.templatePath || undefined,
       description: this.body.description || undefined,
       sortOrder: Number(this.body.sortOrder) || 0,
-      extFields,
     };
     try {
       if (this.data.editing) {
@@ -257,7 +232,7 @@ export class ReportNameConfirmDialogComponent {
         <div class="header">
           <div>
             <h1>报告名称维护</h1>
-            <p class="desc">M06.F07 报告名称 + extFields 模板</p>
+            <p class="desc">M06.F07 报告名称</p>
           </div>
           <button mat-button (click)="openCreate()" data-fn="M06.F07.I01">
             新建报告名称
