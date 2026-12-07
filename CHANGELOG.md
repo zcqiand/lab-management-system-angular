@@ -4,6 +4,41 @@
 
 ## [Unreleased]
 
+### ④批 树行文分歧处置——B 类锚位重排三模块（2026-12-07，正典=lab-react fc6c504 API-face 行文；树镜像提案待人工 --approve）
+
+- fix(reports): **B1 报告阶段四页锚位重排（M03.F05-F08，b209d51 receipts 锚位重排先例）**——
+  ReportPhasePage `i02DataFn` 拆 `viewDataFn`（委托书编号链接=查看详情面=I02）+
+  `actionDataFn`（批次提交钮，F05=I07 / F06=F07=F08=I05；此前提交钮错挂 I02、
+  act 语义 ID 无锚、查看链接无锚）；review/approve/issue/archive 四 wrapper 传参
+  翻新；spec 12 例（链接 attr 全量断言 getAllByRole("link") + 按钮钮 attr）。
+  红证据=gate L4 FAIL 2026-12-07T17:38:04 落 .state/red.json。
+- fix(inspection-capability): **B2 技术要求列表锚位归位（M06.F06）**——新建钮 I02→I03、
+  编辑钮 I02→I04、弹窗保存钮补 I02（react 正典 TechnicalRequirementList 278/338/350/527 行）；
+  spec 翻 attr 实证断言（mat-button 文本在内层 wrapper span → getByRole("button") 取钮）。
+  红证据=2026-12-07T17:43:15。
+- fix(dicts): **B3 码表四页 wrapper editDataFn 归位（M04.F06-F09）**——models/
+  specifications/grades/brands 四 wrapper editDataFn I02→I03（react 四页同形
+  create=I02/edit=I03/delete=I04；此前「新建/编辑合一挂 I02」）；新用例直测
+  wrapper→子组件 input 接线（renderDict 不经 wrapper 覆盖不到此漂移面）。
+  红证据=2026-12-07T17:47:41。
+- test: B3 批测试指纹两条在册——①configureTestingModule 须在循环外只配一次
+  （循环内二次触发「test module already instantiated」）；②**EmptyError unhandled
+  rejection 逃逸链**：真链路 providers 下组件 init 在途 firstValueFrom 流被
+  TestBed 复位/fixture.destroy() 掐成空序列，loadObjects（try/finally 无 catch）
+  放 EmptyError 逃逸、把 L4 整门拖红且错误被归到后续 receipts-list.spec.ts 名下
+  （两轮实锤）——根修=该用例改 fake 数据服务 of({items: []}) 立即发射落定，不发真 HTTP。
+- 树行文（A 类 55 ID + B 类树行随批）：`docs/functions/function-tree.md` **本批未动**——
+  61 行 name/notes 镜像提案已备（.state/tree-change.json 61 条变更 approved:false
+  reason=REQ-2026-031，--report 校验过；产物 _work/angular-function-tree.new.md
+  确定性生成回验过），mirror 免批通道对已上线行文变更一律拒绝，**待人工
+  `python scripts/tree_change.py -p lab-management-system-angular --approve` 后单次 Edit 落盘**。
+- C 类五项挂账（不执行待人裁）：M01.F05.I04 refresh token 新功能+登出钮锚位连带 /
+  M03.F09.I02 angular live 时间线 vs react 废弃标记真冲突 / M05.F01.I01 nextjs 废弃
+  vs react live vs angular 已上线三态矛盾 / 三态过滤器五行 UI 缺失（M03.F02+F05-F08
+  的 I04，状态列建议回退开发中）/ M06.F09/F10 angular 落后候选后续镜像批。
+- 门禁：B1/B2/B3 各模块独立 TDD 红先绿后，全门 L0-L5 exit 0×3（B3 四跑——首跑 L1
+  prettier 格式、二三跑 EmptyError 逃逸、四跑绿收官）；phase 已翻 green。
+
 ### 后端切换器七栈扩容批（2026-12-07，镜像 lab-react 3f3c9fe 正典；同族镜像=saas-angular 9a7b71d）
 
 - feat(api): **后端切换器三→七栈扩容（2026-12-07 人裁批，待人裁清单③收官仓）**——

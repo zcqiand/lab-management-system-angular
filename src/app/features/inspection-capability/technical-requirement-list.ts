@@ -167,7 +167,7 @@ const EMPTY_FORM: Record<string, string> = {
     </mat-dialog-content>
     <mat-dialog-actions align="end">
       <button mat-button (click)="cancel()">取消</button>
-      <button mat-button (click)="save()">保存</button>
+      <button mat-button (click)="save()" data-fn="M06.F06.I02">保存</button>
     </mat-dialog-actions>
   `,
   styles: [
@@ -300,7 +300,9 @@ export class TechReqFormDialogComponent {
                 (input)="specFilter.set($any($event.target).value)"
               />
             </mat-form-field>
-            <button mat-button (click)="openCreate()" data-fn="M06.F06.I02">
+            <!-- @entry M06.F06.I03 新建技术要求（创建语义正主，④批 B2 归位；
+                 react TechnicalRequirementList 278 同形） -->
+            <button mat-button (click)="openCreate()" data-fn="M06.F06.I03">
               <mat-icon>add</mat-icon>
               新建技术要求
             </button>
@@ -365,7 +367,7 @@ export class TechReqFormDialogComponent {
                       <button
                         mat-button
                         (click)="openEdit(row)"
-                        data-fn="M06.F06.I02"
+                        data-fn="M06.F06.I04"
                         [attr.aria-label]="
                           '编辑 ' +
                           row.inspectionObjectCode +

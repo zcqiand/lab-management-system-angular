@@ -1,7 +1,7 @@
 // M06.F06 技术要求维护 DOM 测试（REQ-2026-031 L-T1②，移植自
 // lab-management-system-react/tests/features/inspection-capability/
 // inspectionCapabilityPages.dom.test.tsx M06.F06 段，真链路语义 1:1）。
-import { TestBed } from "@angular/core/testing";
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { screen, waitFor } from "@testing-library/dom";
 import { beforeEach, describe, expect } from "vitest";
 
@@ -11,10 +11,11 @@ import { realChainHttpProviders } from "../../../../tests/helpers/ng-test";
 import { typeInto } from "../../../../tests/helpers/ng-test";
 import { TechnicalRequirementListComponent } from "./technical-requirement-list";
 
-function renderTech(): void {
+function renderTech(): ComponentFixture<TechnicalRequirementListComponent> {
   TestBed.configureTestingModule({ providers: [realChainHttpProviders()] });
   const fixture = TestBed.createComponent(TechnicalRequirementListComponent);
   fixture.detectChanges();
+  return fixture;
 }
 
 beforeEach(() => {
@@ -35,14 +36,39 @@ describe("M06.F06 技术要求维护", () => {
   });
 
   fnTest(
-    ["M06.F06.I01", "M06.F06.I02", "M06.F06.I05"],
-    "F06 列表渲染（种子穿透）+ 新建按钮",
+    ["M06.F06.I01", "M06.F06.I02", "M06.F06.I03", "M06.F06.I04", "M06.F06.I05"],
+    "F06 锚位语义正主（④批 B2）：新建=I03/编辑=I04/弹窗保存=I02/删除=I05",
     async () => {
-      renderTech();
+      const fixture = renderTech();
       await waitFor(() => {
         expect(screen.getByText("新建技术要求")).toBeTruthy();
         const rows = screen.getAllByRole("row");
         expect(rows.length).toBeGreaterThan(1);
+      });
+      // 新建钮 = I03（创建语义正主；react TechnicalRequirementList 278 同形）
+      // 注：mat-button 文本在内层 span，data-fn 在 button 元素上 → getByRole 取钮
+      expect(
+        screen.getByRole("button", { name: "新建技术要求" }).getAttribute("data-fn"),
+      ).toBe("M06.F06.I03");
+      // 行内编辑钮 = I04（更新语义正主；react 338 同形）
+      const editBtns = screen
+        .getAllByRole("button", { name: /^编辑 / })
+        .map((b) => b.getAttribute("data-fn"));
+      expect(editBtns.length).toBeGreaterThan(0);
+      for (const fn of editBtns) expect(fn).toBe("M06.F06.I04");
+      // 行内删除钮 = I05（既有语义不变）
+      const delBtns = screen
+        .getAllByRole("button", { name: /^删除 / })
+        .map((b) => b.getAttribute("data-fn"));
+      expect(delBtns.length).toBeGreaterThan(0);
+      for (const fn of delBtns) expect(fn).toBe("M06.F06.I05");
+      // 弹窗保存钮 = I02（react 527 同形；照抄正典，树 I02=技术要求详情 的
+      // react code/tree 不一致在册不翻案）
+      (screen.getByRole("button", { name: "新建技术要求" }) as HTMLElement).click();
+      fixture.detectChanges();
+      await waitFor(() => {
+        const saveBtn = screen.getByRole("button", { name: "保存" });
+        expect(saveBtn.getAttribute("data-fn")).toBe("M06.F06.I02");
       });
     },
   );

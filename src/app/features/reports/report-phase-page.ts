@@ -2,7 +2,11 @@
 // 移植自 lab-management-system-react/src/features/reports/ReportPhasePage.tsx
 //（REQ-2026-031 L-T4，行为 1:1；react Dialog → MatDialog，toast → 页内提示条）。
 //
-// - 共享 ReportPhasePage（参数：stage + submitLabel + i01/i02 I-level data-fn）
+// - 共享 ReportPhasePage（参数：stage + submitLabel + i01/view/action I-level
+//   data-fn；④批树行文分歧处置 B1：i02DataFn 错挂批次提交钮已归位——
+//   viewDataFn=M03.F0x.I02 查看详情面（委托书编号链接）、actionDataFn=act 语义
+//   ID（F05=I07 审核通过/F06=I05 批准/F07=I05 发放/F08=I05 归档），照 b209d51
+//   receipts 锚位重排先例、react FlowStagePage viewDataFn/actionDataFn 同构）
 // - 4 个 page wrapper 各传一组 stage/submitLabel/data-fn（pages/report-*-page.ts）
 // - 顶部筛选 + 列表（按 flowStatus={stage} 过滤接样单）
 // - 选中行后「{submitLabel}」/「退回」按钮调阶段 act 端点推进状态机
@@ -94,12 +98,12 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
         </mat-form-field>
         <button mat-button (click)="load()">搜索</button>
         <div class="spacer"></div>
-        <!-- @entry 提交按钮（i02DataFn 由 page wrapper 透传） -->
+        <!-- @entry 提交按钮（actionDataFn=act 语义 ID，由 page wrapper 透传） -->
         <button
           mat-button
           [disabled]="submitting() || selected().size === 0"
           (click)="batchSubmit()"
-          [attr.data-fn]="i02DataFn()"
+          [attr.data-fn]="actionDataFn()"
         >
           {{ submitLabel() }}（{{ selected().size }}）
         </button>
@@ -147,9 +151,13 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
                   />
                 </td>
                 <td class="mono">
-                  <a class="code-link" [routerLink]="['/receipts', r.id]">{{
-                    r.commissionCode
-                  }}</a>
+                  <!-- @entry M03.F0x.I02 查看详情面（委托书编号链接，viewDataFn 透传） -->
+                  <a
+                    class="code-link"
+                    [routerLink]="['/receipts', r.id]"
+                    [attr.data-fn]="viewDataFn()"
+                    >{{ r.commissionCode }}</a
+                  >
                 </td>
                 <td>{{ r.projectName ?? "—" }}</td>
                 <td>
@@ -290,8 +298,10 @@ export class ReportPhasePageComponent {
   readonly submitLabel = input.required<string>();
   /** M03.F0x.I01 页锚点（表格行 data-fn） */
   readonly i01DataFn = input.required<string>();
-  /** M03.F0x.I02 提交按钮 data-fn */
-  readonly i02DataFn = input<string | undefined>(undefined);
+  /** M03.F0x.I02 查看详情面 data-fn（委托书编号链接） */
+  readonly viewDataFn = input<string | undefined>(undefined);
+  /** M03.F0x act 语义 ID 提交按钮 data-fn（F05=I07 / F06=F07=F08=I05） */
+  readonly actionDataFn = input<string | undefined>(undefined);
 
   private readonly api = inject(ReceiptsService);
   private readonly dialog = inject(MatDialog);

@@ -2,12 +2,20 @@
 // lab-management-system-react/tests/features/dicts/categoryDictPages.dom.test.tsx，
 // 真链路语义 1:1；本组用例只开弹窗不落写，拖拽排序不在 jsdom 冒烟范围）。
 import { TestBed } from "@angular/core/testing";
+import { By } from "@angular/platform-browser";
 import { fireEvent, screen, waitFor } from "@testing-library/dom";
+import { of } from "rxjs";
 import { beforeEach, describe, expect, vi } from "vitest";
 
 import { fnTest } from "../../../../tests/fn";
 import { installRealChain, SEED } from "../../../../tests/helpers/real-chain";
 import { realChainHttpProviders } from "../../../../tests/helpers/ng-test";
+import { InspectionCatalogService } from "../../../api/endpoints/inspection-catalog/inspection-catalog.service";
+import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
+import { BrandsPageComponent } from "../../pages/brands-page";
+import { GradesPageComponent } from "../../pages/grades-page";
+import { ModelsPageComponent } from "../../pages/models-page";
+import { SpecificationsPageComponent } from "../../pages/specifications-page";
 import { CategoryDictListComponent } from "./category-dict-list";
 
 // react 同款放宽：检测项目树（111 行）+ 牌号列表两轮真库请求，--all 重负载下
@@ -248,4 +256,60 @@ describe("M04.F06-F09 码表维护 4 页", () => {
     await selectRebarAndAwaitRows(fixture);
     await clickDeleteAndAwaitDialog(fixture);
   });
+
+  // ④批 B3（树行文分歧处置）：react 正典四页 wrapper 同形
+  // createDataFn=I02 / editDataFn=I03 / deleteDataFn=I04——angular 四 wrapper
+  // editDataFn 错挂 I02（新建/编辑合一），归位为 I03（更新语义正主）。
+  // 直测 wrapper→子组件 input 接线（renderDict 不经 wrapper，覆盖不到此漂移面）。
+  // 注：牌号删除测试上方仍 trace M04.F09.I03（镜像 react 测试现状——react 测试
+  // brands 删除@I03 是改号前遗留，react wrapper 自身 delete=I04；code/tree/test
+  // 三面不一致在册不翻案，照抄正典）。
+  function dictChild(
+    fixture: ReturnType<typeof TestBed.createComponent>,
+  ): CategoryDictListComponent {
+    const child = fixture.debugElement.query(By.directive(CategoryDictListComponent));
+    expect(child).toBeTruthy();
+    return child.componentInstance as CategoryDictListComponent;
+  }
+
+  fnTest(
+    ["M04.F06.I03", "M04.F07.I03", "M04.F08.I03", "M04.F09.I03"],
+    "码表四页 wrapper editDataFn=I03（更新语义正主）",
+    async () => {
+      const cases = [
+        { type: ModelsPageComponent, edit: "M04.F06.I03" },
+        { type: SpecificationsPageComponent, edit: "M04.F07.I03" },
+        { type: GradesPageComponent, edit: "M04.F08.I03" },
+        { type: BrandsPageComponent, edit: "M04.F09.I03" },
+      ] as const;
+      // 本用例只验 wrapper→子组件 input 接线，不发真 HTTP：fake 两个数据服务
+      // 用 of({items: []}) 立即发射落定——真链路 providers 下组件 init 在途
+      // firstValueFrom 流会被 TestBed 复位掐成空序列，loadObjects（try/finally
+      // 无 catch）放 EmptyError 以 unhandled rejection 逃逸、把 L4 整门拖红
+      //（2026-12-07 B3 批两轮实锤，错误被归到后续 receipts-list.spec.ts 名下）。
+      TestBed.configureTestingModule({
+        providers: [
+          {
+            provide: InspectionDictionaryService,
+            useValue: { inspectionDictionaryListObjects: () => of({ items: [] }) },
+          },
+          {
+            provide: InspectionCatalogService,
+            useValue: {
+              catalogListModels: () => of({ items: [] }),
+              catalogListSpecs: () => of({ items: [] }),
+              catalogListGrades: () => of({ items: [] }),
+              catalogListBrands: () => of({ items: [] }),
+            },
+          },
+        ],
+      });
+      for (const { type, edit } of cases) {
+        const fixture = TestBed.createComponent(type);
+        fixture.detectChanges();
+        expect(dictChild(fixture).editDataFn()).toBe(edit);
+        fixture.destroy();
+      }
+    },
+  );
 });

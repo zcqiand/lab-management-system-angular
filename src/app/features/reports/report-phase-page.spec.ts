@@ -83,14 +83,36 @@ describe("M03.F05 报告审核", () => {
     },
   );
 
-  fnTest(["M03.F05.I02"], "报告审核：「审核通过」按钮 data-fn 可见", async () => {
-    await renderPage("/report-review");
-    await waitFor(() => {
-      fixture.detectChanges();
-      expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
-    });
-    expect(screen.getByRole("button", { name: /审核通过/ })).toBeTruthy();
-  });
+  fnTest(
+    ["M03.F05.I02"],
+    "报告审核：委托书编号链接（查看详情面）data-fn=M03.F05.I02",
+    async () => {
+      await renderPage("/report-review");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const links = screen.getAllByRole("link");
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link.getAttribute("data-fn")).toBe("M03.F05.I02");
+      }
+    },
+  );
+
+  fnTest(
+    ["M03.F05.I07"],
+    "报告审核：「审核通过」按钮 data-fn=M03.F05.I07（act 语义归位，b209d51 先例）",
+    async () => {
+      await renderPage("/report-review");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const btn = screen.getByRole("button", { name: /审核通过/ });
+      expect(btn.getAttribute("data-fn")).toBe("M03.F05.I07");
+    },
+  );
 });
 
 describe("M03.F06 报告批准", () => {
@@ -103,14 +125,36 @@ describe("M03.F06 报告批准", () => {
     },
   );
 
-  fnTest(["M03.F06.I02"], "报告批准：「批准」按钮 data-fn 可见", async () => {
-    await renderPage("/report-approve");
-    await waitFor(() => {
-      fixture.detectChanges();
-      expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
-    });
-    expect(screen.getByRole("button", { name: /批准/ })).toBeTruthy();
-  });
+  fnTest(
+    ["M03.F06.I02"],
+    "报告批准：委托书编号链接（查看详情面）data-fn=M03.F06.I02",
+    async () => {
+      await renderPage("/report-approve");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const links = screen.getAllByRole("link");
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link.getAttribute("data-fn")).toBe("M03.F06.I02");
+      }
+    },
+  );
+
+  fnTest(
+    ["M03.F06.I05"],
+    "报告批准：「批准」按钮 data-fn=M03.F06.I05（act 语义归位，b209d51 先例）",
+    async () => {
+      await renderPage("/report-approve");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const btn = screen.getByRole("button", { name: /批准/ });
+      expect(btn.getAttribute("data-fn")).toBe("M03.F06.I05");
+    },
+  );
 });
 
 describe("M03.F07 报告发放", () => {
@@ -123,14 +167,36 @@ describe("M03.F07 报告发放", () => {
     },
   );
 
-  fnTest(["M03.F07.I02"], "报告发放：「发放」按钮 data-fn 可见", async () => {
-    await renderPage("/report-issue");
-    await waitFor(() => {
-      fixture.detectChanges();
-      expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
-    });
-    expect(screen.getByRole("button", { name: /发放/ })).toBeTruthy();
-  });
+  fnTest(
+    ["M03.F07.I02"],
+    "报告发放：委托书编号链接（查看详情面）data-fn=M03.F07.I02",
+    async () => {
+      await renderPage("/report-issue");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const links = screen.getAllByRole("link");
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link.getAttribute("data-fn")).toBe("M03.F07.I02");
+      }
+    },
+  );
+
+  fnTest(
+    ["M03.F07.I05"],
+    "报告发放：「发放」按钮 data-fn=M03.F07.I05（act 语义归位，b209d51 先例）",
+    async () => {
+      await renderPage("/report-issue");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const btn = screen.getByRole("button", { name: /发放/ });
+      expect(btn.getAttribute("data-fn")).toBe("M03.F07.I05");
+    },
+  );
 });
 
 describe("M03.F08 报告归档", () => {
@@ -143,12 +209,34 @@ describe("M03.F08 报告归档", () => {
     },
   );
 
-  fnTest(["M03.F08.I02"], "报告归档：「归档完成」按钮 data-fn 可见", async () => {
-    await renderPage("/report-archive");
-    await waitFor(() => {
-      fixture.detectChanges();
-      expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
-    });
-    expect(screen.getByRole("button", { name: /归档完成/ })).toBeTruthy();
-  });
+  fnTest(
+    ["M03.F08.I02"],
+    "报告归档：委托书编号链接（查看详情面）data-fn=M03.F08.I02",
+    async () => {
+      await renderPage("/report-archive");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const links = screen.getAllByRole("link");
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) {
+        expect(link.getAttribute("data-fn")).toBe("M03.F08.I02");
+      }
+    },
+  );
+
+  fnTest(
+    ["M03.F08.I05"],
+    "报告归档：「归档完成」按钮 data-fn=M03.F08.I05（act 语义归位，b209d51 先例）",
+    async () => {
+      await renderPage("/report-archive");
+      await waitFor(() => {
+        fixture.detectChanges();
+        expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+      });
+      const btn = screen.getByRole("button", { name: /归档完成/ });
+      expect(btn.getAttribute("data-fn")).toBe("M03.F08.I05");
+    },
+  );
 });
