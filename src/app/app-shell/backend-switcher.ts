@@ -1,4 +1,4 @@
-// BackendSwitcher — 侧栏底部运行时选择 lab 家族三真后端（msw 仓 2026-09-17 已删）。
+// BackendSwitcher — 侧栏底部运行时选择 lab 家族七栈注册表后端（msw 仓 2026-09-17 已删）。
 // 移植自 lab-management-system-react/src/components/app/backend-switcher.tsx
 //（REQ-2026-031）。2026-09-23 用户裁定收窄 ADR-0014：恢复后端切换器，
 // dev/书稿演示需要在一套前端下对比三个真后端。落位在侧栏 footer（深色底，
@@ -11,7 +11,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatButtonModule } from "@angular/material/button";
 import {
-  KNOWN_BACKENDS,
+  SELECTABLE_BACKENDS,
   getActiveBackend,
   setBackendOverride,
   type BackendMode,
@@ -95,7 +95,9 @@ import { AuthStoreService } from "../../state/auth-store.service";
 export class BackendSwitcher {
   private readonly store = inject(AuthStoreService);
 
-  readonly backends = KNOWN_BACKENDS;
+  // 七栈注册表按构建形态选表（2026-12-07 扩容批；SELECTABLE_BACKENDS 模块装载
+  // 时定格，saas-angular backend-badge 同款消费形状）
+  readonly backends = SELECTABLE_BACKENDS;
 
   /** 挂载时读一次即可：整页刷新是切换的唯一出口，不存在运行中变位（react 同款） */
   private readonly activeEntry = getActiveBackend();

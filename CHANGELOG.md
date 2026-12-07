@@ -4,6 +4,31 @@
 
 ## [Unreleased]
 
+### 后端切换器七栈扩容批（2026-12-07，镜像 lab-react 3f3c9fe 正典；同族镜像=saas-angular 9a7b71d）
+
+- feat(api): **后端切换器三→七栈扩容（2026-12-07 人裁批，待人裁清单③收官仓）**——
+  BackendMode 三栈 union 扩七栈（+rails/:5206 +fastapi/:5207 +laravel/:5210
+  +go/:5211，dev 端口 SSOT=multi-repo-family.md §6 5200 段）；prod 表
+  PROD_BASE_URLS 三栈 Record 改形 KNOWN_BACKENDS 派生域名表
+  `https://lab-<stack>.xiangru.uk`；新增 `knownBackendsFor(isProd)` 纯函数选表
+  （react 3f3c9fe 正典形状）+ `SELECTABLE_BACKENDS` 模块装载定格消费项
+  （saas-angular 同款）；override 校验改 `mode in BACKEND_LABELS`（注册表外
+  mode 仍 throw）；getActiveBackend override 命中改按构建选表——prod 构建下
+  override 也生效且落域名表（此前「prod 构建下 override 不生效」收窄随扩容批
+  废止，react 3f3c9fe 同批裁定）。不入列挂账：kotlin/ktor（5209 契约缺面）、
+  django（5213 未进 deploy 链）、rules（5214 五域服务非整站后端）、print
+  （5215 独立渲染器无家族登录端点）。
+- feat(switcher): BackendSwitcher 数据源 KNOWN_BACKENDS → SELECTABLE_BACKENDS
+  （按构建形态选表；菜单/标签/刷新语义不变，prod 构建菜单直接展示 prod 域名）。
+- 注记：**独立服务面并存**——getRulesApiUrl（rules 五域微服务）/getPrintApiUrl
+  （print 渲染器，本仓上一批 fc6c504 刚落）/getSaasBaseUrl（IdP 展示地址）三面
+  不进切换器注册表，IS_PROD_BUILD 分流函数与注册表正交并存互不吞并，spec 第
+  6 例钉 print 独立面不被注册表吞。
+- test(api): backend-config.spec.ts 6 例 TDD（红证据=gate L4 FAIL
+  2026-12-07T17:20:20+0800 落盘 .state/red.json → 绿 6 passed）：dev 表七栈
+  顺序与端口 SSOT / prod 表域名形状 / isProd 纯函数选表 / 不入列四栈缺席断言 /
+  print 独立面不被注册表吞。全门 L0-L5 exit 0（本批收官补记）。
+
 ### print 渲染服务 SPA 直连移植批（2026-12-07，镜像 lab-react fc6c504；print 仓 CORS 同批 e742dfa）
 
 - feat(preview): **docx 兜底退役 + print 渲染服务 SPA 直连移植批（镜像 lab-react

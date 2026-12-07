@@ -5,10 +5,26 @@
 // env 回落语义对齐 lab-react src/lib/env.ts：apiMode 默认 "nextjs"、
 // saasBaseUrl 默认 http://localhost:5101（SSO 跳板展示用）。
 //
-// 语义（原文照抄 react 仓）：
+// 七栈注册表（2026-12-07 人裁批，镜像 lab-react 3f3c9fe 同批裁定；同族镜像
+// =saas-angular 9a7b71d）。入列判据=CT TARGETS 全契约管理后端 + prod 域名
+// 探活（2026-12-04 七 lab 域名全过，见 suite commit ffc1107 入列批）。不入列
+// 挂账：kotlin/ktor（5209，契约缺面 /api/samples 404）、django（5213，未进
+// deploy 链）、rules（5214，五域服务非整站后端）、print（5215，独立渲染器
+// 无家族登录端点）。dev 端口 SSOT：multi-repo-family.md §6（5200 段 = lab）；
+// prod 域名 SSOT：家族档案 lab.md。
+//
+// 独立服务面并存语义：rules / print / saas 三面不进切换器注册表——它们不是
+// 「家族整站后端」候选，而是跨域直连的专用服务（rules 域微服务 / print 渲染
+// 服务 / SSO IdP 展示地址），各自的 IS_PROD_BUILD 分流函数（getRulesApiUrl /
+// getPrintApiUrl / getSaasBaseUrl）与注册表正交并存，互不吞并。
+//
+// 语义（镜像 react 3f3c9fe）：
 //   - KNOWN_BACKENDS 是唯一合法后端集合（msw 仓 2026-09-17 已删，不在列）；
 //   - 覆盖持久化在 localStorage（lab.backend.override = mode），读不到/非法时
-//     回落 env（VITE_API_BASE_URL / VITE_API_MODE）——env 仍是部署期权威缺省；
+//     回落 env——env 仍是部署期权威缺省；
+//   - override 命中按构建选表（react 3f3c9fe 同款）：dev 构建 → KNOWN_BACKENDS
+//     端口表，prod 构建 → PROD_BACKENDS 域名表（prod 下 override 也生效，不再
+//     指回 localhost——此前「prod 构建下 override 不生效」的收窄随扩容批废止）；
 //   - 切换由 BackendSwitcher 负责：写覆盖 + 清本机会话（跨后端 token 不通用，
 //     陈旧 token 会 401）+ 整页刷新，见 state/auth-store.service.ts clearPersistedSession。
 //
@@ -16,7 +32,8 @@
 
 import { isDevMode } from "@angular/core";
 
-export type BackendMode = "nextjs" | "aspnetcore" | "springboot";
+export type BackendMode =
+  "nextjs" | "aspnetcore" | "springboot" | "rails" | "fastapi" | "laravel" | "go";
 
 export interface BackendEntry {
   mode: BackendMode;
@@ -24,33 +41,62 @@ export interface BackendEntry {
   baseUrl: string;
 }
 
-/** 家族三真后端（端口 SSOT：multi-repo-family.md §6，5200 段 = lab） */
-export const KNOWN_BACKENDS: BackendEntry[] = [
-  { mode: "nextjs", label: "Next.js API", baseUrl: "http://localhost:5201" },
-  { mode: "aspnetcore", label: "ASP.NET Core", baseUrl: "http://localhost:5204" },
-  { mode: "springboot", label: "Spring Boot", baseUrl: "http://localhost:5205" },
-];
-
-/** prod 域名表（saas-angular 同款：ng build production 时启用）。
- *  prod URL 真源=各仓 .env.production / deploy vhost，此处是索引。 */
-const PROD_BASE_URLS: Record<BackendMode, string> = {
-  nextjs: "https://lab-nextjs.xiangru.uk",
-  aspnetcore: "https://lab-aspnetcore.xiangru.uk",
-  springboot: "https://lab-springboot.xiangru.uk",
+const BACKEND_LABELS: Record<BackendMode, string> = {
+  nextjs: "Next.js API",
+  aspnetcore: "ASP.NET Core",
+  springboot: "Spring Boot",
+  rails: "Rails API",
+  fastapi: "FastAPI",
+  laravel: "Laravel",
+  go: "Go API",
 };
+
+/** 家族七栈注册表 dev 表（端口 SSOT：multi-repo-family.md §6，5200 段 = lab） */
+export const KNOWN_BACKENDS: BackendEntry[] = (
+  [
+    ["nextjs", 5201],
+    ["aspnetcore", 5204],
+    ["springboot", 5205],
+    ["rails", 5206],
+    ["fastapi", 5207],
+    ["laravel", 5210],
+    ["go", 5211],
+  ] as const
+).map(([mode, port]) => ({
+  mode,
+  label: BACKEND_LABELS[mode],
+  baseUrl: `http://localhost:${port}`,
+}));
+
+/** prod 域名表（ng build production 时经 knownBackendsFor(true) 启用）。
+ *  prod URL 真源=各仓 .env.production / deploy vhost，此处是索引。 */
+const PROD_BACKENDS: BackendEntry[] = KNOWN_BACKENDS.map((b) => ({
+  ...b,
+  baseUrl: `https://lab-${b.mode}.xiangru.uk`,
+}));
+
+/** isProd 纯函数选表（react 3f3c9fe 正典形状）：dev=端口表 / prod=域名表 */
+export function knownBackendsFor(isProd: boolean): BackendEntry[] {
+  return isProd ? PROD_BACKENDS : KNOWN_BACKENDS;
+}
 
 function IS_PROD_BUILD(): boolean {
   return !isDevMode();
 }
 
+/** 切换器可见项：按构建形态选表，模块装载时定格（saas-angular
+ *  SELECTABLE_BACKENDS 同款；整页刷新是切换的唯一出口，运行中不会变档）。 */
+export const SELECTABLE_BACKENDS: BackendEntry[] = knownBackendsFor(IS_PROD_BUILD());
+
 /** env 派生缺省（lab-react src/lib/env.ts 的 apiBaseUrl/apiMode 默认值等价物）。
  *  dev = 真 nextjs :5201；prod = 家族 prod 域名（isDevMode 判构建形态）。 */
 function envBackend(): BackendEntry {
   const mode: BackendMode = "nextjs";
+  const table = knownBackendsFor(IS_PROD_BUILD());
   return {
     mode,
-    label: mode,
-    baseUrl: IS_PROD_BUILD() ? PROD_BASE_URLS[mode] : "http://localhost:5201",
+    label: BACKEND_LABELS[mode],
+    baseUrl: table.find((b) => b.mode === mode)!.baseUrl,
   };
 }
 
@@ -61,20 +107,20 @@ function readOverride(): BackendMode | null {
     if (typeof window === "undefined" || !window.localStorage) return null;
     const raw = window.localStorage.getItem(OVERRIDE_KEY);
     if (!raw) return null;
-    return KNOWN_BACKENDS.some((b) => b.mode === raw) ? (raw as BackendMode) : null;
+    return raw in BACKEND_LABELS ? (raw as BackendMode) : null;
   } catch {
     return null;
   }
 }
 
-/** 当前活动后端：localStorage 覆盖（dev 切后端）优先，否则 env 派生。
+/** 当前活动后端：localStorage 覆盖优先，否则 env 派生。
  *  2026-09-25 修复纪律照抄 react 仓：localStorage 没 override → 总是 env 派生
- * （dev=真后端 :5201 / prod=域名）；override 才有 → KNOWN_BACKENDS[override]
- * （localhost dev URL，仅 dev 用；prod 构建下 override 不生效——切后端是 dev 面）。 */
+ * （dev=真后端 :5201 / prod=域名）；override 才有 → 按构建形态选表取项
+ * （react 3f3c9fe 同款，prod 构建 override 命中 prod 域名表）。 */
 export function getActiveBackend(): BackendEntry {
   const override = readOverride();
-  if (override && !IS_PROD_BUILD()) {
-    return KNOWN_BACKENDS.find((b) => b.mode === override)!;
+  if (override) {
+    return knownBackendsFor(IS_PROD_BUILD()).find((b) => b.mode === override)!;
   }
   return envBackend();
 }
@@ -87,7 +133,8 @@ export function getApiMode(): string {
   return getActiveBackend().mode;
 }
 
-/** SaaS 多租户多应用身份平台展示地址（SSO 跳板说明行用；真跳转走 lab 后端 authorize 端点） */
+/** SaaS 多租户多应用身份平台展示地址（SSO 跳板说明行用；真跳转走 lab 后端
+ *  authorize 端点）。独立服务面（IdP），不在切换器注册表——见文件头并存语义。 */
 export function getSaasBaseUrl(): string {
   return IS_PROD_BUILD() ? "https://saas-nextjs.xiangru.uk" : "http://localhost:5101";
 }
@@ -97,8 +144,10 @@ export function getSaasBaseUrl(): string {
  *  param-interfaces / report-name-interfaces / report-names / catalog / calc /
  *  inspection{standards,parameters,links/standard-parameter}）浏览器跨域直连
  *  rules 5214（rules 侧 CORS 白名单放行本仓 dev origin :5212）；分流判定 SSOT
- *  见 src/api/rules-dispatch.ts。angular 无构建期 env 注入点——IS_PROD_BUILD()
- *  构建形态判（getSaasBaseUrl 同款），deploy 链接入时 prod 域名即取真值。 */
+ *  见 src/api/rules-dispatch.ts。独立服务面（五域微服务，非整站后端候选），
+ *  不在切换器注册表——见文件头并存语义。angular 无构建期 env 注入点——
+ *  IS_PROD_BUILD() 构建形态判（getSaasBaseUrl 同款），deploy 链接入时 prod
+ *  域名即取真值。 */
 export function getRulesApiUrl(): string {
   return IS_PROD_BUILD() ? "https://lab-rules.xiangru.uk" : "http://localhost:5214";
 }
@@ -107,17 +156,17 @@ export function getRulesApiUrl(): string {
  *  nextjs 7262ce0 语义正典）。报告预览三步链（GET /api/print/templates 反查
  *  templateCode → GET /templates/{code}/schema fieldKeys → POST /render）浏览器
  *  跨域直连 print 5215（print 侧 CORS 白名单放行本仓 dev/prod origin，print 仓
- *  8a63d0d + e742dfa）；Bearer JWT 随直连请求透传。angular 无构建期 env 注入点
- *  ——IS_PROD_BUILD() 构建形态判（getRulesApiUrl 同款），deploy 链接入时 prod
- *  域名即取真值。 */
+ *  8a63d0d + e742dfa）；Bearer JWT 随直连请求透传。独立服务面（纯渲染器，
+ *  无家族登录端点，不进切换器注册表——见文件头并存语义，切换器扩容批不得
+ *  吞并此面）。angular 无构建期 env 注入点——IS_PROD_BUILD() 构建形态判
+ *  （getRulesApiUrl 同款），deploy 链接入时 prod 域名即取真值。 */
 export function getPrintApiUrl(): string {
   return IS_PROD_BUILD() ? "https://lab-print.xiangru.uk" : "http://localhost:5215";
 }
 
 /** 写运行时覆盖；注册表外 mode 直接 throw（防脏值静默失效） */
 export function setBackendOverride(mode: BackendMode): void {
-  const hit = KNOWN_BACKENDS.find((b) => b.mode === mode);
-  if (!hit) throw new Error(`unknown backend mode: ${mode}`);
+  if (!(mode in BACKEND_LABELS)) throw new Error(`unknown backend mode: ${mode}`);
   if (typeof window === "undefined" || !window.localStorage) return;
   window.localStorage.setItem(OVERRIDE_KEY, mode);
 }

@@ -1,0 +1,63 @@
+// 后端切换器七栈扩容测试（2026-12-07 人裁批，镜像 lab-react 3f3c9fe 判据同源；
+// 同族镜像=saas-angular 9a7b71d）。入列判据=CT TARGETS 全契约管理后端 + prod
+// 域名探活（2026-12-04 七 lab 域名全过，见 suite commit ffc1107 入列批）。
+// pure functions，无 TestBed 依赖。
+import { describe, it, expect } from "vitest";
+import { KNOWN_BACKENDS, knownBackendsFor, getPrintApiUrl } from "./backend-config";
+
+const EXPECTED_MODES = [
+  "nextjs",
+  "aspnetcore",
+  "springboot",
+  "rails",
+  "fastapi",
+  "laravel",
+  "go",
+] as const;
+
+describe("backend-config 七栈注册表（2026-12-07 扩容）", () => {
+  it("dev 表恰为七栈，顺序与家族端口表一致", () => {
+    expect(KNOWN_BACKENDS.map((b) => b.mode)).toEqual([...EXPECTED_MODES]);
+  });
+
+  it("dev 表端口 SSOT（multi-repo-family §6，5200 段 = lab）", () => {
+    const ports = Object.fromEntries(
+      KNOWN_BACKENDS.map((b) => [b.mode, new URL(b.baseUrl).port]),
+    );
+    expect(ports).toEqual({
+      nextjs: "5201",
+      aspnetcore: "5204",
+      springboot: "5205",
+      rails: "5206",
+      fastapi: "5207",
+      laravel: "5210",
+      go: "5211",
+    });
+  });
+
+  it("prod 表 = lab-<stack>.xiangru.uk 家族域名（knownBackendsFor(true)）", () => {
+    const prod = knownBackendsFor(true);
+    expect(prod.map((b) => b.mode)).toEqual([...EXPECTED_MODES]);
+    for (const b of prod) {
+      expect(b.baseUrl).toBe(`https://lab-${b.mode}.xiangru.uk`);
+    }
+  });
+
+  it("knownBackendsFor(false) 回落 dev 表（isProd 纯函数选表）", () => {
+    expect(knownBackendsFor(false).map((b) => b.baseUrl)).toEqual(
+      KNOWN_BACKENDS.map((b) => b.baseUrl),
+    );
+    expect(knownBackendsFor(false)[0].baseUrl).toBe("http://localhost:5201");
+  });
+
+  it("不入列栈缺席：ktor/django/rules/print 不进注册表", () => {
+    const modes = KNOWN_BACKENDS.map((b) => b.mode);
+    for (const absent of ["ktor", "django", "rules", "print"]) {
+      expect(modes).not.toContain(absent);
+    }
+  });
+
+  it("print 独立服务面不被注册表吞（getPrintApiUrl 仍指 print :5215）", () => {
+    expect(getPrintApiUrl()).toBe("http://localhost:5215");
+  });
+});
