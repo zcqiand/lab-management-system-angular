@@ -4,6 +4,49 @@
 
 ## [Unreleased]
 
+### 1.B⑫ UI 对齐批 batch 3——检测项目/参数页左树导航 + 计算方法「说明」列 Markdown（2026-12-09，正典=lab-nextjs 5897007 → lab-react 9a4324a）
+
+- feat(inspection-capability): **检测对象/检测参数两页左树导航（M06.F02.I01 /
+  M06.F03.I01）**——新组件 `SpecialtyObjectTreeComponent`（react
+  SpecialtyObjectTree.tsx 1:1 转写，testid tree-node-<code>/tree-count-<code>，
+  output 事件=specialtyPick/objectPick，父节点不折叠=导航树全展开）；
+  InspectionCapabilityList 接线：树源 effect 三源并行（objects pageSize 10000
+  防计数截断 + specialty-object links + parameters 加挂 object-param links，
+  软降级失败清空树不拦主列表）；`treeGroups` computed 镜像正典派生（links 优先
+  分组 + 实体自带 inspectionSpecialtyCode 兜底；objects 页=专项一级计数=关联
+  项目数；parameters 页=两级树叶计数=挂链参数 link 去重、父=叶和、未分类落
+  `__unlinked` 兜底组）；点击选中再点=清除、专项点击级联清项目/标准过滤；
+  parameters load() 加未分类连通集分支（关联表未覆盖且对象无自带专项字段的
+  挂链参数）；grid 240px+自适应栅格、窄屏藏树。
+- feat(calculation-method): **列表「备注」→「说明」列 render=Markdown
+  （M06.F05.I01）**——翻案 2026-11-18「列表不挂备注列」裁（用户原话「网格列表
+  增加说明，即放预览内容」为据，react 正典同列）；新组件
+  `MarkdownRemarkComponent`（markdown-it + @vscode/markdown-it-katex，html:false
+  禁透传原始 HTML；渲染产物 bypassSecurityTrustHtml 进 [innerHTML]，信任模型同
+  react dangerouslySetInnerHTML / vue v-html）；单行 `$$...$$` 预归一多行围栏
+  （正典同款规则）；KaTeX CSS 在 styles.css 顶部全局 @import（TS 侧 side-effect
+  import CSS 会 TS2882 缺类型声明，且 @import 必须先于其他规则）；编辑弹窗
+  label 仍=备注（正典同形）。
+- test: 新增 specialty-tree-nav.spec.ts 2 fnTests（M06.F02.I01/F03.I01 真链路
+  种子锚——react/vue 用 fixture，angular 无 mock 面，断言全部推导自 shared
+  种子：SP01 计数=关联项目数、挂链参数最多项目作叶锚、父=叶和、种子「未分类」
+  连通集推导为空则断言不挂）+ calculation-method-remark-column.spec.ts 1
+  fnTest（M06.F05.I01 表头 说明 非 备注 + 种子锚 IP-0086 行 .katex/.strut
+  内联样式/annotation MathML 三件活着=bypass 免净语义钉住 + 中文判读语保文本）。
+  红证据=实现前 3/3 红（2026-12-09 05:41/05:45 两跑）。
+- deps: +markdown-it@15 / +@vscode/markdown-it-katex@1.1.2 / +katex@0.19.1
+  / +@types/markdown-it（npmmirror）。
+- 指纹两条在册：①模板绑定 computed 必须显式 `html()`——不调用时绑定拿到函数
+  引用，净化器对字符串化产物剥皮（WARNING: sanitizing HTML stripped some
+  content + annotation/MathML 丢失），调用后 bypass 正确生效零警告；
+  ②真链路种子 111 项目全有专项归属，「未分类」连通集种子层面推导为空——
+  react fixture P0 场景真库不可复现，断言按种子推导翻转（无则断言不挂）。
+- 门禁记录：全门 L0-L5 exit 0（2026-12-09 第 3 次整门收官）。**整门 L4 间歇假红
+  两次在册**（06:02/06:15 两跑 87s 红，单跑 ng test 164/164 恒绿、L4-only 单门
+  绿、零代码变更复跑整门绿；失败输出被 gate.json 4000 字截断无法归因具体用例
+  ——「负载假红，先隔离复跑再定性」指纹同族，挂账观察）；无 phase-lock 注记
+  （angular 不在 phase_paths 映射，写 spec 不入红，映射补录挂账人裁）。
+
 ### 1.B⑫ UI 对齐批 batch 1+2——码表页去 hint + 左树两级化（2026-12-09，正典=lab-nextjs 5897007 → lab-react 9a4324a）
 
 - fix(dicts): **batch 1 码表四页去开发期 hint**——brands/grades/models/specifications

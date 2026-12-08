@@ -31,6 +31,9 @@ import standardsSeedJson from "../../../lab-management-system-shared/seeds/inspe
 import parametersSeedJson from "../../../lab-management-system-shared/seeds/inspection_parameters.json";
 import standardParametersSeedJson from "../../../lab-management-system-shared/seeds/inspection_standard_parameters.json";
 import reportNameParametersSeedJson from "../../../lab-management-system-shared/seeds/inspection_report_name_parameters.json";
+import specialtiesSeedJson from "../../../lab-management-system-shared/seeds/inspection_specialties.json";
+import specialtyObjectsSeedJson from "../../../lab-management-system-shared/seeds/inspection_specialty_objects.json";
+import objectParametersSeedJson from "../../../lab-management-system-shared/seeds/inspection_object_parameters.json";
 
 import { TOKEN_STORAGE_KEYS } from "../../src/api/contracts";
 import type { AuthState } from "../../src/api/contracts";
@@ -136,7 +139,40 @@ export const SEED = {
     report_name_code: string;
     inspection_parameter_code: string;
   }>,
+  /** 检测专项（左树分组锚，1.B⑫ batch 3） */
+  inspectionSpecialties: specialtiesSeedJson as unknown as Array<{
+    code: string;
+    name: string;
+  }>,
+  /** 专项↔项目关联（左树分组归属推导种子锚） */
+  inspectionSpecialtyObjects: specialtyObjectsSeedJson as unknown as Array<{
+    inspection_specialty_code: string;
+    inspection_object_code: string;
+  }>,
+  /** 项目↔参数关联（参数页左树叶计数=挂链参数数去重的种子锚） */
+  inspectionObjectParameters: objectParametersSeedJson as unknown as Array<{
+    inspection_object_code: string;
+    inspection_parameter_code: string;
+  }>,
 };
+
+/** 种子层面某专项下关联的项目编码集合（左树一级计数=关联项目数）。 */
+export function seedSpecialtyObjectCodes(specialtyCode: string): Set<string> {
+  return new Set(
+    SEED.inspectionSpecialtyObjects
+      .filter((l) => l.inspection_specialty_code === specialtyCode)
+      .map((l) => l.inspection_object_code),
+  );
+}
+
+/** 种子层面某项目挂链的参数编码集合（去重后=参数页左树叶计数）。 */
+export function seedObjectParameterCodes(objectCode: string): Set<string> {
+  return new Set(
+    SEED.inspectionObjectParameters
+      .filter((l) => l.inspection_object_code === objectCode)
+      .map((l) => l.inspection_parameter_code),
+  );
+}
 
 /** 某流程阶段的种子委托书编号集合（列表页「渲染行 ⊆ 该阶段种子行」断言用）。 */
 export function seedCommissionCodes(flowStatus: string): Set<string> {

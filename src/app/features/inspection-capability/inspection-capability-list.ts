@@ -38,6 +38,7 @@ import { firstValueFrom } from "rxjs";
 import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { EmptyStateComponent } from "../../ui/empty-state.component";
 import { ParameterStandardLinkDialogComponent } from "./parameter-standard-link-dialog";
+import { SpecialtyObjectTreeComponent, type TreeGroup } from "./specialty-object-tree";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
 import { compactParams } from "../../../api/params";
 import type { InspectionSpecialty } from "../../../api/endpoints/model/inspectionSpecialty";
@@ -46,8 +47,13 @@ import type { InspectionParameter } from "../../../api/endpoints/model/inspectio
 import type { InspectionStandard } from "../../../api/endpoints/model/inspectionStandard";
 import type { InspectionParameterSourceType } from "../../../api/endpoints/model/inspectionParameterSourceType";
 import type { InspectionStandardStatus } from "../../../api/endpoints/model/inspectionStandardStatus";
+import type { SpecialtyObjectLink } from "../../../api/endpoints/model/specialtyObjectLink";
+import type { ObjectParameterLink } from "../../../api/endpoints/model/objectParameterLink";
 
 export type CapabilityResource = "specialties" | "objects" | "parameters" | "standards";
+
+/** 左树「未分类」兜底组 code（参数页专用；objects 页服务端真切片不挂）。 */
+const UNLINKED_GROUP = "__unlinked";
 
 /** 列表行视图：4 个字典实体的公共展示面（code 主键，无 id 列）。 */
 export interface ListItem {
@@ -333,6 +339,7 @@ export class CapabilityFormDialogComponent {
     MatDialogModule,
     PageLoadingComponent,
     EmptyStateComponent,
+    SpecialtyObjectTreeComponent,
   ],
   templateUrl: "./inspection-capability-list.html",
   styles: [
@@ -345,6 +352,27 @@ export class CapabilityFormDialogComponent {
         display: flex;
         flex-direction: column;
         gap: 1rem;
+      }
+      /* 左树导航栅格（1.B⑫ batch 3）：240px 树列 + 自适应主列；窄屏退化为单列藏树 */
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 0;
+      }
+      .grid-tree {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+      }
+      @media (max-width: 767px) {
+        .grid-tree {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .grid-tree app-specialty-object-tree {
+          display: none;
+        }
       }
       .card {
         background: #fff;
@@ -436,6 +464,12 @@ export class InspectionCapabilityListComponent {
   readonly standardOptions = signal<InspectionStandard[]>([]);
   readonly parameterOptions = signal<InspectionParameter[]>([]);
 
+  // 左树源（1.B⑫ batch 3）：项目全量防计数截断 + 专项↔项目关联 + 参数页加挂
+  // 项目↔参数关联（叶计数=挂链参数数去重）
+  readonly treeObjects = signal<InspectionObject[]>([]);
+  readonly treeSpecObjLinks = signal<SpecialtyObjectLink[]>([]);
+  readonly treeObjParamLinks = signal<ObjectParameterLink[]>([]);
+
   readonly deleting = signal<ListItem | null>(null);
   readonly deletingBusy = signal(false);
   readonly deleteError = signal<string | null>(null);
@@ -446,6 +480,89 @@ export class InspectionCapabilityListComponent {
   readonly fnId = computed(() => FN_ID[this.resource()]);
   readonly fnCreate = computed(() => FN_CREATE[this.resource()]);
   readonly fnDelete = computed(() => FN_DELETE[this.resource()]);
+
+  /** objects/parameters 两页挂左树（1.B⑫ batch 3）。 */
+  readonly showTree = computed(
+    () => this.resource() === "objects" || this.resource() === "parameters",
+  );
+
+  // —— 左树派生（镜像 react 正典 treeGroups useMemo）：分组归属=专项↔项目关联
+  // 优先、缺位回退对象自带 inspectionSpecialtyCode（CategoryDictList 同款）。
+  // objects 页专项一级导航（计数=关联项目数）；parameters 页两级树（叶计数=
+  // 挂链参数数 link 行去重，父=子叶之和，无归属项目落「未分类」兜底组）。
+  readonly treeGroups = computed<TreeGroup[]>(() => {
+    if (!this.showTree()) return [];
+    const resource = this.resource();
+    const spCodes = new Set(this.specialtyOptions().map((s) => s.code));
+    const bySp = new Map<string, InspectionObject[]>();
+    for (const s of this.specialtyOptions()) bySp.set(s.code, []);
+    const unlinked: InspectionObject[] = [];
+    for (const o of this.treeObjects()) {
+      const linked = new Set(
+        this.treeSpecObjLinks()
+          .filter((l) => l.inspectionObjectCode === o.code)
+          .map((l) => l.inspectionSpecialtyCode)
+          .filter((c) => spCodes.has(c)),
+      );
+      const own = (o as InspectionObject & { inspectionSpecialtyCode?: string })
+        .inspectionSpecialtyCode;
+      if (!linked.size && own && spCodes.has(own)) {
+        linked.add(own);
+      }
+      if (!linked.size) {
+        unlinked.push(o);
+        continue;
+      }
+      for (const c of linked) bySp.get(c)!.push(o);
+    }
+    const paramCounts: Record<string, number> = {};
+    if (resource === "parameters") {
+      const seenPairs = new Set<string>();
+      for (const l of this.treeObjParamLinks()) {
+        const oc = l.inspectionObjectCode;
+        const pc = l.inspectionParameterCode;
+        if (!oc || !pc) continue;
+        const pairKey = `${oc}>${pc}`;
+        if (seenPairs.has(pairKey)) continue;
+        seenPairs.add(pairKey);
+        paramCounts[oc] = (paramCounts[oc] ?? 0) + 1;
+      }
+    }
+    const groups: TreeGroup[] = [];
+    for (const s of this.specialtyOptions()) {
+      const members = bySp.get(s.code) ?? [];
+      if (resource === "objects") {
+        groups.push({ code: s.code, name: s.name, total: members.length, leaves: [] });
+      } else {
+        const leaves = members.map((o) => ({
+          code: o.code,
+          name: o.name,
+          count: paramCounts[o.code] ?? 0,
+        }));
+        groups.push({
+          code: s.code,
+          name: s.name,
+          total: leaves.reduce((sum, l) => sum + l.count, 0),
+          leaves,
+        });
+      }
+    }
+    if (resource === "parameters" && unlinked.length > 0) {
+      const leaves = unlinked.map((o) => ({
+        code: o.code,
+        name: o.name,
+        count: paramCounts[o.code] ?? 0,
+      }));
+      groups.push({
+        code: UNLINKED_GROUP,
+        name: "未分类",
+        total: leaves.reduce((sum, l) => sum + l.count, 0),
+        leaves,
+      });
+    }
+    return groups;
+  });
+
   readonly columnHeaders = computed<string[]>(() => {
     const r = this.resource();
     if (r === "specialties") return ["编码", "名称", "官方序号", "官方/自定义", "状态"];
@@ -463,6 +580,44 @@ export class InspectionCapabilityListComponent {
       this.objectFilter();
       this.standardFilter();
       void this.load();
+    });
+    // 左树源并行拉取（软降级：树源失败清空树，不拦主列表）
+    effect(() => {
+      const r = this.resource();
+      if (r !== "objects" && r !== "parameters") {
+        this.treeObjects.set([]);
+        this.treeSpecObjLinks.set([]);
+        this.treeObjParamLinks.set([]);
+        return;
+      }
+      void (async () => {
+        try {
+          const [objRes, specRes, paramRes] = await Promise.all([
+            firstValueFrom(
+              this.api.inspectionDictionaryListObjects(
+                compactParams({ page: 1, pageSize: 10000 }),
+              ),
+            ),
+            firstValueFrom(
+              this.api.inspectionDictionaryListSpecialtyObjectLinks(compactParams({})),
+            ),
+            r === "parameters"
+              ? firstValueFrom(
+                  this.api.inspectionDictionaryListObjectParameterLinks(
+                    compactParams({}),
+                  ),
+                )
+              : Promise.resolve({ items: [] } as { items?: ObjectParameterLink[] }),
+          ]);
+          this.treeObjects.set(objRes.items ?? []);
+          this.treeSpecObjLinks.set(specRes.items ?? []);
+          this.treeObjParamLinks.set(paramRes.items ?? []);
+        } catch {
+          this.treeObjects.set([]);
+          this.treeSpecObjLinks.set([]);
+          this.treeObjParamLinks.set([]);
+        }
+      })();
     });
     // 专项下拉选项（objects/standards/parameters 视图）
     effect(() => {
@@ -585,7 +740,33 @@ export class InspectionCapabilityListComponent {
         const sf = this.specialtyFilter();
         const of = this.objectFilter();
         const stf = this.standardFilter();
-        if (sf) {
+        if (sf === UNLINKED_GROUP) {
+          // 「未分类」连通集=无专项归属项目的挂链参数（与左树派生同语义：
+          // 关联表未覆盖且对象无自带专项字段）
+          const linkedCodes = new Set(
+            this.treeSpecObjLinks().map((l) => l.inspectionObjectCode),
+          );
+          const spCodes = new Set(this.specialtyOptions().map((s) => s.code));
+          const objectCodes = new Set(
+            this.treeObjects()
+              .filter((o) => {
+                if (linkedCodes.has(o.code)) return false;
+                const own = (o as InspectionObject & { inspectionSpecialtyCode?: string })
+                  .inspectionSpecialtyCode;
+                return !(own && spCodes.has(own));
+              })
+              .map((o) => o.code),
+          );
+          const linkRes = await firstValueFrom(
+            this.api.inspectionDictionaryListObjectParameterLinks(compactParams({})),
+          );
+          const paramCodes = new Set(
+            (linkRes.items ?? [])
+              .filter((l) => objectCodes.has(l.inspectionObjectCode))
+              .map((l) => l.inspectionParameterCode),
+          );
+          rows = rows.filter((row) => paramCodes.has(row.code));
+        } else if (sf) {
           const objRes = await firstValueFrom(
             this.api.inspectionDictionaryListObjects(
               compactParams({
@@ -717,6 +898,18 @@ export class InspectionCapabilityListComponent {
 
   onObjectFilter(v: string): void {
     this.objectFilter.set(v);
+    this.standardFilter.set("");
+  }
+
+  // 左树点击（选中再点=清除；专项点击级联清项目/标准过滤）
+  handleTreeSpecialty(code: string): void {
+    this.specialtyFilter.set(this.specialtyFilter() === code ? "" : code);
+    this.objectFilter.set("");
+    this.standardFilter.set("");
+  }
+
+  handleTreeObject(code: string): void {
+    this.objectFilter.set(this.objectFilter() === code ? "" : code);
     this.standardFilter.set("");
   }
 

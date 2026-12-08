@@ -1,4 +1,8 @@
 /* 全局样式底座。语义 token 立在这里，组件只引用 token，禁裸 hex。 */
+/* KaTeX 公式渲染样式（1.B⑫ batch 3 计算方法「说明」列，MarkdownRemark 组件）
+   ——@import 必须置顶（CSS 规范：import 先于其他规则） */
+@import "katex/dist/katex.min.css";
+
 :root {
   --color-bg: #ffffff;
   --color-fg: #1f2328;

@@ -30,6 +30,7 @@ import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { EmptyStateComponent } from "../../ui/empty-state.component";
+import { MarkdownRemarkComponent } from "../../ui/markdown-remark";
 import { CalculationMethodsService } from "../../../api/endpoints/calculation-methods/calculation-methods.service";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
 import { compactParams } from "../../../api/params";
@@ -218,6 +219,7 @@ export class CalcMethodFormDialogComponent {
     MatDialogModule,
     PageLoadingComponent,
     EmptyStateComponent,
+    MarkdownRemarkComponent,
   ],
   template: `
     <div class="page" data-fn="M06.F05.I01">
@@ -262,7 +264,10 @@ export class CalcMethodFormDialogComponent {
                   <th>检测参数</th>
                   <th>判定标准</th>
                   <th>算法类型</th>
-                  <th>备注</th>
+                  <!-- 「说明」列（1.B⑫ batch 3，翻案 2026-11-18「列表不挂备注列」裁，
+                       用户原话「网格列表增加说明，即放预览内容」为据；render=Markdown
+                       镜像 react CalculationMethodList 同列；编辑弹窗 label 仍=备注（正典同形） -->
+                  <th>说明</th>
                   <th class="w32">操作</th>
                 </tr>
               </thead>
@@ -293,7 +298,7 @@ export class CalcMethodFormDialogComponent {
                         algoLabel(row.algorithmType)
                       }}</span>
                     </td>
-                    <td class="muted-xs">{{ row.remark ?? "-" }}</td>
+                    <td><app-markdown-remark [text]="row.remark ?? ''" /></td>
                     <td class="ops">
                       <button
                         mat-button
