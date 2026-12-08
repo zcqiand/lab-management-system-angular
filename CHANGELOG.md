@@ -4,6 +4,33 @@
 
 ## [Unreleased]
 
+### 1.B⑫ UI 对齐批 batch 1+2——码表页去 hint + 左树两级化（2026-12-09，正典=lab-nextjs 5897007 → lab-react 9a4324a）
+
+- fix(dicts): **batch 1 码表四页去开发期 hint**——brands/grades/models/specifications
+  四页模板移除 `hint="InspectionXxx 实体码表，按检测项目过滤；拖拽调整顺序"` 文案
+  （react 正典无此文案）；spec 新增 describe「码表页不渲染开发期 hint 文案」4 例
+  （真链路挂载 → waitFor 标题渲染 → body textContent 不含「实体码表」）。
+  红证据=2026-12-08 17/17 全绿前 4 例红（hint 仍在模板时实红）。
+- fix(dicts): **batch 2 码表左树两级化（M04.F09，CategoryDictListComponent）**——
+  ①三源加载 `loadObjects()`：objects(pageSize 200) + specialties(pageSize 200) +
+  specialty-object links 并行 Promise.all，`listSafe()` 软降级包装（catch → {items:[]}，
+  容 useValue mock 同步 throw）；②`fetchCounts()` 按检测项目分组计数（page:1 不带
+  pageSize——rules catalog LIMIT/OFFSET 真切片纪律），保存/删除后随 load 重拉；
+  ③`groups` computed 两级树模型：links 优先分组 + 实体 inspectionSpecialtyCode
+  字段兜底 + 未分组归尾；④折叠交互 `expanded` signal（null=全展开）+ ▾/▸ 指示；
+  ⑤模板 aside 两级树（tree-node-<code>/tree-count-<code> testid，叶缩进 pl-1.5rem）；
+  ⑥顺带镜像：新建/编辑弹窗宽 30rem→768px（1.B⑫ 正典同批）、备注 input→textarea
+  rows=4（react 正典同形状）。
+- test(dicts): 新增 describe「M04 码表左树两级化」4 fnTests（M04.F09.I01 ×3 +
+  M04.F06.I02 ×1）：叶计数=种子牌号条目数（SEED 锚）、叶子点击切行集、折叠/展开
+  恒等、弹窗宽=`.cdk-overlay-pane` inline style 768px（jsdom 无布局引擎——
+  MatDialog width 落 overlay pane 不落 surface，clientWidth 恒 0）+ textarea rows=4。
+  21/21 全绿（含既有 13 例真链路回归过两级树）。
+- 已知 GAP（记档不镜像）：react/vue 有「386 行 grades 不切片」mock 钉，angular
+  真链路种子 386 行 grades 超阈值场景不可 mock 复现，不镜像（真链路无 mock 面）。
+- 门禁记录：全门 L0-L5 exit 0（2026-12-09T04:15）；无 phase-lock 注记（angular 不在
+  phase_paths 映射，写 spec 不入红，映射补录挂账人裁——angular-stack-ledger 在册）。
+
 ### ④批 树文落盘收官——61 行 function-tree.md 镜像回正（2026-12-08，正典=lab-react API-face 行文）
 
 - docs(tree): `docs/functions/function-tree.md` 61 行落盘（A 类 52 + B 类 9，恰
@@ -114,17 +141,17 @@
   `s.ext?.["curingCondition"]`（react 同款）；`CalculationMethod.specimenCount`
   摘除：calculation-method-list 表格列/表单试件数量输入/EMPTY_FORM/编辑回填/
   save payload 五处摘除（react 同款）；`ParamInterface.componentPath/isOfficial/
-  sortOrder` 摘除：param-interface-list 表格列改 编码/名称/版本、弹窗表单改
+sortOrder` 摘除：param-interface-list 表格列改 编码/名称/版本、弹窗表单改
   code+name+description+config JSON（textarea + parseConfig：空串不传/非 JSON
   对象报错，react 逐字镜像）；`InspectionParameter` 四字段
   （rawName/canonicalName/methodText/aliases）退役消费面收敛 10 处模板面
   （canonicalName||name→name ×9 卡片 + data-entry.ts）+ 提交面 1 处
   （inspection-capability-list createParameter 摘 rawName/canonicalName 两键）
-  + spec fixture ×6（cement-strength/concrete-cards/particle-gradation/
-  rebar-mech/rebar-welding/soil-cards 删 fixture 行）；ExtFieldDef 退役：
-  sample-ext-fields-modal 本地 `ExtFieldDefLike`、report-name-list extFields
-  面退役（textarea/payload/断言，react b90189f 消费态镜像）；cement-strength
-  spec 断言按新契约形状改写（requirement 文本 `≥ 17` + fixture 摘 tenantId）。
+  - spec fixture ×6（cement-strength/concrete-cards/particle-gradation/
+    rebar-mech/rebar-welding/soil-cards 删 fixture 行）；ExtFieldDef 退役：
+    sample-ext-fields-modal 本地 `ExtFieldDefLike`、report-name-list extFields
+    面退役（textarea/payload/断言，react b90189f 消费态镜像）；cement-strength
+    spec 断言按新契约形状改写（requirement 文本 `≥ 17` + fixture 摘 tenantId）。
 - test(preview): **新测试 report-preview-modal.spec.ts 8 例（镜像 react
   pdfPreviewModal.dom.test.tsx 成 Angular spec 形，fnTest 挂 M03.F09.I03，
   全离线）**——SamplesService/TestRecordsService useValue stub +
@@ -148,7 +175,7 @@
   `DestroyRef.onDestroy`（探针实证同步可靠；effect cleanup 保留作重跑面语义）。
   修后 8/8 绿。
   **同步清单**：print 仓同批 e742dfa（deploy 脚本三处 + .env.example/.env.test
-  + CHANGELOG）；react/nextjs 只读未触碰。
+  - CHANGELOG）；react/nextjs 只读未触碰。
 
 ### prod 部署链新建批（2026-12-06 人裁：angular X15 进 deploy 链，saas-angular 同款形状）
 

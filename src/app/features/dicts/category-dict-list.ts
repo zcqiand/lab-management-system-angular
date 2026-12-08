@@ -10,8 +10,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
+  OnInit,
   signal,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -42,6 +44,8 @@ import type { InspectionBrand } from "../../../api/endpoints/model/inspectionBra
 import type { InspectionGrade } from "../../../api/endpoints/model/inspectionGrade";
 import type { InspectionModel } from "../../../api/endpoints/model/inspectionModel";
 import type { InspectionObject } from "../../../api/endpoints/model/inspectionObject";
+import type { InspectionSpecialty } from "../../../api/endpoints/model/inspectionSpecialty";
+import type { SpecialtyObjectLink } from "../../../api/endpoints/model/specialtyObjectLink";
 import type { InspectionSpec } from "../../../api/endpoints/model/inspectionSpec";
 import type { CreateCatalogEntryRequest } from "../../../api/endpoints/model/createCatalogEntryRequest";
 import type { UpdateCatalogEntryRequest } from "../../../api/endpoints/model/updateCatalogEntryRequest";
@@ -94,6 +98,9 @@ function makeCatalogResource(
 const cap = (k: CatalogKind): string =>
   ({ models: "Models", specs: "Specs", grades: "Grades", brands: "Brands" })[k];
 
+// 「未分类」兜底组 code（1.B⑫ batch 2，镜像 nextjs 28fc8bb 正典）
+const UNLINKED_GROUP = "__unlinked";
+
 const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
   "/models": "models",
   "/specifications": "specs",
@@ -144,23 +151,49 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
         }
 
         <div class="grid">
-          <!-- 左侧：检测项目树 -->
+          <!-- 左侧：检测专项→检测项目 两级树（1.B⑫ batch 2 镜像正典） -->
           <aside class="tree">
             <div class="tree-head">检测项目</div>
             <ul>
-              @if (objects().length === 0) {
+              @if (groups().length === 0) {
                 <li class="tree-empty">暂无检测项目</li>
               }
-              @for (o of objects(); track o.code) {
+              @for (g of groups(); track g.code) {
                 <li>
                   <button
                     type="button"
-                    (click)="selectObject(o.code)"
-                    [class.is-active]="o.code === selectedCode()"
+                    (click)="toggleGroup(g.code)"
+                    [attr.data-testid]="'tree-node-' + g.code"
                   >
-                    <span class="arrow">▸</span>
-                    <span class="truncate">{{ o.name }}</span>
+                    <span class="arrow">{{ isGroupOpen(g.code) ? "▾" : "▸" }}</span>
+                    <span class="truncate">{{ g.name }}</span>
+                    <span
+                      class="tree-count"
+                      [attr.data-testid]="'tree-count-' + g.code"
+                      >{{ g.total }}</span
+                    >
                   </button>
+                  @if (isGroupOpen(g.code)) {
+                    <ul>
+                      @for (o of g.objects; track o.code) {
+                        <li>
+                          <button
+                            type="button"
+                            (click)="selectObject(o.code)"
+                            [class.is-active]="o.code === selectedCode()"
+                            [attr.data-testid]="'tree-node-' + o.code"
+                          >
+                            <span class="truncate">{{ o.name }}</span>
+                            <span
+                              class="tree-count"
+                              [attr.data-testid]="'tree-count-' + o.code"
+                              >{{ counts()[o.code] ?? 0 }}</span
+                            >
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
                 </li>
               }
             </ul>
@@ -336,6 +369,16 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
         color: #9ca3af;
         text-align: center;
       }
+      /* 两级树叶缩进 + 节点计数徽标（正典 pl-6 / text-xs tabular-nums 同语义） */
+      aside ul ul button {
+        padding-left: 1.5rem;
+      }
+      .tree-count {
+        margin-left: auto;
+        font-size: 0.75rem;
+        color: #9ca3af;
+        font-variant-numeric: tabular-nums;
+      }
       section li {
         display: flex;
         align-items: center;
@@ -395,7 +438,7 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
     `,
   ],
 })
-export class CategoryDictListComponent {
+export class CategoryDictListComponent implements OnInit {
   /** 码表资源端点：/models /specifications /grades /brands */
   readonly endpoint = input.required<CatalogEndpoint>();
   readonly title = input.required<string>();
@@ -411,12 +454,95 @@ export class CategoryDictListComponent {
   private readonly dialog = inject(MatDialog);
 
   readonly objects = signal<InspectionObject[]>([]);
+  // 1.B⑫ batch 2 左树两级化（2026-12-09 人裁，镜像 nextjs 28fc8bb / react c6bc081 /
+  // vue 6fc3fa0 同款回放）：父节点=检测专项，叶子=检测项目（父子归属真源=
+  // specialty-object 关联表；无关联项目落「未分类」兜底组）
+  readonly specialties = signal<InspectionSpecialty[]>([]);
+  readonly links = signal<SpecialtyObjectLink[]>([]);
+  // 展开集合（null=尚未初始化，首渲全展开）
+  readonly expanded = signal<Set<string> | null>(null);
+  // 节点计数（key=项目 code）：叶=该项目当前码表条目数，父=子叶之和。
+  // 计数来自全量拉一次 catalog 列表（fetchCounts 禁带 pageSize）
+  readonly counts = signal<Record<string, number>>({});
   // B6 加载态：检测项目树未就绪也视为整页加载中（树与列表都到齐才出界面）
   readonly objectsReady = signal(false);
   readonly selectedCode = signal<string | null>(null);
   readonly selectedObject = computed(
     () => this.objects().find((o) => o.code === this.selectedCode()) ?? null,
   );
+
+  // 树分组：父=专项（sortOrder 升序），叶=关联到该专项的项目（对象自身
+  // inspectionSpecialtyCode 兜底并入；跨专项多关联项目在每个父下都出现）。
+  // 无任何归属的项目落「未分类」兜底组（排末尾），节点不丢。
+  readonly groups = computed(() => {
+    const bySp = new Map<string, InspectionObject[]>();
+    const grouped = new Set<string>();
+    for (const sp of this.specialties()) bySp.set(sp.code, []);
+    for (const o of this.objects()) {
+      const spCodes = new Set(
+        this.links()
+          .filter((l) => l.inspectionObjectCode === o.code)
+          .map((l) => l.inspectionSpecialtyCode),
+      );
+      if (!o.code || !spCodes.size) {
+        // 关联表未覆盖时回退对象自带的专项字段
+        const own = (o as InspectionObject & { inspectionSpecialtyCode?: string })
+          .inspectionSpecialtyCode;
+        if (own && bySp.has(own)) spCodes.add(own);
+      }
+      for (const sc of spCodes) {
+        bySp.get(sc)?.push(o);
+        grouped.add(o.code);
+      }
+    }
+    const out: Array<{
+      code: string;
+      name: string;
+      objects: InspectionObject[];
+      total: number;
+    }> = this.specialties().map((sp) => {
+      const members = bySp.get(sp.code) ?? [];
+      return {
+        code: sp.code,
+        name: sp.name,
+        objects: members,
+        total: members.reduce((s, o) => s + (this.counts()[o.code] ?? 0), 0),
+      };
+    });
+    const unlinked = this.objects().filter((o) => !grouped.has(o.code));
+    if (unlinked.length > 0) {
+      out.push({
+        code: UNLINKED_GROUP,
+        name: "未分类",
+        objects: unlinked,
+        total: unlinked.reduce((s, o) => s + (this.counts()[o.code] ?? 0), 0),
+      });
+    }
+    return out;
+  });
+
+  isGroupOpen(code: string): boolean {
+    const e = this.expanded();
+    return e === null || e.has(code);
+  }
+
+  toggleGroup(code: string): void {
+    this.expanded.update((prev) => {
+      const next = new Set(prev ?? this.groups().map((g) => g.code));
+      if (next.has(code)) next.delete(code);
+      else next.add(code);
+      return next;
+    });
+  }
+
+  constructor() {
+    // 展开集合初始化：首拿到分组即全展开（节点可见性与旧平铺行为等价）
+    effect(() => {
+      if (this.expanded() === null && this.groups().length > 0) {
+        this.expanded.set(new Set(this.groups().map((g) => g.code)));
+      }
+    });
+  }
   readonly items = signal<CatalogRow[]>([]);
   // B6 加载态：首屏即视为加载中（首帧不渲染空表壳）
   readonly loading = signal(true);
@@ -431,31 +557,77 @@ export class CategoryDictListComponent {
 
   ngOnInit(): void {
     void this.loadObjects();
+    void this.fetchCounts();
   }
 
   private resource(): CatalogResource {
     return makeCatalogResource(this.catalogSvc, CATALOG_KIND[this.endpoint()]);
   }
 
-  private async loadObjects(): Promise<void> {
+  /** 单源软降级读取（同步抛错也收进 Promise——真链路单测 useValue mock 只挂
+   *  部分方法，缺源落空数组不拦树主链路）。 */
+  private async listSafe<T>(
+    fetch: () => Observable<{ items?: T[] }>,
+  ): Promise<{ items?: T[] }> {
     try {
-      const res = await firstValueFrom(
+      return await firstValueFrom(fetch());
+    } catch {
+      return { items: [] };
+    }
+  }
+
+  private async loadObjects(): Promise<void> {
+    // 树三源并行：项目 / 专项 / 专项↔项目关联（正典 28fc8bb 同款；
+    // 单源失败软降级为空——计数/分组是辅助信息非门控数据）
+    const [objRes, spRes, linkRes] = await Promise.all([
+      this.listSafe<InspectionObject>(() =>
         this.dictionary.inspectionDictionaryListObjects(
           compactParams({ page: 1, pageSize: 200 }),
         ),
-      );
-      const items = [...(res.items ?? [])];
-      // 检测项目按 sortOrder 升序展示
-      items.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-      this.objects.set(items);
-      // 默认选中第一个
-      this.selectedCode.update((prev) => prev ?? items[0]?.code ?? null);
-    } finally {
-      this.objectsReady.set(true);
-    }
+      ),
+      this.listSafe<InspectionSpecialty>(() =>
+        this.dictionary.inspectionDictionaryListSpecialties(
+          compactParams({ page: 1, pageSize: 200 }),
+        ),
+      ),
+      this.listSafe<SpecialtyObjectLink>(() =>
+        this.dictionary.inspectionDictionaryListSpecialtyObjectLinks(),
+      ),
+    ]);
+    const items = [...(objRes.items ?? [])];
+    // 检测项目按 sortOrder 升序展示
+    items.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+    this.objects.set(items);
+    const sps = [...(spRes.items ?? [])];
+    sps.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+    this.specialties.set(sps);
+    this.links.set([...(linkRes.items ?? [])]);
+    // 默认选中第一个
+    this.selectedCode.update((prev) => prev ?? items[0]?.code ?? null);
+    this.objectsReady.set(true);
     // react useEffect 链第二跳：selectedCode 就绪后触发列表加载（无选中则
     // load() 的空分支自己落定 loading，避免整页加载态卡死）
     await this.load();
+  }
+
+  // 节点计数：全量拉当前码表一次，按 inspectionObjectCode 归堆。
+  // 2026-12-02 用户报「数字统计不准确」修正（正典 28fc8bb）：禁带 pageSize——
+  // rules catalog 列表是 LIMIT/OFFSET 真切片（pageSize 缺省=total 才回全量），
+  // 硬传 200 会把首屏 200 行之外的条目全部漏计。失败走软降级（无计数徽标），
+  // 不拦列表主链路——计数是辅助信息非门控数据。
+  async fetchCounts(): Promise<void> {
+    try {
+      const res = await firstValueFrom(this.resource().list({ page: 1 }));
+      const next: Record<string, number> = {};
+      for (const it of res.items ?? []) {
+        const oc = (it as CatalogRow & { inspectionObjectCode?: string })
+          .inspectionObjectCode;
+        if (oc) next[oc] = (next[oc] ?? 0) + 1;
+      }
+      this.counts.set(next);
+    } catch {
+      // 软降级：计数缺失不清空旧值（保存/删除后的 refetch 失败不应闪掉计数）
+    }
   }
 
   selectObject(code: string): void {
@@ -514,7 +686,8 @@ export class CategoryDictListComponent {
 
   private async openForm(editing: CatalogRow | null): Promise<void> {
     const ref = this.dialog.open(CategoryDictFormDialogComponent, {
-      width: "30rem",
+      // 1.B⑫ batch 2 镜像正典 w-[768px]（2026-12-02 用户指令形状，溯源备注长码表弹窗）
+      width: "768px",
       data: {
         editing,
         objects: this.objects(),
@@ -525,6 +698,8 @@ export class CategoryDictListComponent {
     const saved = (await firstValueFrom(ref.afterClosed())) as boolean | undefined;
     if (saved) {
       await this.load();
+      // 保存改变码表条目数 → 树计数徽标随批刷新（正典同款）
+      await this.fetchCounts();
     }
   }
 
@@ -543,6 +718,8 @@ export class CategoryDictListComponent {
       try {
         await this.resource().remove(item.code);
         await this.load();
+        // 删除改变码表条目数 → 树计数徽标随批刷新（正典同款）
+        await this.fetchCounts();
       } catch (e) {
         this.error.set((e as { message?: string }).message || "删除失败");
       }
@@ -613,9 +790,16 @@ export class CategoryDictListComponent {
           <mat-label>名称</mat-label>
           <input matInput name="name" [(ngModel)]="body.name" />
         </mat-form-field>
+        <!-- 1.B⑫ batch 2 镜像正典：备注 input→textarea rows=4 resize-y（写 md 说明留行） -->
         <mat-form-field>
           <mat-label>备注</mat-label>
-          <input matInput name="remark" [(ngModel)]="body.remark" />
+          <textarea
+            matInput
+            name="remark"
+            rows="4"
+            class="resize-y"
+            [(ngModel)]="body.remark"
+          ></textarea>
         </mat-form-field>
       </div>
     </mat-dialog-content>
