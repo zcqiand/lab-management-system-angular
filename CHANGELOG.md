@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### ④批 树文落盘收官——61 行 function-tree.md 镜像回正（2026-12-08，正典=lab-react API-face 行文）
+
+- docs(tree): `docs/functions/function-tree.md` 61 行落盘（A 类 52 + B 类 9，恰
+  61 insertions/61 deletions 回验）——名称/说明列换 react 正典行文，ID 列全部原样
+  保留；走 `tree_change.py --approve` 一次性令牌正门写入（sha 70f3a5f3f055456c
+  绑定，写后焚账，提案归档 .state/tree-change.applied.json）。
+  C 类三行（M01.F05.I04/M03.F09.I02/M05.F01.I01）不镜像待人裁，树文维持原文。
+  坑在册：产物生成走确定性脚本（`_work/gen-tree-apply-4.py`，_work 不入库），
+  首版列序错位（cols[1] 冲掉 ID 列）被 Read 回验拦下，修正后落盘。
+
 ### ④批 树行文分歧处置——B 类锚位重排三模块（2026-12-07，正典=lab-react fc6c504 API-face 行文；树镜像提案待人工 --approve）
 
 - fix(reports): **B1 报告阶段四页锚位重排（M03.F05-F08，b209d51 receipts 锚位重排先例）**——

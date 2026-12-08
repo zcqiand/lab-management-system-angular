@@ -1,21 +1,435 @@
 {
-  "schema": 1,
-  "summary": "REQ-2026-043 锚位重排镜像批之三：M03.F02.I02 旧「安排/取消按钮」行归位 vue 正典废弃行（客户端视角 anchor 保留语义），M03.F02.I03 回活注记补齐（按钮锚+测试断言在案）",
+  "summary": "④批树行文分歧处置：angular 树 name/notes 镜像 lab-react 正典（fc6c504 API-face 行文）61 行（A 类 52 + B1 报告阶段 I02/I07/I05 语义归位 + B2 技术要求 I02/I03/I04 + B3 码表 I02/I03 三行×4）；C 类三行（M01.F05.I04 refresh token、M03.F09.I02 时间线冲突、M05.F01.I01 三态矛盾）不镜像待人裁",
+  "approved": false,
+  "base_sha": "70f3a5f3f055456c",
   "changes": [
     {
-      "id": "M03.F02.I02",
+      "id": "M00.F01.I01",
       "action": "变更",
-      "name": "任务编辑（客户端视角 anchor）",
-      "reason": "REQ-2026-043 锚位重排（2026-12-05 人裁批）：安排弹窗保存按钮 data-fn=I02 为客户端视角 anchor 保留，树行归位正典废弃语义（无独立 .tsp 端点）；批准依据=用户「挂账按推荐修复」指令 + vue a7e6c46 / nextjs / react 同源已迁"
+      "name": "当前会话",
+      "notes": "GET /api/auth/me：user + 关联租户列表 + currentTenantId（token tenant_id claim，缺省 TENANT-001）",
+      "reason": "REQ-2026-031"
     },
     {
-      "id": "M03.F02.I03",
+      "id": "M00.F02.I01",
       "action": "变更",
-      "name": "任务取消（清空分配）",
-      "reason": "REQ-2026-043 锚位重排（2026-12-05 人裁回活）：本仓取消任务按钮 data-fn=I03 + 真链路测试断言在案，树行补 2026-12-05 人裁回活注记归位正典；批准依据=用户「挂账按推荐修复」指令 + vue/nextjs/react 同源已迁"
+      "name": "选租户换发",
+      "notes": "POST /api/auth/switch-tenant：校验租户归属后换发携带 tenant_id claim 的 token",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M01.F04.I01",
+      "action": "变更",
+      "name": "动态菜单",
+      "notes": "GET /api/auth/menus：按角色下发导航树（5 根节点，镜像 lab-msw）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M02.F01.I01",
+      "action": "变更",
+      "name": "合同列表",
+      "notes": "GET /api/contracts?keyword=&status=：按 tenant 收口 + 2 过滤，返回 Contract[]",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M02.F01.I02",
+      "action": "变更",
+      "name": "合同详情",
+      "notes": "GET /api/contracts/{id}：404 if 不存在",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M02.F01.I03",
+      "action": "变更",
+      "name": "创建合同",
+      "notes": "POST /api/contracts：code/clientUnit/projectName/constructionUnit/witnessUnit/witness 必填，status 默认 ACTIVE",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F01.I01",
+      "action": "变更",
+      "name": "接样单列表",
+      "notes": "GET /api/receipts?contractId=&flowStatus=&keyword=：按 tenant 收口 + 3 过滤",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F01.I07",
+      "action": "变更",
+      "name": "接样单 ext 字段补录",
+      "notes": "PUT /api/samples/{id}/ext：UpdateSampleExtRequest{ext} 按当前类别 extFields 补录持久化到 Sample.ext",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F01.I08",
+      "action": "变更",
+      "name": "接样-提交",
+      "notes": "POST /api/receipts/receiving/act，body.action={SUBMIT、RETURN、WITHDRAW} 三动作统一（2026-09-18：I09 退回/I10 撤回语义并入本行；RETURN 前置阶段退回无前置则 422、WITHDRAW 提交人撤回回到原阶段；7 阶段全 act 模式）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F02.I01",
+      "action": "变更",
+      "name": "任务分配",
+      "notes": "PUT /api/receipts/{id}/task：AssignTaskRequest 设 assigneeId/Name/plannedTestDate；非 receiving 阶段不自动 advance",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F02.I04",
+      "action": "变更",
+      "name": "任务分配三态过滤器",
+      "notes": "全部/未提交/已提交：按 flowStatus 过滤任务分配列表（前端过滤器，触发 GET /api/receipts?flowStatus=…）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F02.I05",
+      "action": "变更",
+      "name": "任务分配-提交",
+      "notes": "POST /api/receipts/assigning/act，body.action={SUBMIT、RETURN、WITHDRAW} 三动作统一（2026-09-18：I06 退回/I07 撤回语义并入本行；RETURN 退回到 receiving；7 阶段全 act 模式）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F03.I01",
+      "action": "变更",
+      "name": "样品列表",
+      "notes": "GET /api/samples?receiptId=&keyword=：tenant + 2 过滤",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F03.I02",
+      "action": "变更",
+      "name": "样品详情",
+      "notes": "GET /api/samples/{id}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F03.I03",
+      "action": "变更",
+      "name": "创建样品",
+      "notes": "POST /api/samples：receipt_id FK 必存在；ext 默认 {}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F03.I12",
+      "action": "变更",
+      "name": "数据录入-提交",
+      "notes": "POST /api/receipts/data-entry/act，body.action={SUBMIT、RETURN、WITHDRAW} 三动作统一（2026-09-18：I13 退回/I14 撤回语义并入本行；RETURN 退回到 assigning；7 阶段全 act 模式）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F05.I01",
+      "action": "变更",
+      "name": "审核队列",
+      "notes": "GET /api/receipts/review/queue；2026-09-17 共享端点删除，前端列表筛选替代",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F05.I02",
+      "action": "变更",
+      "name": "报告审核-查看详情",
+      "notes": "审核详情页打开动作（前端按钮调 GET /api/receipts/{id}，与 5 共享 I 共端点）。2026-09-17 交付列：前端+后端 → 仅前端",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F05.I04",
+      "action": "变更",
+      "name": "报告审核三态过滤器",
+      "notes": "全部/未提交/已提交：按 flowStatus 过滤报告审核列表（前端过滤器，触发 GET /api/receipts?flowStatus=…；nextjs 仓已实现 8 处 filterDataFn + 1 个 fnTest；react/vue 仓 page 存在但 prop 未挂）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F06.I01",
+      "action": "变更",
+      "name": "报告阶段审批推进",
+      "notes": "GET /api/receipts/approve/queue；2026-09-17 共享端点删除，前端列表筛选替代",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F06.I02",
+      "action": "变更",
+      "name": "报告批准-查看详情",
+      "notes": "批准详情页打开动作（前端按钮调 GET /api/receipts/{id}，与 5 共享 I 共端点）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F06.I04",
+      "action": "变更",
+      "name": "报告批准三态过滤器",
+      "notes": "全部/未提交/已提交：按 flowStatus 过滤报告批准列表（前端过滤器，触发 GET /api/receipts?flowStatus=…）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F07.I01",
+      "action": "变更",
+      "name": "报告发放队列",
+      "notes": "GET /api/receipts/issuance/queue；2026-09-17 共享端点删除，前端列表筛选替代",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F07.I02",
+      "action": "变更",
+      "name": "报告发放-查看详情",
+      "notes": "发放详情页打开动作（前端按钮调 GET /api/receipts/{id}，与 5 共享 I 共端点）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F07.I04",
+      "action": "变更",
+      "name": "报告发放三态过滤器",
+      "notes": "全部/未提交/已提交：按 flowStatus 过滤报告发放列表（前端过滤器，触发 GET /api/receipts?flowStatus=…）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F08.I01",
+      "action": "变更",
+      "name": "报告归档队列",
+      "notes": "GET /api/receipts/archived/queue；2026-09-17 共享端点删除，前端列表筛选替代",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F08.I02",
+      "action": "变更",
+      "name": "报告归档-查看详情",
+      "notes": "归档详情页打开动作（前端按钮调 GET /api/receipts/{id}，与 5 共享 I 共端点）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F08.I04",
+      "action": "变更",
+      "name": "报告归档三态过滤器",
+      "notes": "全部/未提交/已提交：按 flowStatus 过滤报告归档列表（前端过滤器，触发 GET /api/receipts?flowStatus=…）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F09.I01",
+      "action": "变更",
+      "name": "接样单详情聚合",
+      "notes": "客户端「打开详情」按钮（nextjs/react/vue 三仓真实按钮 + 测试断言），调 GET /api/receipts/{id}；与 M03.F01.I02 / F05.I02 / F06.I02 / F07.I02 / F08.I02 共端点",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M03.F09.I03",
+      "action": "变更",
+      "name": "报告预览（详情页）",
+      "notes": "详情页标题栏按钮（三仓前端 + ReportPreviewModal 组件），复用 ReportPreviewModal 按 receipt.categoryCode 找模板 docx 渲染",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F06.I01",
+      "action": "变更",
+      "name": "型号列表",
+      "notes": "GET /api/catalog/models?page=&pageSize=&inspectionObjectCode=&keyword=：`Page<InspectionModel>`，按 tenant 收口 + 2 过滤",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F06.I02",
+      "action": "变更",
+      "name": "创建型号",
+      "notes": "POST /api/catalog/models：body CreateCatalogEntryRequest（code/name 必填 + 可选 inspectionObjectCode/remark/sortOrder），返回 InspectionModel",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F06.I04",
+      "action": "变更",
+      "name": "删除型号",
+      "notes": "DELETE /api/catalog/models/{code}：204；FK 被 technical_requirements.model 引用时 DB SET NULL",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F07.I01",
+      "action": "变更",
+      "name": "规格列表",
+      "notes": "GET /api/catalog/specs?page=&pageSize=&inspectionObjectCode=&keyword=：`Page<InspectionSpec>`",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F07.I02",
+      "action": "变更",
+      "name": "创建规格",
+      "notes": "POST /api/catalog/specs",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F07.I04",
+      "action": "变更",
+      "name": "删除规格",
+      "notes": "DELETE /api/catalog/specs/{code}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F08.I01",
+      "action": "变更",
+      "name": "等级列表",
+      "notes": "GET /api/catalog/grades?page=&pageSize=&inspectionObjectCode=&keyword=：`Page<InspectionGrade>`",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F08.I02",
+      "action": "变更",
+      "name": "创建等级",
+      "notes": "POST /api/catalog/grades",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F08.I04",
+      "action": "变更",
+      "name": "删除等级",
+      "notes": "DELETE /api/catalog/grades/{code}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F09.I01",
+      "action": "变更",
+      "name": "牌号列表",
+      "notes": "GET /api/catalog/brands?page=&pageSize=&inspectionObjectCode=&keyword=：`Page<InspectionBrand>`",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F09.I02",
+      "action": "变更",
+      "name": "创建牌号",
+      "notes": "POST /api/catalog/brands",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F09.I03",
+      "action": "变更",
+      "name": "更新牌号",
+      "notes": "PUT /api/catalog/brands/{code}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M04.F09.I04",
+      "action": "变更",
+      "name": "删除牌号",
+      "notes": "DELETE /api/catalog/brands/{code}",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M05.F01.I02",
+      "action": "变更",
+      "name": "仪表盘容器",
+      "notes": "SummaryPage 最外层 layout 锚点，包裹 I03/I04/I05 三区块",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M05.F01.I06",
+      "action": "变更",
+      "name": "仪表盘统计基础端点",
+      "notes": "GET /api/summary/stats 基础字段：contractCount/receiptCount/sampleCount + 报告状态 3 桶（draft=receiving+task+data_entry；reviewing=review+approval；issued=issuance+archived）+ pendingTaskCount。ADR-0033 阶段二从后端仓 M05.F02.I01 下沉 BASE（四方已上线的事实先行入树，I03/I04 是本端点的扩展字段）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F01.I01",
+      "action": "变更",
+      "name": "专项列表",
+      "notes": "GET /api/inspection/specialties?page=&pageSize=&keyword=：`Page<InspectionSpecialty>`，按 code/name 模糊匹配，平台级",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F02.I01",
+      "action": "变更",
+      "name": "项目列表",
+      "notes": "GET /api/inspection/objects?page=&pageSize=&inspectionSpecialtyCode=&keyword=：`Page<InspectionObject>`，按 code/name 模糊 + 专项过滤",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F02.I02",
+      "action": "变更",
+      "name": "创建项目",
+      "notes": "POST /api/inspection/objects：code/inspectionSpecialtyCode/sourceProjectNo/sourceProjectName/name 必填；isOptionalForQualification 默认 false；isOfficial/enabled 默认 true",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F03.I01",
+      "action": "变更",
+      "name": "参数列表",
+      "notes": "GET /api/inspection/parameters?page=&pageSize=&keyword=&sourceType=：`Page<InspectionParameter>`，按 code/name 模糊 + sourceType 过滤（official/custom）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F03.I02",
+      "action": "变更",
+      "name": "创建参数",
+      "notes": "POST /api/inspection/parameters：code/name/rawName/canonicalName 必填；sourceType 默认 OFFICIAL；aliases 默认 []",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F04.I01",
+      "action": "变更",
+      "name": "标准列表",
+      "notes": "GET /api/inspection/standards?page=&pageSize=&keyword=&status=：`Page<InspectionStandard>`，按 code/name 模糊 + status 过滤（active/superseded/draft）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F04.I02",
+      "action": "变更",
+      "name": "创建标准",
+      "notes": "POST /api/inspection/standards：code/name 必填；status 默认 ACTIVE",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F05.I01",
+      "action": "变更",
+      "name": "计算方法列表",
+      "notes": "GET /api/calculation-methods?inspectionObjectCode=&inspectionParameterCode=：平台级（无 tenant 过滤）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F06.I01",
+      "action": "变更",
+      "name": "技术要求列表",
+      "notes": "GET /api/technical-requirements?inspectionObjectCode=&inspectionParameterCode=&judgmentStandardCode=&verificationStatus=：tenant 收口 + 4 过滤",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F06.I02",
+      "action": "变更",
+      "name": "技术要求详情",
+      "notes": "GET /api/technical-requirements/{object}/{param}/{standard}：复合三键",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F06.I03",
+      "action": "变更",
+      "name": "创建技术要求",
+      "notes": "POST /api/technical-requirements：tenant 从 token claim 注入；默认值 numeric/≥/manual/draft",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F06.I04",
+      "action": "变更",
+      "name": "更新技术要求",
+      "notes": "PUT /api/technical-requirements/{...}：PATCH 语义",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F06.I05",
+      "action": "变更",
+      "name": "删除技术要求",
+      "notes": "DELETE /api/technical-requirements/{...}：204",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F07.I01",
+      "action": "变更",
+      "name": "报告名称列表",
+      "notes": "GET /api/report-names?page=&pageSize=&keyword=：`Page<InspectionReportName>`，按 code/name 模糊",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F07.I02",
+      "action": "变更",
+      "name": "报告名称详情",
+      "notes": "GET /api/report-names/{code}：返回 InspectionReportName（含 extFields 反序列化的 `List<ExtFieldDef>`）",
+      "reason": "REQ-2026-031"
+    },
+    {
+      "id": "M06.F08.I01",
+      "action": "变更",
+      "name": "参数界面列表",
+      "notes": "GET /api/param-interfaces?page=&pageSize=&keyword=：`Page<ParamInterface>`，按 code/name 模糊",
+      "reason": "REQ-2026-031"
     }
   ],
-  "approved": false,
-  "base_sha": "8ffe2acfaf7a3ba3",
-  "applied_at": "2026-12-06T22:26:10+0800"
+  "applied_at": "2026-12-08T20:06:23+0800"
 }
