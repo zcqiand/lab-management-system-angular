@@ -81,6 +81,10 @@ const EMPTY_BODY: ContractBody = {
           </button>
         </div>
 
+        @if (error(); as err) {
+          <div role="alert" class="error-bar">{{ err }}</div>
+        }
+
         <div class="toolbar">
           <select
             class="status-select"
@@ -264,6 +268,14 @@ const EMPTY_BODY: ContractBody = {
         color: #94a3b8;
         padding: 2rem;
       }
+      .error-bar {
+        background: #fef2f2;
+        color: #dc2626;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.25rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+      }
       button.danger {
         color: #dc2626;
       }
@@ -282,6 +294,8 @@ export class ContractsListComponent {
   readonly loading = signal(true);
   readonly mode = signal<Mode>({ kind: "idle" });
   readonly deleteTarget = signal<Contract | null>(null);
+  // 2.4-19② toast.error 等价：删除失败页内提示条（receipts-list 同款，错误可见不吞）
+  readonly error = signal<string | null>(null);
 
   constructor() {
     // B6 加载态：首屏取数触发器在门控之前（react loadTriggered 同款防死锁）
@@ -338,8 +352,9 @@ export class ContractsListComponent {
         await firstValueFrom(this.api.contractsDeleteContract(c.id));
         await this.load();
       } catch (err) {
-        // react toast.error 语义等价：错误可见不吞
+        // react toast.error 语义等价：错误可见不吞（console 仅留档）
         console.error("delete failed:", err);
+        this.error.set((err as { message?: string }).message || "删除失败");
       }
     });
   }

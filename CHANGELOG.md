@@ -4,6 +4,32 @@
 
 ## [Unreleased]
 
+### 2.4-19② 前端三处 UI 对齐（react 正典镜像，2026-12-10）
+
+- fix(contracts): **删除失败反馈面补齐**——askDelete catch 原仅 console.error
+  （注释自称「toast.error 语义等价」但 console 用户不可见），补页内
+  `error` signal + `role="alert"` `.error-bar` 提示条（receipts-list 正典同款：
+  bg #fef2f2 / color #dc2626，模板挂 header 与 toolbar 之间），错误文案取
+  `err.message || "删除失败"`。镜像 react af6f6c5 toast.error 语义。
+- fix(data-entry): **人员列回退链 `??` → `||`**——取消任务后 assigneeName=""
+  （空串非 nullish，`??` 不触发回退 → 渲染空白），照 react TaskAssignmentList
+  L147 用 `||`；projectName/plannedTestDate 两列仅 nullish 回退语义保持 `??`。
+- test: contracts-list.spec 新增密闭失败路径用例（stub ContractsService：
+  delete 抛 `{message:"删除失败：后端拒绝"}`，断言 role=alert 错误条可见——
+  真链路无法确定性让 DELETE 失败且不毁种子数据）；data-entry.spec 新增
+  assigneeName="" 回退链回归锚（stub ReceiptsService，人员列 "—" +
+  计划日期列照常渲染）。两用例均不挂新功能 ID（反馈面补齐，L5 锚不动）。
+- **TDD 红证实录**：contracts「role=alert 不存在」+ data-entry「cells[2]=''≠'—'」
+  双红先（gate --only L4 FAIL 实录；本仓无 phase lock——phase_paths 映射缺口
+  挂账在册）。
+- **随批 DB 卫生（跨仓毒化二度在册）**：本仓 dict「折叠展开」+ specialty-tree-nav
+  F03 双红定性=lab_test 夹具残留毒化（SP-SMK-001 sort_order=0 零关联排树首 +
+  OBJ-PG-T/-CALC 使 objects 113≠111/specialties 10≠9，破种子精确值）——aspnetcore
+  harness 8b63a19 改 ON CONFLICT 原子播种后其 gate 运行会复灌父行，本批删残留行
+  （FK 子表零子行核实后）恢复 111/9 种子精确态。持久解（harness 收尾自清）挂账
+  人裁，见记忆 backend-test-fixture-leftovers-poison-shared-lab-test。
+- 兄弟仓同步清单：lab-vue（data-entry 人员列 `||` 同款，本批同节奏）。
+
 ### 1.C-4 切换器登录页收口——真默认 nextjs 归一 + 只放登录界面（2026-12-09 人裁五裁定，正典=saasp acb0443/1.A⑯ + lab-nextjs/1.B㉒）
 
 - feat(backend-config): **DEFAULT_BACKEND_KEY="nextjs" 真默认正名**——getActiveBackend

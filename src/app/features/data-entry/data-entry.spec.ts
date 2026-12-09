@@ -7,7 +7,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { Router } from "@angular/router";
 import { fireEvent, screen, waitFor } from "@testing-library/dom";
-import { beforeEach, describe, expect, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { of } from "rxjs";
 
 import { fnTest } from "../../../../tests/fn";
 import {
@@ -21,6 +22,8 @@ import {
   seedCommissionCodes,
 } from "../../../../tests/helpers/real-chain";
 import { DataEntryComponent } from "./data-entry";
+import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
+import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
 
 // react 同款放宽（45s 档）：真链路多 RTT，fnTest 无 options 通道 → 文件级 setConfig。
 vi.setConfig({ testTimeout: 90_000 });
@@ -117,4 +120,55 @@ describe("M03.F03 数据录入", () => {
       });
     },
   );
+});
+
+// 2.4-19② 人员列回退链回归锚（不挂新功能 ID，react TaskAssignmentList L147 用 ||）。
+// 锁：取消任务残留行 assigneeName=""（空串非 nullish，?? 不触发回退）时
+// 检测人员列显示 "—" 占位；计划日期列 ?? 语义（仅 null/undefined 回退）不受影响。
+// 失败路径走密闭桩（ReceiptsService 打桩，不依赖真库数据形状）。
+describe("2.4-19② 数据录入人员列回退链", () => {
+  const FAKE_RECEIPT: SampleReceipt = {
+    id: "RECEIPT-EMPTY-ASSIGNEE",
+    tenantId: "TENANT-001",
+    contractId: "CT-1",
+    commissionCode: "WT-EMPTY-2026",
+    commissionDate: "2026-07-10",
+    categoryCode: "cement",
+    projectName: "取消任务残留行",
+    receivedBy: "李四",
+    sampleSource: "现场",
+    testCategory: "常规",
+    flowStatus: "data_entry",
+    flowHistory: [],
+    assigneeName: "",
+    plannedTestDate: "2026-07-20",
+    createdAt: "2026-07-10T00:00:00Z",
+    updatedAt: "2026-07-15T00:00:00Z",
+  };
+
+  it("assigneeName 空串时检测人员列显示 —（|| 回退），计划日期列照常渲染", async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        ...realChainProviders([{ path: "data-entry", component: DataEntryComponent }]),
+        {
+          provide: ReceiptsService,
+          useValue: {
+            receiptsListReceipts: () => of({ items: [FAKE_RECEIPT], total: 1 }),
+          },
+        },
+      ],
+    });
+    await renderPage();
+    await waitFor(() => {
+      fixture.detectChanges();
+      expect(screen.getByText("WT-EMPTY-2026")).toBeTruthy();
+    });
+    const row = screen.getByText("WT-EMPTY-2026").closest("tr")!;
+    const cells = row.querySelectorAll("td");
+    expect(cells.length).toBe(6);
+    // 检测人员列（index 2）：空串必须回退成 — 占位（?? 语义下会渲染为空）
+    expect(cells[2]!.textContent).toBe("—");
+    // 计划日期列（index 3）：非空值照常渲染
+    expect(cells[3]!.textContent).toBe("2026-07-20");
+  });
 });

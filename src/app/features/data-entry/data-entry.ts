@@ -116,7 +116,8 @@ import type { ParamCardPatch } from "./models/types";
                   }}</a>
                 </td>
                 <td>{{ r.projectName ?? "—" }}</td>
-                <td>{{ r.assigneeName ?? "—" }}</td>
+                <!-- 人员列回退链：取消任务后 assigneeName=""（空串非 nullish），|| 才回退（react TaskAssignmentList L147 同款）；日期列仅 nullish 回退保持 ?? -->
+                <td>{{ r.assigneeName || "—" }}</td>
                 <td>{{ r.plannedTestDate ?? "—" }}</td>
                 <td class="stage">
                   {{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}
