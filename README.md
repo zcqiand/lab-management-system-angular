@@ -1,5 +1,7 @@
 # lab管理系统 Angular
 
+简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+
 lab管理系统 Angular（`lab-management-system-angular`）——一句话系统定位（待补）。
 
 本仓为《（书稿信息待补）》案例（待补）的可运行配套工程，是书稿代码块的 **source of truth**。
