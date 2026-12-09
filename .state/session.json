@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "REQ-2026-043 锚位重排镜像批收官（全门 L0-L5 exit 0）——待提交推送",
+  "current_task": "1.B⑫ UI 对齐三批收官（d2170bb/70d09a9 已推远端，suite gitlink 36060d4）——批本体 100% 完，收工验证卡在 suite 级 --all 环境污染，待人裁清单处置",
   "done": [
-    "接样页四锚错位归位正典：新建=I03/编辑=I04/删除=I05/过滤器=I11；提交按钮退役 I04 假锚（act I08 页面级消费）；表单保存退役 I02 假锚；任务分配页取消任务按钮回活（M03.F02.I03，cancelAssign + PUT /task assigneeName=''，失败走 error 条）",
-    "人员列占位 ??→||（清空回空串非 null——vue 正典「空串非 nullish」陷阱 angular 形）",
-    "测试三件：receipts-list.spec ID 翻转（提交转普通 it）；receipts-list.anchors.spec 新增源级守卫 4 例（import.meta.url 免 cwd）；task-assignment-list.spec 取消任务真链路（WS-TEST-T9 建提交安排取消全链+残行清扫）",
-    "树三提案：I11 mirror --apply 免批；F01.I02/I03/I04 与 F02.I02/I03 --approve（依据=用户「挂账按推荐修复」+2026-12-05 人裁批+三仓同源，在案）；令牌三焚归档在案",
-    "红灯取证：守卫 3 红 + 取消 1 红（/tmp/lab-angular-anchors-red.log、lab-angular-realtask-red.log）后转绿；全门 L0-L5 exit 0"
+    "batch 1+2（d2170bb）：码表去 hint、左树两级化组件 SpecialtyObjectTreeComponent（父/叶计数 testid 树）、全门 L0-L5 exit 0",
+    "batch 3（70d09a9）：检测项目页专项一级左树 + 检测参数页两级树（react 5897007 正典 1:1 派生：links 优先+own 兜底+pair 去重+__unlinked 归尾）；计算方法「备注」→「说明」列 Markdown 渲染（翻案 2026-11-18 裁，用户原话在案）；markdown-it+katex+styles.css @import；fnTests M06.F02.I01/F03.I01/F05.I01 先红 3/3 取证后转绿；全门 L0-L5 exit 0（bdjsdpgvf）+ L4 164/164 ×3",
+    "SEED 扩源：tests/helpers/real-chain.ts += inspectionSpecialties/SpecialtyObjects/ObjectParameters + seedSpecialtyObjectCodes/seedObjectParameterCodes 两推导 helper（断言全种子锚定，angular 无 mock 面）",
+    "CHANGELOG 两条完整记档（含假红与指纹）；_work 台账 item 18 angular 收口实录；memory angular-stack-ledger 五枚新指纹回写",
+    "suite gitlink 36060d4：angular→70d09a9 + vue→8e1c3b7 同批推进"
   ],
-  "next": "①git add -A + commit + push（提交面=8 改+1 新 spec；commit 尾 Co-Authored-By: Claude Code）②盯 push CI ③挂账另批：print SPA 直连镜像（react fc6c504 正典）、86 处树行文分歧人裁、suite gitlink 推进（angular 本批+前批 591b0fa+rules 65a5952）",
-  "open_questions": [],
-  "deprecated": [
-    "**每条 Bash 命令必须自带绝对 cd**——本批再实证：后台裸跑无 cd 落 angular 仓根 gate.py 不存在（GATE_EXIT=2 假完成）；pre_bash_guard 拦「scripts/ + > 文件重定向」组合，gate 走 run_in_background 裸命令让任务输出文件当日志",
-    "管道 tail 吞 vitest 全部进度输出=假挂死错觉；长跑一律 > 直写文件 + Monitor tail -f 过滤行",
-    "waitFor 默认 1s——真链路断言（PUT+refetch）必须显式 timeout 30_000；angular 占位模板 ?? 容不了空串要用 ||",
-    "5201 nextjs dev server 是 global-setup 自拉（PID 落 tmpdir），杀它会 fail-fast；5214 rules dev server 常驻复用（pid 3856）",
-    "ng test --include 可多旗标；DATABASE_URL 由 gate 表驱动注入（L4_DB_INJECT_REPOS），手动跑须自 export",
-    "npm 依赖走 registry.npmmirror.com + --legacy-peer-deps",
-    "**GA 后 L5 把「无 UI 入口」升为阻断**——镜像登记/推进以 gate L5 是否阻断为准；@entry 注释块必须随拷（data-fn 与 @entry 两锚型）",
-    "ng test --include 相对 src/ 解析；@/ 别名已配 tsconfig paths",
-    "**input.required + constructor 直调 load = NG0950**——afterNextRender(() => void this.load()) 才对；裸挂页组件 spec 必须 realChainHttpProviders()；插值 data-testid 用 [attr.data-testid]",
-    "eslint no-unused-vars 不豁免 _ 前缀参数——spec 收尾先自扫未用 import"
+  "next": "①--all 已收口（06:39 正主总出口 REAL_EXIT=2，52 腿 17 真红六类定性全在台账 item 22「红名单全量定性」段）——**最大真因=lab_dev/lab_test 基线库缺 inspection_objects.inspection_specialty_code 列（=2.4-13「0000_target_ddl refresh 人批面」实体化，go/laravel 42703 同因），修复归 2.4-13 人批** ②干净环境整门复跑 lab-angular 刷新 L4 绿证（隔离绿证 bdjsdpgvf 仍有效，红再定性别改代码）③向用户报人裁清单④下批队列：#19 catch→toast 三态（lab-angular contracts-list.ts:342 console.error→页内 error 条）→ #10 SSO 六仓回放 → #11 rules tr 8 键 TDD → #21 saas-react 官方 L4 绿证补跑",
+  "open_questions": [
+    "**--all 红名单全量定性 17 真红六类已收口台账 item 22（2026-12-09 09:15 审计）**：最大真因=lab_dev/lab_test 基线库缺 inspection_specialty_code 列（现版 0000_target_ddl 有、增量迁移无、两库皆无 drizzle 迁移表）——go/laravel L4 42703 同因，修复=rebaseline-db 或 ALTER，**属 2.4-13 人批面禁擅动**；另 aspnetcore JWT IDX14100 / django check_exception / rails summary_api 2/188 三仓零散待隔离复跑归并；swift L2=Mac 离线；CT L5=5.87 dev 栈活违例（prewarm 未停）",
+    "事故新指纹：压缩前「误发」的后台 gate --all 迟到 ~2.7h 执行（08:52:52 才起进程），与正主双实例互踩——后台 gate 发出后要核对进程表只许一个实例；另逮到 w3d-digital-twin twinGuard vitest 挂死 5h（已杀）",
+    "angular phase_paths 映射补录待人裁（写 spec 不入红无锁）；react parameters pageSize 500 vs nextjs BIG_PAGE 10000 mirror-gap 挂账"
   ],
-  "last_gate_passed_at": "2026-12-06"
+  "dont": [
+    "**--all 红先隔离复跑再定性，别改代码**——但「隔离」要核对进程表：2026-12-09 实证双 gate --all 并发时隔离复跑也超时（08:53 复跑撞正主+误发实例+挂死 vitest 三重负载），进程清净后再复跑才算隔离",
+    "后台命令必须绝对 cd（Bash cwd 跨调用漂移两次实付）；pre_bash_guard 拦 scripts/+重定向/tee 组合，gate 走 run_in_background 裸命令",
+    "模板绑定 computed 必须显式 html()（不调用=净化器剥皮 KaTeX annotation 丢失）；KaTeX CSS 只能 styles.css 顶部 @import（TS 侧 import=TS2882，@import 非置顶=invalid-@import）",
+    "整门 L4 间歇假红=负载族（87-105s 超时红，单跑恒绿；gate.json 4000 字截断无法归因用例）——别为它改代码或放宽超时（禁为门绿放宽）",
+    "--all 起 gate 前同调用 export harmonyos SDK PATH+DEVECO_SDK_HOME（否则 harmonyos L1 codelinter 必红）；saas 前端三仓+e2e L4 共占 5101/saas_test 必须串行",
+    "5201 prewarm dev server（bbg92hrxb）别杀——global-setup 复用现有进程"
+  ],
+  "last_gate_passed_at": "2026-12-09（bdjsdpgvf 整门 exit 0；L4 164/164 ×3）"
 }

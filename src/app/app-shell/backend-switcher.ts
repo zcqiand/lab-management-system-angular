@@ -1,12 +1,17 @@
-// BackendSwitcher — 侧栏底部运行时选择 lab 家族七栈注册表后端（msw 仓 2026-09-17 已删）。
+// BackendSwitcher — 运行时选择 lab 家族七栈注册表后端（msw 仓 2026-09-17 已删）。
 // 移植自 lab-management-system-react/src/components/app/backend-switcher.tsx
 //（REQ-2026-031）。2026-09-23 用户裁定收窄 ADR-0014：恢复后端切换器，
-// dev/书稿演示需要在一套前端下对比三个真后端。落位在侧栏 footer（深色底，
-// trigger 用文字按钮 + white/70 适配）。
+// dev/书稿演示需要在一套前端下对比真后端。
+// 1.C-4（2026-12-09 人裁五裁之一②③④，正典 saasp acb0443）：切换器只放登录
+// 界面（AppShell 内页挂载撤、登录页补挂）；「env 默认」档退役（注册表无此档，
+// 未选择即真默认 nextjs）；下拉加宽 panelClass=backend-menu-panel（mat-menu
+// overlay 面板组件样式够不到，全局 styles.css 承载 min-width:20rem）。
+//
+// variant：sidebar=侧栏深底（白字 white/70）/ plain=登录页浅卡（石板灰字）。
 //
 // 切换语义（backend-config.ts）：写 localStorage 覆盖 → 清本机会话
 //（跨后端 token 不通用，陈旧 token 401）→ 整页刷新拉新后端数据。
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatButtonModule } from "@angular/material/button";
@@ -30,12 +35,18 @@ import { AuthStoreService } from "../../state/auth-store.service";
       data-testid="backend-switcher-trigger"
       [title]="'当前后端：' + active().label + ' · ' + active().baseUrl"
       class="trigger"
+      [class.trigger-plain]="variant() === 'plain'"
     >
       <mat-icon>dns</mat-icon>
       <span class="mode">{{ active().mode }}</span>
       <mat-icon class="small">unfold_more</mat-icon>
     </button>
-    <mat-menu #menu="matMenu" xPosition="after" [hasBackdrop]="true">
+    <mat-menu
+      #menu="matMenu"
+      xPosition="after"
+      [hasBackdrop]="true"
+      panelClass="backend-menu-panel"
+    >
       <div class="menu-label">后端（运行时切换）</div>
       @for (b of backends; track b.mode) {
         <button
@@ -60,6 +71,10 @@ import { AuthStoreService } from "../../state/auth-store.service";
         gap: 0.5rem;
         color: rgb(255 255 255 / 0.7);
         font-size: 0.75rem;
+      }
+      /* plain 变体（1.C-4）：登录页浅卡上的石板灰字（sidebar 白字在浅底不可读） */
+      .trigger-plain {
+        color: rgb(51 65 85);
       }
       .mode {
         font-family: monospace;
@@ -94,6 +109,9 @@ import { AuthStoreService } from "../../state/auth-store.service";
 })
 export class BackendSwitcher {
   private readonly store = inject(AuthStoreService);
+
+  /** sidebar=AppShell 侧栏深底 / plain=登录页浅卡（1.C-4 登录页补挂用） */
+  readonly variant = input<"sidebar" | "plain">("sidebar");
 
   // 七栈注册表按构建形态选表（2026-12-07 扩容批；SELECTABLE_BACKENDS 模块装载
   // 时定格，saas-angular backend-badge 同款消费形状）

@@ -14,9 +14,8 @@
   </aside>
   } @else {
   <app-sidebar-nav [menus]="menus()" [appCode]="appCode" [appName]="appName">
-    <div sidebarFooter>
-      <app-backend-switcher />
-    </div>
+    <!-- 1.C-4（2026-12-09 人裁）：后端切换器只放登录界面，内页挂载已撤 -->
+    <div sidebarFooter></div>
   </app-sidebar-nav>
   }
   <main>

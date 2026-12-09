@@ -25,3 +25,9 @@ body {
     "Microsoft YaHei",
     sans-serif;
 }
+
+/* 1.C-4（2026-12-09 人裁）：后端切换器下拉加宽——mat-menu 渲染在 overlay 容器，
+   组件样式够不到，全局承载（saas-angular .backend-menu-panel 同款）。 */
+.backend-menu-panel {
+  min-width: 20rem;
+}

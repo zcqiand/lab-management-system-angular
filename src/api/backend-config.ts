@@ -21,7 +21,7 @@
 // 语义（镜像 react 3f3c9fe）：
 //   - KNOWN_BACKENDS 是唯一合法后端集合（msw 仓 2026-09-17 已删，不在列）；
 //   - 覆盖持久化在 localStorage（lab.backend.override = mode），读不到/非法时
-//     回落 env——env 仍是部署期权威缺省；
+//     归一真默认 nextjs（1.C-4 起无独立「env 默认」档，DEFAULT_BACKEND_KEY）；
 //   - override 命中按构建选表（react 3f3c9fe 同款）：dev 构建 → KNOWN_BACKENDS
 //     端口表，prod 构建 → PROD_BACKENDS 域名表（prod 下 override 也生效，不再
 //     指回 localhost——此前「prod 构建下 override 不生效」的收窄随扩容批废止）；
@@ -88,10 +88,16 @@ function IS_PROD_BUILD(): boolean {
  *  SELECTABLE_BACKENDS 同款；整页刷新是切换的唯一出口，运行中不会变档）。 */
 export const SELECTABLE_BACKENDS: BackendEntry[] = knownBackendsFor(IS_PROD_BUILD());
 
+/** 真默认后端（1.C-4 2026-12-09 人裁五裁之一①②，正典 saasp acb0443）：浏览器
+ *  未选/无效 key 一律归一到它，「env 默认」档从切换器退役。本仓是 lab 家族前端，
+ *  真默认 = nextjs 同源栈（:5201 / lab-nextjs.xiangru.uk）。 */
+export const DEFAULT_BACKEND_KEY: BackendMode = "nextjs";
+
 /** env 派生缺省（lab-react src/lib/env.ts 的 apiBaseUrl/apiMode 默认值等价物）。
- *  dev = 真 nextjs :5201；prod = 家族 prod 域名（isDevMode 判构建形态）。 */
+ *  dev = 真 nextjs :5201；prod = 家族 prod 域名（isDevMode 判构建形态）。
+ *  1.C-4 起缺省即真默认归一（DEFAULT_BACKEND_KEY），不再是独立「env 默认」档。 */
 function envBackend(): BackendEntry {
-  const mode: BackendMode = "nextjs";
+  const mode: BackendMode = DEFAULT_BACKEND_KEY;
   const table = knownBackendsFor(IS_PROD_BUILD());
   return {
     mode,
@@ -113,10 +119,10 @@ function readOverride(): BackendMode | null {
   }
 }
 
-/** 当前活动后端：localStorage 覆盖优先，否则 env 派生。
- *  2026-09-25 修复纪律照抄 react 仓：localStorage 没 override → 总是 env 派生
- * （dev=真后端 :5201 / prod=域名）；override 才有 → 按构建形态选表取项
- * （react 3f3c9fe 同款，prod 构建 override 命中 prod 域名表）。 */
+/** 当前活动后端：localStorage 覆盖优先，否则归一真默认 nextjs（1.C-4）。
+ *  覆盖命中按构建选表（react 3f3c9fe 同款）：dev 构建 → KNOWN_BACKENDS
+ *  端口表，prod 构建 → PROD_BACKENDS 域名表；无覆盖或覆盖 key 非法（旧档
+ *  legacy-nginx 等）→ envBackend() 归一 DEFAULT_BACKEND_KEY。 */
 export function getActiveBackend(): BackendEntry {
   const override = readOverride();
   if (override) {

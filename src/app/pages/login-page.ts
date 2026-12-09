@@ -33,6 +33,7 @@ import { AuthStoreService } from "../../state/auth-store.service";
 import { getApiMode, getSaasBaseUrl, SAAS_CLIENT_ID } from "../../api/backend-config";
 import { AuthService } from "../../api/endpoints/auth/auth.service";
 import { clearSsoBroken, SSO_BROKEN_FLAG } from "../app-shell/bad-path-redirect";
+import { BackendSwitcher } from "../app-shell/backend-switcher";
 import { sanitizeRedirect } from "../../lib/sanitize-redirect";
 
 const SSO_STATE_STORAGE_KEY = "lab.sso.state";
@@ -63,7 +64,7 @@ function computeRedirectUri(): string {
   selector: "app-login-page",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatCardModule, MatIconModule],
+  imports: [MatCardModule, MatIconModule, BackendSwitcher],
   templateUrl: "./login-page.html",
   styles: [
     `

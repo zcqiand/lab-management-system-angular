@@ -23,7 +23,6 @@ import { AuthStoreService } from "../../state/auth-store.service";
 import { APP_CODE, APP_NAME } from "../menus";
 import { adaptContractMenu, SidebarNavComponent } from "./sidebar-nav";
 import { TenantSwitcher } from "./tenant-switcher";
-import { BackendSwitcher } from "./backend-switcher";
 
 @Component({
   selector: "app-app-shell",
@@ -35,7 +34,6 @@ import { BackendSwitcher } from "./backend-switcher";
     MatIconModule,
     SidebarNavComponent,
     TenantSwitcher,
-    BackendSwitcher,
   ],
   templateUrl: "./app-shell.html",
   styles: [

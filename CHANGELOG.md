@@ -4,6 +4,34 @@
 
 ## [Unreleased]
 
+### 1.C-4 切换器登录页收口——真默认 nextjs 归一 + 只放登录界面（2026-12-09 人裁五裁定，正典=saasp acb0443/1.A⑯ + lab-nextjs/1.B㉒）
+
+- feat(backend-config): **DEFAULT_BACKEND_KEY="nextjs" 真默认正名**——getActiveBackend
+  本就持归一语义（无覆盖/非法 key → envBackend()=nextjs），本批补常量导出并把
+  「env 默认档」语义退役（注释与实现统一到 DEFAULT_BACKEND_KEY；镜像 saas-angular
+  同名批 be7be0c）。
+- feat(backend-switcher): **只放登录界面 + variant 双形态**——AppShell 内页挂载撤
+  （app-shell.html sidebarFooter 清空 + app-shell.ts import/imports 撤）；登录页
+  补挂 `<app-backend-switcher variant="plain" />`（login-page.html demo 后端行后 +
+  login-page.ts import/imports）；variant=input<"sidebar"|"plain">("sidebar")，
+  plain=登录页浅卡石板灰字（trigger-plain 类，sidebar 白字在浅底不可读）；下拉
+  加宽 panelClass="backend-menu-panel" + styles.css 全局 `.backend-menu-panel
+  { min-width: 20rem }`（mat-menu overlay 面板组件样式够不到，saas-angular 同款）。
+  未选择时触发按钮恒显真默认 nextjs（getActiveBackend 归一）。
+- test: backend-config.spec 新组「1.C-4 真默认 nextjs 归一」4 例（DEFAULT 值 /
+  无覆盖归一 localhost:5201 / legacy-nginx 脏 key 归一 / 候选恰七栈无 env 默认档）；
+  新建 backend-switcher.spec 4 例（挂载面 fs 断言 AppShell 无+登录页有 / 未选显
+  nextjs / variant=plain 类绑定 / panelClass+全局样式在位）。
+- **TDD 红证实录**：backend-config.spec L4 `No matching export
+  "DEFAULT_BACKEND_KEY"` + 挂载面/variant 红先（本仓 angular 栈无 phase lock
+  ——phase_paths 映射缺口挂账在册；红证以 ng test 失败实录为准，L3 不含 spec
+  不算红证）。
+- 本仓无 ARCHITECTURE.md（历史上从未有），重制指令不适用，随批记档（saas-angular
+  同款）。
+- 兄弟仓同步清单：saas-react `e5637c8` / saas-vue `8fe8b02` / saas-angular
+  `be7be0c` / lab-react `783520b` / lab-vue `458ad4e` 已推；lab-nextjs 待人批
+  --force 后提交。
+
 ### 1.B⑫ UI 对齐批 batch 3——检测项目/参数页左树导航 + 计算方法「说明」列 Markdown（2026-12-09，正典=lab-nextjs 5897007 → lab-react 9a4324a）
 
 - feat(inspection-capability): **检测对象/检测参数两页左树导航（M06.F02.I01 /

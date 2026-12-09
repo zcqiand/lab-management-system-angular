@@ -2,8 +2,15 @@
 // 同族镜像=saas-angular 9a7b71d）。入列判据=CT TARGETS 全契约管理后端 + prod
 // 域名探活（2026-12-04 七 lab 域名全过，见 suite commit ffc1107 入列批）。
 // pure functions，无 TestBed 依赖。
-import { describe, it, expect } from "vitest";
-import { KNOWN_BACKENDS, knownBackendsFor, getPrintApiUrl } from "./backend-config";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import {
+  KNOWN_BACKENDS,
+  knownBackendsFor,
+  getPrintApiUrl,
+  DEFAULT_BACKEND_KEY,
+  getActiveBackend,
+  SELECTABLE_BACKENDS,
+} from "./backend-config";
 
 const EXPECTED_MODES = [
   "nextjs",
@@ -59,5 +66,35 @@ describe("backend-config 七栈注册表（2026-12-07 扩容）", () => {
 
   it("print 独立服务面不被注册表吞（getPrintApiUrl 仍指 print :5215）", () => {
     expect(getPrintApiUrl()).toBe("http://localhost:5215");
+  });
+});
+
+// 1.C-4 真默认 nextjs 归一（2026-12-09 人裁五裁之一①②；正典 saasp acb0443，
+// 镜像 saas-angular be7be0c / lab-react 783520b / lab-vue 458ad4e 同批）。
+describe("1.C-4 真默认 nextjs 归一", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it("DEFAULT_BACKEND_KEY = nextjs（真默认）", () => {
+    expect(DEFAULT_BACKEND_KEY).toBe("nextjs");
+  });
+
+  it("浏览器无覆盖 → getActiveBackend 归一真默认 nextjs（dev localhost:5201）", () => {
+    const b = getActiveBackend();
+    expect(b.mode).toBe("nextjs");
+    expect(b.baseUrl).toBe("http://localhost:5201");
+  });
+
+  it("无效覆盖（legacy-nginx 等旧档）→ 归一 nextjs，不沿用脏值", () => {
+    localStorage.setItem("lab.backend.override", "legacy-nginx");
+    expect(getActiveBackend().mode).toBe("nextjs");
+  });
+
+  it("切换器候选恰七栈，无「env 默认」档（1.C-4 退役）", () => {
+    expect(SELECTABLE_BACKENDS.map((b) => b.mode)).toEqual([...EXPECTED_MODES]);
   });
 });
