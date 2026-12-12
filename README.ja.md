@@ -1,6 +1,6 @@
 # lab管理システム Angular
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 lab管理システム Angular（`lab-management-system-angular`）——システムの位置づけを一文で（未定）。
 
