@@ -6,26 +6,50 @@
  */
 import type { SampleExt } from "./sampleExt";
 
+/**
+ * 样品（挂在接样单下，数据录入与检测记录的载体）
+ */
 export interface Sample {
+  /** 样品 ID */
   id: string;
+  /** 租户 ID */
   tenantId: string;
+  /** 所属接样单 ID（逻辑 FK → sample_receipts） */
   receiptId: string;
+  /** 样品编号（业务唯一标识，如 YP-2026-0001） */
   sampleCode: string;
+  /** 样品名称 */
   sampleName?: string;
+  /** 型号（逻辑引用 M04 检测字典型号码表，不强制） */
   model?: string;
+  /** 规格（逻辑引用 M04 规格码表） */
   specification?: string;
+  /** 等级（逻辑引用 M04 等级码表） */
   grade?: string;
+  /** 品牌（逻辑引用 M04 品牌码表） */
   brand?: string;
+  /** 生产单位 */
   manufacturer?: string;
+  /** 结构部位 */
   structuralPart?: string;
+  /** 代表数量（该样品代表的工程量，如 250 m³） */
   representQuantity?: string;
+  /** 样品数量 */
   sampleQuantity?: string;
+  /** 批号 */
   batchNumber?: string;
+  /** 供应单位 */
   supplyUnit?: string;
+  /** 进场日期 */
   arrivalDate?: string;
+  /** 取样日期 */
   samplingDate?: string;
+  /** 扩展属性（jsonb；报告名称级界面 ReportNameInterface 采集面落此） */
   ext: SampleExt;
+  /** 备注 */
   remark?: string;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

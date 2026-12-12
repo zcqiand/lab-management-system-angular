@@ -6,6 +6,9 @@
  */
 import type { UpdateReportNameInterfaceRequestConfig } from "./updateReportNameInterfaceRequestConfig";
 
+/**
+ * 更新报告名称界面请求（仅传字段更新；code 主键不可改）
+ */
 export interface UpdateReportNameInterfaceRequest {
   name?: string;
   description?: string;

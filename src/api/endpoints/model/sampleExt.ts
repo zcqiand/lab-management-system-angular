@@ -5,4 +5,7 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 扩展属性（jsonb；报告名称级界面 ReportNameInterface 采集面落此）
+ */
 export type SampleExt = { [key: string]: string };

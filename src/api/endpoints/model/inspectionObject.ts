@@ -5,16 +5,30 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 检测项目（挂在专项下，来源标准原文的项目条目）
+ */
 export interface InspectionObject {
+  /** 项目 code（主键） */
   code: string;
+  /** 所属检测专项 code（逻辑 FK → inspection_specialties） */
   inspectionSpecialtyCode: string;
+  /** 来源项目编号（标准原文条目号） */
   sourceProjectNo: string;
+  /** 来源项目名称（标准原文条目名） */
   sourceProjectName: string;
+  /** 项目名称 */
   name: string;
+  /** 是否资质可选项目 */
   isOptionalForQualification: boolean;
+  /** 是否官方项目 */
   isOfficial: boolean;
+  /** 是否启用 */
   enabled: boolean;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

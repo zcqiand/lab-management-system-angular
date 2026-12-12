@@ -9,30 +9,58 @@ import type { RequirementComparison } from "./requirementComparison";
 import type { RequirementJudgmentMode } from "./requirementJudgmentMode";
 import type { RequirementVerificationStatus } from "./requirementVerificationStatus";
 
+/**
+ * 技术要求（检测对象×参数×判定标准三元组的限值定义，复合主键）
+ */
 export interface TechnicalRequirement {
+  /** 检测对象 code（复合主键之一） */
   inspectionObjectCode: string;
+  /** 检测参数 code（复合主键之一） */
   inspectionParameterCode: string;
+  /** 判定依据标准 code（复合主键之一） */
   judgmentStandardCode: string;
+  /** 适用条件（条件表达式，命中才适用本要求） */
   conditions?: string;
+  /** 值类型 */
   valueType: RequirementValueType;
+  /** 限值下界（numeric/range 用；小数精度见 DB 列定义） */
   minValue?: number;
+  /** 限值上界（numeric/range 用） */
   maxValue?: number;
+  /** 目标值（string 型要求的目标文案） */
   targetValue?: string;
+  /** 求值表达式（formula 型） */
   expression?: string;
+  /** 计量单位 */
   unit?: string;
+  /** 判定比较符 */
   comparison: RequirementComparison;
+  /** 判定模式 */
   judgmentMode: RequirementJudgmentMode;
+  /** 核验状态 */
   verificationStatus: RequirementVerificationStatus;
+  /** 标准原文条款号（溯源） */
   clause?: string;
+  /** 标准原文出处页码（溯源） */
   sourcePage?: number;
+  /** 来源语料哈希（导入版本比对） */
   sourceHash?: string;
+  /** 适用品牌（逻辑引用 M04 品牌码表；空=不限） */
   brand?: string;
+  /** 适用型号（逻辑引用 M04 型号码表；空=不限） */
   model?: string;
+  /** 适用等级（逻辑引用 M04 等级码表；空=不限） */
   grade?: string;
+  /** 适用规格（逻辑引用 M04 规格码表；空=不限） */
   spec?: string;
+  /** 筛孔/筛径等附加维度（如砂筛析） */
   sieve?: string;
+  /** 备注 */
   remark?: string;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

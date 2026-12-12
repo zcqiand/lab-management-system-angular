@@ -5,8 +5,14 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 专项↔项目关联行
+ */
 export interface SpecialtyObjectLink {
+  /** 检测专项 code */
   inspectionSpecialtyCode: string;
+  /** 检测项目 code */
   inspectionObjectCode: string;
+  /** 备注 */
   remark?: string;
 }

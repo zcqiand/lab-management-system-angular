@@ -6,6 +6,9 @@
  */
 import type { CreateSampleRequestExt } from "./createSampleRequestExt";
 
+/**
+ * 创建样品请求（字段语义同 Sample 实体）
+ */
 export interface CreateSampleRequest {
   receiptId: string;
   sampleCode: string;

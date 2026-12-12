@@ -6,9 +6,16 @@
  */
 import type { InspectionStandardRole } from "./inspectionStandardRole";
 
+/**
+ * 报告名称↔标准关联行（role 区分检测/判定依据）
+ */
 export interface ReportNameStandardLink {
+  /** 报告名称 code */
   reportNameCode: string;
+  /** 检测标准 code */
   inspectionStandardCode: string;
+  /** 标准角色 */
   role: InspectionStandardRole;
+  /** 备注 */
   remark?: string;
 }

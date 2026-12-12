@@ -5,14 +5,26 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 报告名称（检测报告模板的字典条目，接样单 categoryCode 引用）
+ */
 export interface InspectionReportName {
+  /** 报告名称 code（主键） */
   code: string;
+  /** 报告名称简称 */
   name: string;
+  /** 报告全称 */
   fullName?: string;
+  /** 报告模板路径 */
   templatePath?: string;
+  /** 汇总表用名称 */
   summaryName?: string;
+  /** 描述 */
   description?: string;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

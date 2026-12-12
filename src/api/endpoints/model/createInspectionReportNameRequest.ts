@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 创建报告名称请求（字段语义同 InspectionReportName 实体）
+ */
 export interface CreateInspectionReportNameRequest {
   code: string;
   name: string;

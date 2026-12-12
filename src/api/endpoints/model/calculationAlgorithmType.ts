@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 计算算法类型
+ */
 export type CalculationAlgorithmType =
   (typeof CalculationAlgorithmType)[keyof typeof CalculationAlgorithmType];
 

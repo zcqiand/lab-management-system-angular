@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 检测参数来源类型
+ */
 export type InspectionParameterSourceType =
   (typeof InspectionParameterSourceType)[keyof typeof InspectionParameterSourceType];
 

@@ -7,11 +7,20 @@
 import type { FlowAction } from "./flowAction";
 import type { FlowStatus } from "./flowStatus";
 
+/**
+ * 流程历史条目（flow_history jsonb 数组元素，append-only）
+ */
 export interface FlowHistoryEntry {
+  /** 动作类型 */
   action: FlowAction;
+  /** 动作前阶段 */
   from: FlowStatus;
+  /** 动作后阶段 */
   to: FlowStatus;
+  /** 操作人 */
   operator: string;
+  /** 动作时间 */
   at: string;
+  /** 退回/撤回原因 */
   reason?: string;
 }

@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 试验流程 8 阶段状态
+ */
 export type FlowStatus = (typeof FlowStatus)[keyof typeof FlowStatus];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare

@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 技术要求值类型
+ */
 export type RequirementValueType =
   (typeof RequirementValueType)[keyof typeof RequirementValueType];
 

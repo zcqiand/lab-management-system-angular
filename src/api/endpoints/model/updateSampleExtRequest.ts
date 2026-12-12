@@ -6,6 +6,9 @@
  */
 import type { UpdateSampleExtRequestExt } from "./updateSampleExtRequestExt";
 
+/**
+ * 样品扩展属性整体替换请求（PUT 语义：整体覆盖，非合并）
+ */
 export interface UpdateSampleExtRequest {
   ext: UpdateSampleExtRequestExt;
 }

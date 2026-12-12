@@ -6,6 +6,9 @@
  */
 import type { CalculationAlgorithmType } from "./calculationAlgorithmType";
 
+/**
+ * 更新计算方法请求（主键两键不可改；仅传字段更新）
+ */
 export interface UpdateCalculationMethodRequest {
   testingStandardCode?: string;
   algorithmType?: CalculationAlgorithmType;

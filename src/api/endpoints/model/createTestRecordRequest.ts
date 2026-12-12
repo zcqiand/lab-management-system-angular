@@ -6,6 +6,9 @@
  */
 import type { CreateTestRecordRequestExt } from "./createTestRecordRequestExt";
 
+/**
+ * 创建检测记录请求（字段语义同 TestRecord 实体）
+ */
 export interface CreateTestRecordRequest {
   sampleId: string;
   parameterCode: string;

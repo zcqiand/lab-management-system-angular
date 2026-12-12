@@ -6,6 +6,9 @@
  */
 import type { CreateParamInterfaceRequestConfig } from "./createParamInterfaceRequestConfig";
 
+/**
+ * 创建参数界面请求（字段语义同 ParamInterface 实体）
+ */
 export interface CreateParamInterfaceRequest {
   code: string;
   name?: string;

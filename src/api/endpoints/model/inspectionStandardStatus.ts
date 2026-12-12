@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 检测标准状态
+ */
 export type InspectionStandardStatus =
   (typeof InspectionStandardStatus)[keyof typeof InspectionStandardStatus];
 

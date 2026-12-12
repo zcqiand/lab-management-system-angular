@@ -6,6 +6,9 @@
  */
 import type { CalculationAlgorithmType } from "./calculationAlgorithmType";
 
+/**
+ * 创建计算方法请求（复合主键两键必填；algorithmType 缺省由服务端定）
+ */
 export interface CreateCalculationMethodRequest {
   inspectionObjectCode: string;
   inspectionParameterCode: string;

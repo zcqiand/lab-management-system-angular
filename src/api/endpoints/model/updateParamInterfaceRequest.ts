@@ -6,6 +6,9 @@
  */
 import type { UpdateParamInterfaceRequestConfig } from "./updateParamInterfaceRequestConfig";
 
+/**
+ * 更新参数界面请求（仅传字段更新；code 主键不可改）
+ */
 export interface UpdateParamInterfaceRequest {
   name?: string;
   description?: string;

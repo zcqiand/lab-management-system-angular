@@ -6,6 +6,9 @@
  */
 import type { InspectionStandardStatus } from "./inspectionStandardStatus";
 
+/**
+ * 创建检测标准请求（字段语义同 InspectionStandard 实体）
+ */
 export interface CreateInspectionStandardRequest {
   code: string;
   name: string;

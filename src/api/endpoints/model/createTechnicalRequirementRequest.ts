@@ -9,6 +9,9 @@ import type { RequirementComparison } from "./requirementComparison";
 import type { RequirementJudgmentMode } from "./requirementJudgmentMode";
 import type { RequirementVerificationStatus } from "./requirementVerificationStatus";
 
+/**
+ * 创建技术要求请求（复合主键三键必填；字段语义同实体）
+ */
 export interface CreateTechnicalRequirementRequest {
   inspectionObjectCode: string;
   inspectionParameterCode: string;

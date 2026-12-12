@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 判定比较符
+ */
 export type RequirementComparison =
   (typeof RequirementComparison)[keyof typeof RequirementComparison];
 

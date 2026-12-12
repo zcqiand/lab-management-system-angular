@@ -5,9 +5,15 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 参数↔界面关联行（可选挂报告名称与检测依据）
+ */
 export interface ParamInterfaceLink {
+  /** 检测参数 code */
   inspectionParameterCode: string;
+  /** 参数界面 code */
   paramInterfaceCode: string;
+  /** 关联报告名称 code（可空） */
   reportNameCode?: string;
   /** 绑定的检测依据 code，可空=不限依据。 */
   inspectionStandardCode?: string;

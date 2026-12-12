@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+- chore(gen-shared regen 镜像波浪·2026-12-12)：shared tsp/models 中文 @doc 补齐
+  （shared `8546aa6`+`d44bfed`）→ regen `src/api/endpoints/model/**` 74 文件
+  （纯 description 注释增量，零运行时形状变化）。L0-L5 全门绿（此前一轮 L4 红
+  两段定性：①vitest forks worker 启动超时=基础设施假红，隔离复跑即逝；②
+  `category-dict-list` 折叠测试 `111<111` 真红=lab_test 残留空专项 SP-SMK-001
+  （contract-test V015 smoke seed 残留、零对象链接、字典序排首成 parentButtons()[0]，
+  折叠空组不隐叶子）——残留已清，残留源挂账人批）。兄弟仓同步：react/vue/nextjs
+  同批 regen。
+
 ### 2.4-19② 前端三处 UI 对齐（react 正典镜像，2026-12-10）
 
 - fix(contracts): **删除失败反馈面补齐**——askDelete catch 原仅 console.error

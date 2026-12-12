@@ -6,6 +6,9 @@
  */
 import type { ContractStatus } from "./contractStatus";
 
+/**
+ * 创建合同请求（字段语义同 Contract 实体）
+ */
 export interface CreateContractRequest {
   contractCode: string;
   clientUnit: string;

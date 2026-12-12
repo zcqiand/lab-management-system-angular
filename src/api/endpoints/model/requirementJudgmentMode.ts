@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 判定模式
+ */
 export type RequirementJudgmentMode =
   (typeof RequirementJudgmentMode)[keyof typeof RequirementJudgmentMode];
 

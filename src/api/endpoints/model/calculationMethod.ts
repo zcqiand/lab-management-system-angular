@@ -6,16 +6,30 @@
  */
 import type { CalculationAlgorithmType } from "./calculationAlgorithmType";
 
+/**
+ * 检测对象 × 检测参数的计算方法（复合主键 inspectionObjectCode + inspectionParameterCode）
+ */
 export interface CalculationMethod {
+  /** 检测对象 code（复合主键之一） */
   inspectionObjectCode: string;
+  /** 检测参数 code（复合主键之一） */
   inspectionParameterCode: string;
+  /** 检测依据标准 code（选行键之一，可空） */
   testingStandardCode?: string;
+  /** 算法类型 */
   algorithmType: CalculationAlgorithmType;
+  /** 公式表达式（algorithmType=formula 时使用） */
   formula?: string;
+  /** 适用条件（判定该计算方法是否命中的守卫表达式） */
   conditions?: string;
+  /** 修约规则（展示/判定前的数值修约口径） */
   roundingRule?: string;
+  /** 备注 */
   remark?: string;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

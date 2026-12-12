@@ -6,26 +6,50 @@
  */
 import type { ContractStatus } from "./contractStatus";
 
+/**
+ * 检测委托合同（M02 委托登记主实体）
+ */
 export interface Contract {
+  /** 合同 ID */
   id: string;
+  /** 租户 ID */
   tenantId: string;
+  /** 合同编号 */
   contractCode: string;
+  /** 委托单位 */
   clientUnit: string;
+  /** 工程名称 */
   projectName: string;
+  /** 工程地点 */
   projectLocation?: string;
+  /** 施工单位 */
   constructionUnit: string;
+  /** 检测专项 code（逻辑引用 M06 检测专项，不强制） */
   inspectionSpecialtyCode?: string;
+  /** 建设单位 */
   buildingUnit?: string;
+  /** 监理单位 */
   supervisorUnit?: string;
+  /** 送样人员 */
   inspectionPerson?: string;
+  /** 送样人员电话 */
   inspectionPhone?: string;
+  /** 见证单位 */
   witnessUnit: string;
+  /** 见证人 */
   witness: string;
+  /** 见证人电话 */
   witnessPhone?: string;
+  /** 联系人 */
   contactPerson?: string;
+  /** 联系电话 */
   contactPhone?: string;
+  /** 签订日期 */
   entrustedDate?: string;
+  /** 合同状态 */
   status: ContractStatus;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

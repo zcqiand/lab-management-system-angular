@@ -5,7 +5,12 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 报告名称↔界面关联行
+ */
 export interface ReportNameInterfaceLink {
+  /** 报告名称 code */
   reportNameCode: string;
+  /** 报告名称界面 code */
   reportNameInterfaceCode: string;
 }

@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 技术要求核验状态
+ */
 export type RequirementVerificationStatus =
   (typeof RequirementVerificationStatus)[keyof typeof RequirementVerificationStatus];
 

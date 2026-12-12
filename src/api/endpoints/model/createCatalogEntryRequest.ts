@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 四码表通用创建请求（brand/model/spec/grade 四表同构复用）
+ */
 export interface CreateCatalogEntryRequest {
   code: string;
   inspectionObjectCode?: string;

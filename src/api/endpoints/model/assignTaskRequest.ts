@@ -5,8 +5,14 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 任务分配请求（分配/改派检测负责人）
+ */
 export interface AssignTaskRequest {
+  /** 负责人 ID */
   assigneeId?: string;
+  /** 负责人姓名 */
   assigneeName?: string;
+  /** 计划检测日期 */
   plannedTestDate?: string;
 }

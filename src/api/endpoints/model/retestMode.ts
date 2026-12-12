@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 复验方式
+ */
 export type RetestMode = (typeof RetestMode)[keyof typeof RetestMode];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare

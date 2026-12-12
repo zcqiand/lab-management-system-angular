@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 检测标准角色（检测依据 / 判定依据）
+ */
 export type InspectionStandardRole =
   (typeof InspectionStandardRole)[keyof typeof InspectionStandardRole];
 

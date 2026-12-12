@@ -6,14 +6,26 @@
  */
 import type { InspectionStandardStatus } from "./inspectionStandardStatus";
 
+/**
+ * 检测标准（试验方法/判定依据的标准条目，语料导入与手工维护双入口）
+ */
 export interface InspectionStandard {
+  /** 标准 code（主键） */
   code: string;
+  /** 标准名称（含编号，如 GB/T 50081-2019） */
   name: string;
+  /** 版本号 */
   version?: string;
+  /** 标准状态 */
   status: InspectionStandardStatus;
+  /** 来源语料文档 ID（语料导入溯源；手工建为空） */
   sourceDocumentId?: string;
+  /** 来源语料哈希（导入版本比对） */
   sourceHash?: string;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

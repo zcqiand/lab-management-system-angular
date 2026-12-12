@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 合同状态
+ */
 export type ContractStatus = (typeof ContractStatus)[keyof typeof ContractStatus];
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare

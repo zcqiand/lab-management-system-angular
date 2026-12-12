@@ -6,6 +6,9 @@
  */
 import type { UpdateSampleRequestExt } from "./updateSampleRequestExt";
 
+/**
+ * 更新样品请求（仅传字段更新，未传字段保持不变）
+ */
 export interface UpdateSampleRequest {
   receiptId?: string;
   sampleCode?: string;

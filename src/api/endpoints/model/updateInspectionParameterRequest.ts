@@ -6,6 +6,9 @@
  */
 import type { InspectionParameterSourceType } from "./inspectionParameterSourceType";
 
+/**
+ * 更新检测参数请求（仅传字段更新；code 主键不可改）
+ */
 export interface UpdateInspectionParameterRequest {
   name?: string;
   unit?: string;

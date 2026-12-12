@@ -6,6 +6,9 @@
  */
 import type { RetestMode } from "./retestMode";
 
+/**
+ * 更新接样单请求（仅传字段更新，未传字段保持不变）
+ */
 export interface UpdateSampleReceiptRequest {
   contractId?: string;
   commissionCode?: string;

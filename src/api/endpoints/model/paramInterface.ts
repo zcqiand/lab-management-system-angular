@@ -6,14 +6,22 @@
  */
 import type { ParamInterfaceConfig } from "./paramInterfaceConfig";
 
+/**
+ * 参数界面（检测参数的动态采集表单定义，schema 驱动）
+ */
 export interface ParamInterface {
+  /** 界面 code（主键）界面 code（主键） */
   code: string;
+  /** 界面名称 */
   name?: string;
+  /** 描述 */
   description?: string;
   /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
   version: number;
   /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
   config?: ParamInterfaceConfig;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

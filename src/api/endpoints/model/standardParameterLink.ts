@@ -5,7 +5,12 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 标准↔参数关联行（该标准下定义的参数）
+ */
 export interface StandardParameterLink {
+  /** 检测标准 code */
   inspectionStandardCode: string;
+  /** 检测参数 code */
   inspectionParameterCode: string;
 }

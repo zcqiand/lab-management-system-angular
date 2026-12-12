@@ -5,8 +5,14 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 报告名称↔参数关联行
+ */
 export interface ReportNameParameterLink {
+  /** 报告名称 code */
   reportNameCode: string;
+  /** 检测参数 code */
   inspectionParameterCode: string;
+  /** 备注 */
   remark?: string;
 }

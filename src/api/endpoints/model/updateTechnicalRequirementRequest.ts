@@ -9,6 +9,9 @@ import type { RequirementComparison } from "./requirementComparison";
 import type { RequirementJudgmentMode } from "./requirementJudgmentMode";
 import type { RequirementVerificationStatus } from "./requirementVerificationStatus";
 
+/**
+ * 更新技术要求请求（复合主键三键定位、不可改；仅传字段更新）
+ */
 export interface UpdateTechnicalRequirementRequest {
   conditions?: string;
   valueType?: RequirementValueType;

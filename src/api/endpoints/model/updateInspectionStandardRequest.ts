@@ -6,6 +6,9 @@
  */
 import type { InspectionStandardStatus } from "./inspectionStandardStatus";
 
+/**
+ * 更新检测标准请求（仅传字段更新；code 主键不可改）
+ */
 export interface UpdateInspectionStandardRequest {
   name?: string;
   version?: string;

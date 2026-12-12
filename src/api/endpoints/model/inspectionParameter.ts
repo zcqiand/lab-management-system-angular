@@ -6,12 +6,22 @@
  */
 import type { InspectionParameterSourceType } from "./inspectionParameterSourceType";
 
+/**
+ * 检测参数（最小检测粒度，计算方法/技术要求/检测记录的挂靠点）
+ */
 export interface InspectionParameter {
+  /** 参数 code（主键） */
   code: string;
+  /** 参数名称 */
   name: string;
+  /** 计量单位 */
   unit?: string;
+  /** 来源类型（官方/自建） */
   sourceType: InspectionParameterSourceType;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

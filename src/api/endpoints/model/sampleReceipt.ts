@@ -9,51 +9,100 @@ import type { FlowStatus } from "./flowStatus";
 import type { FlowHistoryEntry } from "./flowHistoryEntry";
 import type { ReceiptResult } from "./receiptResult";
 
+/**
+ * 接样单（M03 流程主实体，试验流程 8 阶段状态机 + 报告字段并入）
+ */
 export interface SampleReceipt {
+  /** 接样单 ID */
   id: string;
+  /** 租户 ID */
   tenantId: string;
+  /** 所属合同 ID（逻辑 FK → contracts） */
   contractId: string;
+  /** 委托编号 */
   commissionCode: string;
+  /** 委托日期 */
   commissionDate: string;
+  /** 委托登记编号 */
   commissionRegisterCode?: string;
+  /** 委托登记日期 */
   commissionRegisterDate?: string;
+  /** 检测类别 code（逻辑引用 M06 报告名称，不强制） */
   categoryCode: string;
+  /** 工程名称 */
   projectName?: string;
+  /** 委托单位 */
   clientUnit?: string;
+  /** 建设单位 */
   buildingUnit?: string;
+  /** 监理单位 */
   supervisorUnit?: string;
+  /** 施工单位 */
   constructionUnit?: string;
+  /** 见证单位 */
   witnessUnit?: string;
+  /** 取样地点 */
   samplingLocation?: string;
+  /** 见证人 */
   witness?: string;
+  /** 见证人电话 */
   witnessPhone?: string;
+  /** 取样人 */
   inspector?: string;
+  /** 取样人电话 */
   inspectorPhone?: string;
+  /** 接样人 */
   receivedBy: string;
+  /** 样品来源 */
   sampleSource: string;
+  /** 检测类别（业务分类文案） */
   testCategory: string;
+  /** 检测环境 */
   testEnvironment?: string;
+  /** 主要设备 */
   mainEquipment?: string;
+  /** 检测人员 */
   testOperator?: string;
+  /** 检测开始日期 */
   testStartDate?: string;
+  /** 检测结束日期 */
   testEndDate?: string;
+  /** 原始记录编号 */
   originalRecordNo?: string;
+  /** 复验方式 */
   retestMode?: RetestMode;
+  /** 备注 */
   remark?: string;
+  /** 判定依据标准 code 数组 */
   judgmentBasis?: string[];
+  /** 检测依据标准 code 数组 */
   testingBasis?: string[];
+  /** 检测参数 code 数组 */
   testParameters?: string[];
+  /** 试验流程状态（8 阶段状态机） */
   flowStatus: FlowStatus;
+  /** 流程历史（动作流水，append-only） */
   flowHistory: FlowHistoryEntry[];
+  /** 最近一次提交人 */
   lastSubmittedBy?: string;
+  /** 检测任务负责人 ID */
   assigneeId?: string;
+  /** 检测任务负责人姓名 */
   assigneeName?: string;
+  /** 计划检测日期 */
   plannedTestDate?: string;
+  /** 报告编号 */
   reportCode?: string;
+  /** 报告日期 */
   reportDate?: string;
+  /** 报告结论 */
   conclusion?: string;
+  /** 检测结果（通过/不通过/未评定） */
   result?: ReceiptResult;
+  /** 报告签发时间 */
   issuedAt?: string;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 创建检测专项请求（字段语义同 InspectionSpecialty 实体）
+ */
 export interface CreateInspectionSpecialtyRequest {
   code: string;
   officialNo: string;

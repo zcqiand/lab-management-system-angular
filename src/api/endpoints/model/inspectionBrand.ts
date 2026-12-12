@@ -5,13 +5,24 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 品牌码表（M04 四码表之一）
+ */
 export interface InspectionBrand {
+  /** 品牌 code（主键） */
   code: string;
+  /** 租户 ID */
   tenantId: string;
+  /** 归属检测对象 code（逻辑 FK → inspection_objects，不强制） */
   inspectionObjectCode?: string;
+  /** 品牌名称 */
   name: string;
+  /** 备注 */
   remark?: string;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

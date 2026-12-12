@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 更新报告名称请求（仅传字段更新；code 主键不可改）
+ */
 export interface UpdateInspectionReportNameRequest {
   name?: string;
   fullName?: string;

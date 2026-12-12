@@ -5,13 +5,24 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 检测专项（能力字典顶层分类）
+ */
 export interface InspectionSpecialty {
+  /** 专项 code（主键） */
   code: string;
+  /** 官方编号（资质认定证书附表编号等） */
   officialNo: string;
+  /** 专项名称 */
   name: string;
+  /** 是否官方专项 */
   isOfficial: boolean;
+  /** 是否启用 */
   enabled: boolean;
+  /** 排序号 */
   sortOrder: number;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

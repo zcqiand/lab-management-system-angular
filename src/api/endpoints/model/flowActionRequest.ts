@@ -6,9 +6,16 @@
  */
 import type { FlowAction } from "./flowAction";
 
+/**
+ * 流程批量动作请求（提交/退回/撤回，对 ids 逐单生效）
+ */
 export interface FlowActionRequest {
+  /** 接样单 ID 列表 */
   ids: string[];
+  /** 流程动作 */
   action: FlowAction;
+  /** 操作人（写入流程历史） */
   operator: string;
+  /** 退回/撤回原因 */
   reason?: string;
 }

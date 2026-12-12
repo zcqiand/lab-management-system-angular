@@ -6,9 +6,16 @@
  */
 import type { FlowStatus } from "./flowStatus";
 
+/**
+ * 流程批量动作逐单结果
+ */
 export interface FlowActionResult {
+  /** 接样单 ID */
   id: string;
+  /** 本单动作是否成功 */
   ok: boolean;
+  /** 失败原因（ok=false 时给出） */
   message?: string;
+  /** 动作后的流程状态 */
   flowStatus?: FlowStatus;
 }

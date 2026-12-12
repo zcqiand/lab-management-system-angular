@@ -6,10 +6,18 @@
  */
 import type { QualificationLevel } from "./qualificationLevel";
 
+/**
+ * 项目↔参数关联行（携带资质等级与出处页码）
+ */
 export interface ObjectParameterLink {
+  /** 检测项目 code */
   inspectionObjectCode: string;
+  /** 检测参数 code */
   inspectionParameterCode: string;
+  /** 资质能力等级 */
   qualificationLevel: QualificationLevel;
+  /** 标准原文出处页码 */
   sourcePage?: number;
+  /** 备注 */
   remark?: string;
 }

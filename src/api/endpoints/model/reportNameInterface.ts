@@ -6,14 +6,22 @@
  */
 import type { ReportNameInterfaceConfig } from "./reportNameInterfaceConfig";
 
+/**
+ * 报告名称级样品扩展属性界面（schema 驱动动态表单，采集数据落 samples.ext）
+ */
 export interface ReportNameInterface {
+  /** 界面 code（主键） */
   code: string;
+  /** 界面名称 */
   name?: string;
+  /** 描述 */
   description?: string;
   /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
   version: number;
   /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
   config?: ReportNameInterfaceConfig;
+  /** 创建时间 */
   createdAt: string;
+  /** 更新时间 */
   updatedAt: string;
 }

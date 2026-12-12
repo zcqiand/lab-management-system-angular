@@ -6,6 +6,9 @@
  */
 import type { ContractStatus } from "./contractStatus";
 
+/**
+ * 更新合同请求（仅传字段更新，未传字段保持不变）
+ */
 export interface UpdateContractRequest {
   contractCode?: string;
   clientUnit?: string;

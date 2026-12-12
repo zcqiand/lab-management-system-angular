@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.0.0
  */
 
+/**
+ * 资质能力等级（项目-参数关联上标注）
+ */
 export type QualificationLevel =
   (typeof QualificationLevel)[keyof typeof QualificationLevel];
 
