@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 
+- 同步契约镜像——四码表 tenantId 摘键 + models 中文 @doc 补齐（shared `8546aa6`..`4d42191` 随批）
 - chore(gen-shared regen 镜像波浪·2026-12-12)：shared tsp/models 中文 @doc 补齐
   （shared `8546aa6`+`d44bfed`）→ regen `src/api/endpoints/model/**` 74 文件
   （纯 description 注释增量，零运行时形状变化）。L0-L5 全门绿（此前一轮 L4 红

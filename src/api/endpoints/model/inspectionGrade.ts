@@ -11,8 +11,6 @@
 export interface InspectionGrade {
   /** 等级 code（主键） */
   code: string;
-  /** 租户 ID */
-  tenantId: string;
   /** 归属检测对象 code（逻辑 FK → inspection_objects，不强制） */
   inspectionObjectCode?: string;
   /** 等级名称 */
