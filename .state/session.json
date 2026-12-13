@@ -1,13 +1,11 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "1.B⑫ UI 对齐三批收官（d2170bb/70d09a9 已推远端，suite gitlink 36060d4）——批本体 100% 完，收工验证卡在 suite 级 --all 环境污染，待人裁清单处置",
+  "current_task": "1.C-5 接收端落地收官（2026-12-13 人裁：OAuth 回跳带 backend 参数 + withCredentials 拦截器）",
   "done": [
-    "batch 1+2（d2170bb）：码表去 hint、左树两级化组件 SpecialtyObjectTreeComponent（父/叶计数 testid 树）、全门 L0-L5 exit 0",
-    "batch 3（70d09a9）：检测项目页专项一级左树 + 检测参数页两级树（react 5897007 正典 1:1 派生：links 优先+own 兜底+pair 去重+__unlinked 归尾）；计算方法「备注」→「说明」列 Markdown 渲染（翻案 2026-11-18 裁，用户原话在案）；markdown-it+katex+styles.css @import；fnTests M06.F02.I01/F03.I01/F05.I01 先红 3/3 取证后转绿；全门 L0-L5 exit 0（bdjsdpgvf）+ L4 164/164 ×3",
-    "SEED 扩源：tests/helpers/real-chain.ts += inspectionSpecialties/SpecialtyObjects/ObjectParameters + seedSpecialtyObjectCodes/seedObjectParameterCodes 两推导 helper（断言全种子锚定，angular 无 mock 面）",
-    "CHANGELOG 两条完整记档（含假红与指纹）；_work 台账 item 18 angular 收口实录；memory angular-stack-ledger 五枚新指纹回写",
-    "suite gitlink 36060d4：angular→70d09a9 + vue→8e1c3b7 同批推进"
+    "1.C-5 接收端（2026-12-13 人裁，正典镜像 lab-nextjs 接收端）：login-page.ts 阶段 2 authorize 抽 runAuthorize(from) 私有方法（流尾+重走共用；getApiMode 调用时新鲜读）；backend apply 块 state 校验通过后（KNOWN_BACKENDS.some+同值不写覆盖；落地即清 code/state/backend→replaceState→重走 authorize）；interceptors.ts 双 clone 分支补 withCredentials:true（react/vue http-client 同语义，绝对 URL 透传不加工）；login-page-backend-param.spec 4 例 + interceptors-with-credentials.spec 2 例（of({}) 须 as HttpEvent<unknown> 编译钉）；全量门 L0-L5 exit 0（2026-12-13）；angular 不在 phase_paths 红先注记同 saas-angular 前例",
+    "ng test 新指纹：--watch=false（及 --no-watch）跑完不退进程、输出缓冲到进程退出才落盘——「后台任务零输出+久不完成」先疑假挂，收官须杀进程；台账 1.C-5 行在案",
+    "前批（1.B⑫ UI 对齐三批 d2170bb/70d09a9）已收官并推远端"
   ],
   "next": "①--all 已收口（06:39 正主总出口 REAL_EXIT=2，52 腿 17 真红六类定性全在台账 item 22「红名单全量定性」段）——**最大真因=lab_dev/lab_test 基线库缺 inspection_objects.inspection_specialty_code 列（=2.4-13「0000_target_ddl refresh 人批面」实体化，go/laravel 42703 同因），修复归 2.4-13 人批** ②干净环境整门复跑 lab-angular 刷新 L4 绿证（隔离绿证 bdjsdpgvf 仍有效，红再定性别改代码）③向用户报人裁清单④下批队列：#19 catch→toast 三态（lab-angular contracts-list.ts:342 console.error→页内 error 条）→ #10 SSO 六仓回放 → #11 rules tr 8 键 TDD → #21 saas-react 官方 L4 绿证补跑",
   "open_questions": [
@@ -23,5 +21,5 @@
     "--all 起 gate 前同调用 export harmonyos SDK PATH+DEVECO_SDK_HOME（否则 harmonyos L1 codelinter 必红）；saas 前端三仓+e2e L4 共占 5101/saas_test 必须串行",
     "5201 prewarm dev server（bbg92hrxb）别杀——global-setup 复用现有进程"
   ],
-  "last_gate_passed_at": "2026-12-09（bdjsdpgvf 整门 exit 0；L4 164/164 ×3）"
+  "last_gate_passed_at": "2026-12-13（1.C-5 接收端批全量门 L0-L5 exit 0）"
 }

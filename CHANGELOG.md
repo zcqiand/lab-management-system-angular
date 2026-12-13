@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- feat(auth): **1.C-5 接收端落地——OAuth 回跳 ?backend= 参数 + withCredentials 拦截器（2026-12-13 人裁，正典镜像 lab-nextjs 接收端）**——①login-page.ts：阶段 2 authorize 体抽 `runAuthorize(from)` 私有方法（流尾常规入口 + backend 回传落地后的重走入口共用；状态消息 `getApiMode()` **调用时新鲜读**——backend 回传落地要求对新后端发起 authorize，渲染期快照会打回旧后端）；backend apply 块置于 state 校验通过之后（**防伪造 URL 翻用户后端偏好**）：`KNOWN_BACKENDS.some` 校验 + 与当前同值不写覆盖（无谓写入钉）→ 落地即清 code/state/backend（残留 reload 会二次触发落地链）→ replaceState → 重走 authorize（旧 code 只与旧后端 authorize 配对，cookie 按 host 共享不分端口，换 token 必 INVALID_GRANT）。②interceptors.ts：`apiBaseUrlInterceptor` 双 clone 分支（rules 分流 + 主链）补 `withCredentials: true`——react/vue http-client 拦截器恒 withCredentials 同语义（跨源后端 SSO state cookie 往返必需）；绝对 URL 透传不加工保持现状。**测试**：login-page-backend-param.spec.ts 4 例（TestBed 值桩 store/auth/router；重走断言钉「覆盖已落地+authorize 已再发+callback 未发」）+ interceptors-with-credentials.spec.ts 2 例（相对路径 url 前置基址+withCredentials=true / 绝对 URL 透传；`of({})` 须显式 `of({} as HttpEvent<unknown>)` 否则拦截器签名编译红）。**门**：全量 L0-L5 exit 0（2026-12-13）。**流程注记**：angular 栈不在 phase_paths 映射（phase.py 拒绝，同 saas-angular 前例）——红先纪律照走未用 --force。切换器面不挂功能 ID（1.A⑯ 人裁先例）。**兄弟仓同步清单**：lab-react / lab-vue 同批收官；正典=lab-nextjs 接收端 + saasp 发送端。
+
 - 同步契约镜像——四码表 tenantId 摘键 + models 中文 @doc 补齐（shared `8546aa6`..`4d42191` 随批）
 - chore(gen-shared regen 镜像波浪·2026-12-12)：shared tsp/models 中文 @doc 补齐
   （shared `8546aa6`+`d44bfed`）→ regen `src/api/endpoints/model/**` 74 文件

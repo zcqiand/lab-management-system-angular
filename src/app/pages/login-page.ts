@@ -30,7 +30,15 @@ import { Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
 import { AuthStoreService } from "../../state/auth-store.service";
-import { getApiMode, getSaasBaseUrl, SAAS_CLIENT_ID } from "../../api/backend-config";
+import {
+  getApiMode,
+  getSaasBaseUrl,
+  getActiveBackend,
+  setBackendOverride,
+  KNOWN_BACKENDS,
+  SAAS_CLIENT_ID,
+  type BackendMode,
+} from "../../api/backend-config";
 import { AuthService } from "../../api/endpoints/auth/auth.service";
 import { clearSsoBroken, SSO_BROKEN_FLAG } from "../app-shell/bad-path-redirect";
 import { BackendSwitcher } from "../app-shell/backend-switcher";
@@ -179,6 +187,36 @@ export class LoginPageComponent {
       }
       // state 验证通过，立即清掉（一次性）
       sessionStorage.removeItem(SSO_STATE_STORAGE_KEY);
+
+      // 跳板回传的后端选择（2026-12-13 人裁 1.C-5：回传 backend 参数接线）：
+      // saas 登录页切换器选择随 OAuth 回跳以 ?backend= 带回。state 校验通过后才
+      // 落地（防伪造 URL 翻用户后端偏好）；无效 key 忽略；与当前同值不落覆盖
+      // （无谓写入）。落地后基址变化：旧 code 只与旧后端的 authorize 配对
+      // （cookie 按 host 共享不分端口），换 token 必 INVALID_GRANT——清残留
+      // 并对新后端重走 authorize（正典镜像 lab-nextjs 记账链语义；runAuthorize
+      // 内 getApiMode 调用时新鲜读，基址由 apiBaseUrlInterceptor 实时应用）。
+      const backendParam = sp.get("backend");
+      if (
+        backendParam &&
+        KNOWN_BACKENDS.some((b) => b.mode === backendParam) &&
+        getActiveBackend().mode !== backendParam
+      ) {
+        setBackendOverride(backendParam as BackendMode);
+        // 清残留（backend 同批清——落地即消费，残留 reload 会二次触发落地链）
+        sp.delete("code");
+        sp.delete("state");
+        sp.delete("backend");
+        const restartSearch = sp.toString();
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + (restartSearch ? `?${restartSearch}` : ""),
+        );
+        this.status.set(`检测到后端已切换（${backendParam}），正在对新后端重走 SSO…`);
+        await this.runAuthorize(from);
+        return;
+      }
+
       // 清掉 URL 上的 code/state 防止 reload 时重复触发阶段 1
       sp.delete("code");
       sp.delete("state");
@@ -222,9 +260,17 @@ export class LoginPageComponent {
       return;
     }
 
-    // 阶段 2：无回调参数 → 调 authorize 让 saas 跳过来
+    // 阶段 2：无回调参数 → 调 authorize 让 saas 跳过来（authorize 体抽 runAuthorize，
+    // 回调分支的重走入口与本流尾常规入口共用——1.C-5）
+    await this.runAuthorize(from);
+  }
+
+  // 阶段 2 authorize（流尾常规入口 + backend 回传落地后的重走入口共用）。
+  // getApiMode 调用时新鲜读（非渲染期快照）：backend 回传落地要求对新后端发起
+  // authorize；基址由 apiBaseUrlInterceptor 在请求时实时应用。
+  private async runAuthorize(from: string | null): Promise<void> {
     this.status.set(
-      `未登录，正在跳 SaaS 多租户多应用身份平台（backend=${this.apiMode}）…`,
+      `未登录，正在跳 SaaS 多租户多应用身份平台（backend=${getApiMode()}）…`,
     );
     // from 存 sessionStorage 随 state 走（redirect_uri 保持裸 /login 精确匹配白名单）
     if (from) sessionStorage.setItem(SSO_FROM_STORAGE_KEY, from);

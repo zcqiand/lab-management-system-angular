@@ -19,8 +19,12 @@ export const apiBaseUrlInterceptor: HttpInterceptorFn = (req, next) => {
   // rules-dispatch.ts）——rules 域 8 组端点前缀换 rules 服务，其余维持
   // nextjs 单 URL 链路。rules 侧 CORS 白名单放行本仓 dev origin。
   const rulesBase = resolveRulesBase(req.url);
-  if (rulesBase) return next(req.clone({ url: rulesBase + req.url }));
-  return next(req.clone({ url: getApiBaseUrl() + req.url }));
+  if (rulesBase) {
+    // withCredentials=true：跨源后端 SSO state cookie 往返必需（1.C-5 镜像波
+    // 2026-12-13，react/vue http-client 拦截器同语义）。绝对 URL 不加工保持现状。
+    return next(req.clone({ url: rulesBase + req.url, withCredentials: true }));
+  }
+  return next(req.clone({ url: getApiBaseUrl() + req.url, withCredentials: true }));
 };
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
