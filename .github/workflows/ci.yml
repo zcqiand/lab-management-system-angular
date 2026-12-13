@@ -67,16 +67,19 @@ jobs:
       # 指向已 clone 的 msw sibling
       - name: Checkout nextjs sibling
         run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-nextjs.git ../lab-management-system-nextjs
+      # rules sibling（REQ-2026-044 批② 2026-12-14 提前：nextjs gen:shared 的 orval
+      # labRules 双 entry 读 ../lab-management-system-rules/generated/openapi/openapi.yaml，
+      # checkout 必须先于 nextjs gen 步——react 50147967263 ENOENT 实锤指纹同款）
+      - name: Checkout rules sibling
+        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-rules.git ../lab-management-system-rules
       - name: Install nextjs sibling dependencies
         run: npm ci --no-audit --no-fund
         working-directory: ../lab-management-system-nextjs
       - name: gen:shared (nextjs sibling)
         run: npm run gen:shared
         working-directory: ../lab-management-system-nextjs
-      # rules sibling（global-setup 2.5 步 :5214 活体是测试前置，CI 无 rules 兄弟仓
-      # → 自拉起 spawn ENOENT，lab-react v0.3.10 起未真上线同坑）
-      - name: Checkout rules sibling
-        run: git clone --depth 1 https://x-access-token:${GITHUB_TOKEN}@github.com/zcqiand/lab-management-system-rules.git ../lab-management-system-rules
+      # rules sibling install（global-setup 2.5 步 :5214 活体是测试前置，CI 无 rules
+      # 兄弟仓 → 自拉起 spawn ENOENT，lab-react v0.3.10 起未真上线同坑）
       - name: Install rules sibling dependencies
         run: npm ci --no-audit --no-fund
         working-directory: ../lab-management-system-rules
