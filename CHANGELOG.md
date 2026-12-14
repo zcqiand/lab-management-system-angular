@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- chore(orval): **labRules entry 退役——M06/M04 SSOT 回归 shared 全量 spec（REQ-2026-044 批④ ADR-0062，2026-12-14）**——shared `6b5b6a4` 全量 spec 复活 M06/M04 面，主 lab entry 直吃全量 spec 重新覆盖 8 个 M06/M04 tag 目录（endpoints 零 diff 实证：orval 裸输出 + prettier --write 收尾后 git 零 diff——本仓无 gen-shared 包装脚本，orval→prettier 两步须连跑，漏 prettier=全仓引号风格漂移假 diff）；`orval.config.ts` 摘 labRules entry（其源 rules 仓 generated/openapi/openapi.yaml 随批④ SSOT 回归已物理删除）。**M06→rules 调用地址分流不变**：transport 层 rules-dispatch（http 拦截按路径前缀分流，`src/api/rules-dispatch.ts` SSOT）对生成面无感知。gate L0-L5 全绿。**兄弟仓同步清单**：lab-react（2e0d031）/ lab-vue（20881f4）/ lab-react-native / lab-nextjs 同形状同批；swift/android/harmonyos 消费全量 spec 零 diff 不进本波。
+
 - docs(tree): **树镜像 descope——M06 F01-F10 + M04 F06-F09 81 镜像行翻已废弃（REQ-2026-044 批② sibling 同步批，ADR-0061 人裁凭证，2026-12-14）**——确定性变换脚本产 candidate+patch 文摘（suite _work/descope-transform.py），模型只做转录式小步 Edit（每段提案→--approve→单次 Edit，禁整文件单发 Write），byte-equal 终验；本仓措辞：orval 生成源切 rules yaml，前端直连 rules。
 
 - feat(dicts,inspection): **REQ-2026-044 批② rules 直连镜像（ADR-0061 2026-12-13 人裁：M06 全域+M04 四码表收敛 rules，浏览器直连）**——①`src/api/rules-dispatch.ts` M06 前缀五组入表（specialties / objects / links×3），rules 域 8 组既有前缀合计共 13 组，`resolveRulesBase` 语义不变；②`orval.config.ts` labRules 双入口（input=rules 仓 OpenAPI.yaml，output tags-split 同目录 **no clean**——双入口同目录合并语义，M06/M04 op 面随 rules 契约回流同目录；regen 实测字节级零 diff，业务 import 零改动）；③`rules-dispatch.spec.ts` 7 例（前缀判定/非 rules 域回落/shared op 面回归）。**门**：全量 L0-L5 exit 0（2026-12-14）。**首航指纹**：L4 global-setup 自拉 nextjs :5201 在当日首发窗口反复不健康/卡死（三连），:5201 手动预拉起走「已健康则复用」正门即全绿——冷启动 spawn 竞态挂账观察，非本批引入（global-setup 本批零改动）。**兄弟仓同步清单**：lab-react（e625725）/ lab-vue（97fe120）同批收官；nextjs/flutter 批②随批。
