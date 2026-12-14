@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "1.C-5 接收端落地收官（2026-12-13 人裁：OAuth 回跳带 backend 参数 + withCredentials 拦截器）",
+  "current_task": "REQ-2026-044 批② 树镜像 descope 落盘收口",
   "done": [
+    "批② 树镜像 descope 81 行落盘（byte-equal 验讫）",
     "1.C-5 接收端（2026-12-13 人裁，正典镜像 lab-nextjs 接收端）：login-page.ts 阶段 2 authorize 抽 runAuthorize(from) 私有方法（流尾+重走共用；getApiMode 调用时新鲜读）；backend apply 块 state 校验通过后（KNOWN_BACKENDS.some+同值不写覆盖；落地即清 code/state/backend→replaceState→重走 authorize）；interceptors.ts 双 clone 分支补 withCredentials:true（react/vue http-client 同语义，绝对 URL 透传不加工）；login-page-backend-param.spec 4 例 + interceptors-with-credentials.spec 2 例（of({}) 须 as HttpEvent<unknown> 编译钉）；全量门 L0-L5 exit 0（2026-12-13）；angular 不在 phase_paths 红先注记同 saas-angular 前例",
     "ng test 新指纹：--watch=false（及 --no-watch）跑完不退进程、输出缓冲到进程退出才落盘——「后台任务零输出+久不完成」先疑假挂，收官须杀进程；台账 1.C-5 行在案",
     "前批（1.B⑫ UI 对齐三批 d2170bb/70d09a9）已收官并推远端"
@@ -21,5 +22,6 @@
     "--all 起 gate 前同调用 export harmonyos SDK PATH+DEVECO_SDK_HOME（否则 harmonyos L1 codelinter 必红）；saas 前端三仓+e2e L4 共占 5101/saas_test 必须串行",
     "5201 prewarm dev server（bbg92hrxb）别杀——global-setup 复用现有进程"
   ],
-  "last_gate_passed_at": "2026-12-13（1.C-5 接收端批全量门 L0-L5 exit 0）"
+  "last_gate_passed_at": "2026-12-13（1.C-5 接收端批全量门 L0-L5 exit 0）",
+  "updated_at": "2026-12-14"
 }
