@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+- fix(ui): **markdown-remark katex 插件 interop 修复（截图审核批① tour 首航实锤 2026-12-21）**——`@vscode/markdown-it-katex` 是 CJS 包，@angular/build dev-server（ng serve）预打包 interop 把 namespace 对象喂给 `md.use` → `plugin.apply is not a function` 运行时错 → 整 app 白屏（vue 仓同 import 形状在其 vite dev 下正常，angular 侧归一）；修=`default ?? 原值` 归一，正确 interop 下零副作用。门禁此前全绿的原因=ng build/ng test 走 esbuild/jest 路径不复现 vite dev 优化器 interop，首次 ng serve 实跑才暴露。**兄弟仓同步清单**：无（vue/react 形状正常不动）。
+- chore(build): **angular.json 补 serve target（@angular/build:dev-server :5212 host 127.0.0.1，镜像 saas-angular 正典；截图审核批① 前置件 2026-12-21）**——Phase 1 骨架 init 起无 dev server，`npm run dev`（ng serve）实际不可跑；本批补装后首次可跑，L1-L4 门面零改动。**兄弟仓同步清单**：无。
+
 - chore(orval): **labRules entry 退役——M06/M04 SSOT 回归 shared 全量 spec（REQ-2026-044 批④ ADR-0062，2026-12-14）**——shared `6b5b6a4` 全量 spec 复活 M06/M04 面，主 lab entry 直吃全量 spec 重新覆盖 8 个 M06/M04 tag 目录（endpoints 零 diff 实证：orval 裸输出 + prettier --write 收尾后 git 零 diff——本仓无 gen-shared 包装脚本，orval→prettier 两步须连跑，漏 prettier=全仓引号风格漂移假 diff）；`orval.config.ts` 摘 labRules entry（其源 rules 仓 generated/openapi/openapi.yaml 随批④ SSOT 回归已物理删除）。**M06→rules 调用地址分流不变**：transport 层 rules-dispatch（http 拦截按路径前缀分流，`src/api/rules-dispatch.ts` SSOT）对生成面无感知。gate L0-L5 全绿。**兄弟仓同步清单**：lab-react（2e0d031）/ lab-vue（20881f4）/ lab-react-native / lab-nextjs 同形状同批；swift/android/harmonyos 消费全量 spec 零 diff 不进本波。
 
 - docs(tree): **树镜像 descope——M06 F01-F10 + M04 F06-F09 81 镜像行翻已废弃（REQ-2026-044 批② sibling 同步批，ADR-0061 人裁凭证，2026-12-14）**——确定性变换脚本产 candidate+patch 文摘（suite _work/descope-transform.py），模型只做转录式小步 Edit（每段提案→--approve→单次 Edit，禁整文件单发 Write），byte-equal 终验；本仓措辞：orval 生成源切 rules yaml，前端直连 rules。
