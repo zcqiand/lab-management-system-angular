@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- docs(screenshots): **截图审核批①正式件入库（27 张，2026-12-21）**——按功能子项编号+序号命名（M03.F01.I01-01.png 形；dashboard/inspection-calculation-rules 树未挂编号回退 slug），来源=lab-management-system-e2e ui-review 截图 tour 分发（teardown copyShotsToRepos，白名单=manifest 桩）；再生=跑 e2e 仓截图 tour。书/课件天然素材。
+
 - fix(ui): **markdown-remark katex 插件 interop 修复（截图审核批① tour 首航实锤 2026-12-21）**——`@vscode/markdown-it-katex` 是 CJS 包，@angular/build dev-server（ng serve）预打包 interop 把 namespace 对象喂给 `md.use` → `plugin.apply is not a function` 运行时错 → 整 app 白屏（vue 仓同 import 形状在其 vite dev 下正常，angular 侧归一）；修=`default ?? 原值` 归一，正确 interop 下零副作用。门禁此前全绿的原因=ng build/ng test 走 esbuild/jest 路径不复现 vite dev 优化器 interop，首次 ng serve 实跑才暴露。**兄弟仓同步清单**：无（vue/react 形状正常不动）。
 - chore(build): **angular.json 补 serve target（@angular/build:dev-server :5212 host 127.0.0.1，镜像 saas-angular 正典；截图审核批① 前置件 2026-12-21）**——Phase 1 骨架 init 起无 dev server，`npm run dev`（ng serve）实际不可跑；本批补装后首次可跑，L1-L4 门面零改动。**兄弟仓同步清单**：无。
 
