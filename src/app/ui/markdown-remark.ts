@@ -33,8 +33,7 @@ const md = new MarkdownIt({ html: false, breaks: false, linkify: false });
 // 其 vite dev 下正常，故只在 angular 侧归一）。正确 interop 下 default 为
 // undefined，回落原值零副作用。
 md.use(
-  (katexPlugin as unknown as { default?: typeof katexPlugin }).default ??
-    katexPlugin,
+  (katexPlugin as unknown as { default?: typeof katexPlugin }).default ?? katexPlugin,
 );
 
 @Component({
