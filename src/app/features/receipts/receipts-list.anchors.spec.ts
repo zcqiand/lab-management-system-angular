@@ -24,7 +24,9 @@ const src = () => readFileSync(resolve(here, "receipts-list.ts"), "utf8");
 describe("ReceiptsList 页面锚位（REQ-2026-043 重排）", () => {
   fnTest(["M03.F01.I03"], "toolbar 新建接样挂 I03（创建接口），旧 I02 假锚退役", () => {
     const s = src();
-    expect(s).toMatch(/data-fn="M03\.F01\.I03"[\s\S]{0,300}新建接样/);
+    // 2026-12-28 内页波 R-D1：按钮文案改走六语目录，守卫 regex 代理从 zh 字面量
+    // 迁到目录键调用（vue R-D1 同款，勿挂 skip）
+    expect(s).toMatch(/data-fn="M03\.F01\.I03"[\s\S]{0,300}receipts\.new/);
     expect(s).not.toMatch(/data-fn="M03\.F01\.I02"/);
   });
 
@@ -33,8 +35,8 @@ describe("ReceiptsList 页面锚位（REQ-2026-043 重排）", () => {
     "行操作 编辑挂 I04（更新接口）/ 删除挂 I05（删除接口）",
     () => {
       const s = src();
-      expect(s).toMatch(/data-fn="M03\.F01\.I04"[\s\S]{0,300}编辑/);
-      expect(s).toMatch(/data-fn="M03\.F01\.I05"[\s\S]{0,300}删除/);
+      expect(s).toMatch(/data-fn="M03\.F01\.I04"[\s\S]{0,300}common\.edit/);
+      expect(s).toMatch(/data-fn="M03\.F01\.I05"[\s\S]{0,300}common\.delete/);
     },
   );
 

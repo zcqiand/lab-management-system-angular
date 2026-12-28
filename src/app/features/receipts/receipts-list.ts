@@ -25,7 +25,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { FLOW_STAGE_LABELS } from "../../lib/flow-labels";
+import { t } from "../../../i18n";
+import { flowStageLabel } from "../../lib/flow-labels";
 import { ContractsService } from "../../../api/endpoints/contracts/contracts.service";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { ReportNamesService } from "../../../api/endpoints/report-names/report-names.service";
@@ -80,11 +81,13 @@ const EMPTY_BODY: ReceiptBody = {
       <div class="header">
         <div>
           <!-- @entry M03.F01.I01 接样管理列表页 -->
-          <h1>接样管理</h1>
+          <h1>{{ t("receipts.title") }}</h1>
           <p class="desc">M03.F01 接样单 CRUD 与提交</p>
         </div>
         <!-- @entry M03.F01.I03 新建接样按钮（REQ-2026-043 锚位重排：创建接口语义） -->
-        <button mat-button (click)="openCreate()" data-fn="M03.F01.I03">新建接样</button>
+        <button mat-button (click)="openCreate()" data-fn="M03.F01.I03">
+          {{ t("receipts.new") }}
+        </button>
       </div>
 
       @if (notice(); as msg) {
@@ -103,11 +106,11 @@ const EMPTY_BODY: ReceiptBody = {
           (change)="flowFilter.set($any($event.target).value)"
         >
           <option value="">全部状态</option>
-          <option value="receiving">接样中</option>
-          <option value="submitted">已提交</option>
+          <option value="receiving">{{ t("flow.stage.receiving") }}</option>
+          <option value="submitted">{{ t("receipts.submitted") }}</option>
         </select>
         <mat-form-field class="w56">
-          <mat-label>搜索</mat-label>
+          <mat-label>{{ t("common.search") }}</mat-label>
           <input
             matInput
             placeholder="按委托书编号搜索"
@@ -116,26 +119,26 @@ const EMPTY_BODY: ReceiptBody = {
             (keyup.enter)="load()"
           />
         </mat-form-field>
-        <button mat-button (click)="load()">搜索</button>
+        <button mat-button (click)="load()">{{ t("common.search") }}</button>
       </div>
 
       <div class="card">
         <div class="card-head">
           <h3>接样列表（{{ total() || "…" }}）</h3>
           @if (loading()) {
-            <span class="muted-xs">加载中…</span>
+            <span class="muted-xs">{{ t("common.loading") }}</span>
           }
         </div>
         <table>
           <thead>
             <tr>
-              <th>委托书编号</th>
+              <th>{{ t("flow.col.commissionCode") }}</th>
               <th>工程名称</th>
               <th>委托单位</th>
               <th>检测类别</th>
               <th>流程状态</th>
               <th>创建时间</th>
-              <th class="ops">操作</th>
+              <th class="ops">{{ t("common.actions") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -158,7 +161,7 @@ const EMPTY_BODY: ReceiptBody = {
                   <span
                     class="badge"
                     [class.badge-green]="r.flowStatus === 'completed'"
-                    >{{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}</span
+                    >{{ flowStageLabel(r.flowStatus) }}</span
                   >
                 </td>
                 <td class="muted-xs">{{ r.createdAt?.slice(0, 10) ?? "—" }}</td>
@@ -171,11 +174,11 @@ const EMPTY_BODY: ReceiptBody = {
                       (click)="submitReceipt(r.id)"
                       [disabled]="submitting() === r.id"
                     >
-                      提交
+                      {{ t("common.submit") }}
                     </button>
                   }
                   <button mat-button (click)="openEdit(r)" data-fn="M03.F01.I04">
-                    编辑
+                    {{ t("common.edit") }}
                   </button>
                   @if (r.flowStatus === "receiving") {
                     <button
@@ -184,7 +187,7 @@ const EMPTY_BODY: ReceiptBody = {
                       (click)="askDelete(r)"
                       data-fn="M03.F01.I05"
                     >
-                      删除
+                      {{ t("common.delete") }}
                     </button>
                   }
                 </td>
@@ -321,8 +324,8 @@ const EMPTY_BODY: ReceiptBody = {
   ],
 })
 export class ReceiptsListComponent {
-  // 模板引用（protected 语义；readonly 常量表非组件状态）
-  protected readonly FLOW_STAGE_LABELS = FLOW_STAGE_LABELS;
+  readonly t = t;
+  readonly flowStageLabel = flowStageLabel;
 
   private readonly api = inject(ReceiptsService);
   private readonly contractsApi = inject(ContractsService);
@@ -485,7 +488,7 @@ export class ReceiptsListComponent {
   ],
   template: `
     <h2 mat-dialog-title>
-      {{ data.editing ? "编辑接样 " + data.editing.commissionCode : "新建接样" }}
+      {{ data.editing ? "编辑接样 " + data.editing.commissionCode : t("receipts.new") }}
     </h2>
     <mat-dialog-content>
       <p class="desc">
@@ -623,6 +626,8 @@ export class ReceiptsListComponent {
   ],
 })
 export class ReceiptFormDialogComponent {
+  readonly t = t;
+
   // react 选项文案 1:1：编号 + 全角空格(U+3000) + 项目名。全角空格用码点构造——
   // 源码写原始字符会被 no-irregular-whitespace 拦（字符串字面量也不豁免）。
   protected readonly SEP = String.fromCharCode(0x3000);
@@ -694,12 +699,12 @@ export class ReceiptFormDialogComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatDialogModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>删除接样</h2>
+    <h2 mat-dialog-title>{{ t("receipts.deleteTitle") }}</h2>
     <mat-dialog-content>
-      <p>确认删除接样单 {{ data.code }}？其下样品与检测记录将一并删除。</p>
+      <p>{{ t("receipts.deleteConfirm", { code: data.code }) }}</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="ref.close(false)">取消</button>
+      <button mat-button (click)="ref.close(false)">{{ t("common.cancel") }}</button>
       <button mat-button class="danger" (click)="ref.close(true)">确认删除</button>
     </mat-dialog-actions>
   `,
@@ -712,6 +717,8 @@ export class ReceiptFormDialogComponent {
   ],
 })
 export class ReceiptConfirmDialogComponent {
+  readonly t = t;
+
   readonly data: { code: string } = inject(MAT_DIALOG_DATA);
   readonly ref =
     inject<MatDialogRef<ReceiptConfirmDialogComponent, boolean>>(MatDialogRef);

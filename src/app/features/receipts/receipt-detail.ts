@@ -21,7 +21,8 @@ import {
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { FLOW_STAGE_LABELS } from "../../lib/flow-labels";
+import { t } from "../../../i18n";
+import { flowStageLabel } from "../../lib/flow-labels";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { ReportPreviewModalComponent } from "../data-entry/report-preview-modal";
 import type { FlowAction } from "../../../api/endpoints/model/flowAction";
@@ -42,44 +43,104 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
         <div class="card">
           <div class="card-head">
             <!-- @entry M03.F09.I01 接样单详情页 -->
-            <h3>接样单详情 — {{ r.commissionCode }}</h3>
+            <h3>{{ t("receiptDetail.pageTitle", { code: r.commissionCode }) }}</h3>
             <div class="head-ops">
               <button mat-button (click)="openPreview()" data-fn="M03.F09.I03">
-                报告预览
+                {{ t("receiptDetail.preview") }}
               </button>
-              <button mat-button (click)="back()">返回</button>
+              <button mat-button (click)="back()">{{ t("receiptDetail.back") }}</button>
             </div>
           </div>
           <div class="fields">
-            <div><span class="k">委托书编号：</span>{{ r.commissionCode }}</div>
-            <div><span class="k">委托日期：</span>{{ r.commissionDate }}</div>
-            <div><span class="k">工程名称：</span>{{ r.projectName ?? "—" }}</div>
-            <div><span class="k">委托单位：</span>{{ r.clientUnit ?? "—" }}</div>
-            <div><span class="k">建设单位：</span>{{ r.buildingUnit ?? "—" }}</div>
-            <div><span class="k">监理单位：</span>{{ r.supervisorUnit ?? "—" }}</div>
-            <div><span class="k">施工单位：</span>{{ r.constructionUnit ?? "—" }}</div>
-            <div><span class="k">见证单位：</span>{{ r.witnessUnit ?? "—" }}</div>
-            <div><span class="k">见证人：</span>{{ r.witness ?? "—" }}</div>
-            <div><span class="k">送检人：</span>{{ r.inspector ?? "—" }}</div>
-            <div><span class="k">取样地点：</span>{{ r.samplingLocation ?? "—" }}</div>
-            <div><span class="k">接样人：</span>{{ r.receivedBy }}</div>
-            <div><span class="k">报告类别：</span>{{ r.categoryCode }}</div>
-            <div><span class="k">检测类别：</span>{{ r.testCategory }}</div>
-            <div><span class="k">样品来源：</span>{{ r.sampleSource }}</div>
-            <div><span class="k">合同 ID：</span>{{ r.contractId }}</div>
             <div>
-              <span class="k">流程状态：</span
-              >{{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}
+              <span class="k">{{ t("receiptDetail.commissionCode") }}</span
+              >{{ r.commissionCode }}
             </div>
-            <div><span class="k">检测结果：</span>{{ resultLabel(r) }}</div>
+            <div>
+              <span class="k">{{ t("receiptDetail.commissionDate") }}</span
+              >{{ r.commissionDate }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.projectName") }}</span
+              >{{ r.projectName ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.clientUnit") }}</span
+              >{{ r.clientUnit ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.buildingUnit") }}</span
+              >{{ r.buildingUnit ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.supervisorUnit") }}</span
+              >{{ r.supervisorUnit ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.constructionUnit") }}</span
+              >{{ r.constructionUnit ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.witnessUnit") }}</span
+              >{{ r.witnessUnit ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.witness") }}</span
+              >{{ r.witness ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.inspector") }}</span
+              >{{ r.inspector ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.samplingLocation") }}</span
+              >{{ r.samplingLocation ?? "—" }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.receivedBy") }}</span
+              >{{ r.receivedBy }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.reportCategory") }}</span
+              >{{ r.categoryCode }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.testCategory") }}</span
+              >{{ r.testCategory }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.sampleSource") }}</span
+              >{{ r.sampleSource }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.contractId") }}</span
+              >{{ r.contractId }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.flowStatus") }}</span
+              >{{ flowStageLabel(r.flowStatus) }}
+            </div>
+            <div>
+              <span class="k">{{ t("receiptDetail.result") }}</span
+              >{{ resultLabel(r) }}
+            </div>
             @if (r.assigneeName) {
-              <div><span class="k">检测负责人：</span>{{ r.assigneeName }}</div>
+              <div>
+                <span class="k">{{ t("receiptDetail.assignee") }}</span
+                >{{ r.assigneeName }}
+              </div>
             }
             @if (r.plannedTestDate) {
-              <div><span class="k">计划检测日期：</span>{{ r.plannedTestDate }}</div>
+              <div>
+                <span class="k">{{ t("receiptDetail.plannedTestDate") }}</span
+                >{{ r.plannedTestDate }}
+              </div>
             }
             @if (r.reportCode) {
-              <div><span class="k">报告编号：</span>{{ r.reportCode }}</div>
+              <div>
+                <span class="k">{{ t("receiptDetail.reportCode") }}</span
+                >{{ r.reportCode }}
+              </div>
             }
           </div>
         </div>
@@ -87,11 +148,11 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
         <!-- @entry M03.F09.I02 流程历史时间线（按 at 倒序） -->
         <div class="card" data-fn="M03.F09.I02">
           <div class="card-head">
-            <h3>流程历史</h3>
+            <h3>{{ t("receiptDetail.flowHistory") }}</h3>
           </div>
           <div class="card-body">
             @if (history().length === 0) {
-              <div class="empty">（暂无流程操作记录）</div>
+              <div class="empty">{{ t("receiptDetail.flowHistoryEmpty") }}</div>
             } @else {
               <ol class="timeline">
                 @for (h of history(); track $index) {
@@ -99,11 +160,15 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
                     <span class="muted-xs">{{ h.at }}</span>
                     <span class="action">{{ actionLabel(h.action) }}</span>
                     <span class="stage">
-                      {{ FLOW_STAGE_LABELS[h.from] }} → {{ FLOW_STAGE_LABELS[h.to] }}
+                      {{ flowStageLabel(h.from) }} → {{ flowStageLabel(h.to) }}
                     </span>
-                    <span class="muted-xs">操作人：{{ h.operator }}</span>
+                    <span class="muted-xs"
+                      >{{ t("receiptDetail.operator") }}{{ h.operator }}</span
+                    >
                     @if (h.reason) {
-                      <span class="muted-xs">备注：{{ h.reason }}</span>
+                      <span class="muted-xs"
+                        >{{ t("receiptDetail.reason") }}{{ h.reason }}</span
+                      >
                     }
                   </li>
                 }
@@ -199,7 +264,8 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
   ],
 })
 export class ReceiptDetailComponent {
-  protected readonly FLOW_STAGE_LABELS = FLOW_STAGE_LABELS;
+  readonly t = t;
+  readonly flowStageLabel = flowStageLabel;
 
   private readonly api = inject(ReceiptsService);
   private readonly route = inject(ActivatedRoute);
@@ -233,18 +299,28 @@ export class ReceiptDetailComponent {
         [...(r.flowHistory ?? [])].sort((a, b) => b.at.localeCompare(a.at)),
       );
     } catch (e) {
-      this.error.set((e as { message?: string }).message || "加载失败");
+      this.error.set(
+        (e as { message?: string }).message || t("receiptDetail.loadFailed"),
+      );
     } finally {
       this.loading.set(false);
     }
   }
 
   resultLabel(r: SampleReceipt): string {
-    return r.result === "pass" ? "合格" : r.result === "fail" ? "不合格" : "—";
+    return r.result === "pass"
+      ? t("flow.result.pass")
+      : r.result === "fail"
+        ? t("flow.result.fail")
+        : "—";
   }
 
   actionLabel(a: FlowAction): string {
-    return a === "submit" ? "提交" : a === "return" ? "退回" : "撤回";
+    return a === "submit"
+      ? t("flow.action.submit")
+      : a === "return"
+        ? t("flow.action.return")
+        : t("flow.action.withdraw");
   }
 
   back(): void {

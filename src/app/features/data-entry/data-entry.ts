@@ -22,7 +22,7 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { FLOW_STAGE_LABELS } from "../../lib/flow-labels";
+import { flowStageLabel } from "../../lib/flow-labels";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { SamplesService } from "../../../api/endpoints/samples/samples.service";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
@@ -120,7 +120,7 @@ import type { ParamCardPatch } from "./models/types";
                 <td>{{ r.assigneeName || "—" }}</td>
                 <td>{{ r.plannedTestDate ?? "—" }}</td>
                 <td class="stage">
-                  {{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}
+                  {{ flowStageLabel(r.flowStatus) }}
                 </td>
                 <td class="ops">
                   <!-- @entry M03.F03.I03 录入结果按钮开录入弹窗 -->
@@ -241,7 +241,7 @@ import type { ParamCardPatch } from "./models/types";
   ],
 })
 export class DataEntryComponent {
-  protected readonly FLOW_STAGE_LABELS = FLOW_STAGE_LABELS;
+  readonly flowStageLabel = flowStageLabel;
 
   private readonly api = inject(ReceiptsService);
   private readonly dialog = inject(MatDialog);
