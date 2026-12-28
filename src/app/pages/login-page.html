@@ -2,16 +2,19 @@
   <mat-card class="card">
     <div class="head">
       <mat-icon>science</mat-icon>
-      <h1>建筑工程实验室管理系统</h1>
-      <p>SSO 登录（OAuth 2.0 授权码模式）</p>
+      <h1>{{ t("app.title") }}</h1>
+      <p>{{ t("login.subtitle") }}</p>
+      <div class="lang">
+        <app-language-switcher />
+      </div>
     </div>
-    <p class="status" data-testid="login-status">{{ status() }}</p>
-    <p class="flow">
-      流程：lab /login → saas /authorize → saas 登录 → 带 code 回 lab /login → lab 后端 换
-      token
+    <p class="status" data-testid="login-status">
+      {{ t(status().key, status().params) }}
     </p>
+    <p class="flow">{{ t("login.flowHint") }}</p>
     <p class="flow">
-      demo 后端：{{ apiMode }} · SaaS 多租户多应用身份平台：{{ saasBaseUrl }}
+      {{ t("login.demoBackend") }}{{ apiMode }}{{ t("login.platformSuffix", { saasBaseUrl
+      }) }}
     </p>
     <!-- 1.B㉒/1.C-4（2026-12-09 人裁）：切换器只放登录界面（AppShell 内页挂载已撤） -->
     <app-backend-switcher variant="plain" />

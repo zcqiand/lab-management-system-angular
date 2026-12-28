@@ -22,6 +22,7 @@ import {
   type BackendMode,
 } from "../../api/backend-config";
 import { AuthStoreService } from "../../state/auth-store.service";
+import { t } from "../../i18n";
 
 @Component({
   selector: "app-backend-switcher",
@@ -33,7 +34,9 @@ import { AuthStoreService } from "../../state/auth-store.service";
       mat-button
       [matMenuTriggerFor]="menu"
       data-testid="backend-switcher-trigger"
-      [title]="'当前后端：' + active().label + ' · ' + active().baseUrl"
+      [title]="
+        t('backend.currentTitle', { label: active().label, baseUrl: active().baseUrl })
+      "
       class="trigger"
       [class.trigger-plain]="variant() === 'plain'"
     >
@@ -47,7 +50,7 @@ import { AuthStoreService } from "../../state/auth-store.service";
       [hasBackdrop]="true"
       panelClass="backend-menu-panel"
     >
-      <div class="menu-label">后端（运行时切换）</div>
+      <div class="menu-label">{{ t("backend.switch") }}</div>
       @for (b of backends; track b.mode) {
         <button
           mat-menu-item
@@ -109,6 +112,7 @@ import { AuthStoreService } from "../../state/auth-store.service";
 })
 export class BackendSwitcher {
   private readonly store = inject(AuthStoreService);
+  readonly t = t;
 
   /** sidebar=AppShell 侧栏深底 / plain=登录页浅卡（1.C-4 登录页补挂用） */
   readonly variant = input<"sidebar" | "plain">("sidebar");

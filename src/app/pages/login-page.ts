@@ -42,7 +42,14 @@ import {
 import { AuthService } from "../../api/endpoints/auth/auth.service";
 import { clearSsoBroken, SSO_BROKEN_FLAG } from "../app-shell/bad-path-redirect";
 import { BackendSwitcher } from "../app-shell/backend-switcher";
+import { LanguageSwitcher } from "../app-shell/language-switcher";
 import { sanitizeRedirect } from "../../lib/sanitize-redirect";
+import { initLocale, isLocale, setLocale, t, withLocaleParam } from "../../i18n";
+
+interface LoginStatus {
+  key: string;
+  params?: Record<string, string | number>;
+}
 
 const SSO_STATE_STORAGE_KEY = "lab.sso.state";
 // 业务回跳路径（?from=）存 sessionStorage 随 state 走。RFC 6749 §3.1.2 要求
@@ -72,7 +79,7 @@ function computeRedirectUri(): string {
   selector: "app-login-page",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatCardModule, MatIconModule, BackendSwitcher],
+  imports: [MatCardModule, MatIconModule, BackendSwitcher, LanguageSwitcher],
   templateUrl: "./login-page.html",
   styles: [
     `
@@ -109,21 +116,35 @@ function computeRedirectUri(): string {
         margin: 0;
         font-size: 1.25rem;
         font-weight: 600;
+        text-align: center;
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       .head p {
         margin: 0;
         font-size: 0.875rem;
         color: #64748b;
+        text-align: center;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .head .lang {
+        width: 100%;
+        margin-top: 0.25rem;
       }
       .status {
         margin: 0 0 1rem;
         font-size: 0.875rem;
         color: #64748b;
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       .flow {
         margin: 0;
         font-size: 0.75rem;
         color: rgb(100 116 139 / 0.7);
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
     `,
   ],
@@ -135,9 +156,12 @@ export class LoginPageComponent {
 
   readonly apiMode = getApiMode();
   readonly saasBaseUrl = getSaasBaseUrl();
-  readonly status = signal("检查登录态…");
+  readonly t = t;
+  readonly status = signal<LoginStatus>({ key: "login.status.checking" });
 
   constructor() {
+    // 2026-12-26 多语言镜像波：恢复持久化语言（URL ?locale= 在 state 校验后落地）。
+    initLocale();
     // 已登录访问 /login → 直接回业务页
     effect(() => {
       if (this.store.state().kind === "authenticated") {
@@ -158,9 +182,7 @@ export class LoginPageComponent {
   private async runSsoFlow(): Promise<void> {
     // SSO loop break：saas 端返回 /undefined 字面量时跳过 SSO，显示提示不再跳。
     if (typeof window !== "undefined" && sessionStorage.getItem(SSO_BROKEN_FLAG)) {
-      this.status.set(
-        "检测到 SSO 重定向环（saas 端返回 /undefined 字面量），已停止自动跳转",
-      );
+      this.status.set({ key: "login.status.ssoBroken" });
       return;
     }
 
@@ -181,12 +203,20 @@ export class LoginPageComponent {
           ? sessionStorage.getItem(SSO_STATE_STORAGE_KEY)
           : null;
       if (!expectedState || expectedState !== stateParam) {
-        this.status.set("state 校验失败（可能 session 过期或被攻击），请重新登录");
+        this.status.set({ key: "login.status.stateInvalid" });
         sessionStorage.removeItem(SSO_STATE_STORAGE_KEY);
         return;
       }
       // state 验证通过，立即清掉（一次性）
       sessionStorage.removeItem(SSO_STATE_STORAGE_KEY);
+
+      // 跳板回传的语言选择（2026-12-26 六语镜像波）：saas 登录页切换器选择随
+      // OAuth 回跳以 ?locale=<code> 带回；state 校验通过后才落地（防伪造 URL
+      // 翻语言偏好）；无效值忽略。
+      const localeParam = sp.get("locale");
+      if (isLocale(localeParam)) {
+        setLocale(localeParam);
+      }
 
       // 跳板回传的后端选择（2026-12-13 人裁 1.C-5：回传 backend 参数接线）：
       // saas 登录页切换器选择随 OAuth 回跳以 ?backend= 带回。state 校验通过后才
@@ -206,13 +236,17 @@ export class LoginPageComponent {
         sp.delete("code");
         sp.delete("state");
         sp.delete("backend");
+        sp.delete("locale");
         const restartSearch = sp.toString();
         window.history.replaceState(
           null,
           "",
           window.location.pathname + (restartSearch ? `?${restartSearch}` : ""),
         );
-        this.status.set(`检测到后端已切换（${backendParam}），正在对新后端重走 SSO…`);
+        this.status.set({
+          key: "login.status.backendChanged",
+          params: { backend: backendParam },
+        });
         await this.runAuthorize(from);
         return;
       }
@@ -220,10 +254,11 @@ export class LoginPageComponent {
       // 清掉 URL 上的 code/state 防止 reload 时重复触发阶段 1
       sp.delete("code");
       sp.delete("state");
+      sp.delete("locale");
       const cleanSearch = sp.toString();
       const cleanUrl = window.location.pathname + (cleanSearch ? `?${cleanSearch}` : "");
 
-      this.status.set("拿到 saas code，正在换 token…");
+      this.status.set({ key: "login.status.exchangingToken" });
       try {
         const resp = await firstValueFrom(
           this.auth.authSsoCallback({
@@ -247,7 +282,7 @@ export class LoginPageComponent {
           sessionStorage.removeItem(SSO_FROM_STORAGE_KEY);
           await this.router.navigateByUrl(sanitizeRedirect(from), { replaceUrl: true });
         } else {
-          this.status.set("code 换 token 失败：响应无 token");
+          this.status.set({ key: "login.status.noToken" });
         }
       } catch (err) {
         // 响应体打到 console，下次触发直接能看到 INVALID_GRANT 的 message 字符串
@@ -255,7 +290,10 @@ export class LoginPageComponent {
         // 失败也清掉 URL 残留的 code/state——dev server 重启会让同一个 code 第二次
         // callback 必返 INVALID_GRANT；清掉后用户能直接重新走登录流程。
         window.history.replaceState(null, "", cleanUrl);
-        this.status.set(`code 换 token 失败（${(err as Error).message ?? "unknown"}）`);
+        this.status.set({
+          key: "login.status.exchangeFailed",
+          params: { message: (err as Error).message ?? "unknown" },
+        });
       }
       return;
     }
@@ -269,9 +307,10 @@ export class LoginPageComponent {
   // getApiMode 调用时新鲜读（非渲染期快照）：backend 回传落地要求对新后端发起
   // authorize；基址由 apiBaseUrlInterceptor 在请求时实时应用。
   private async runAuthorize(from: string | null): Promise<void> {
-    this.status.set(
-      `未登录，正在跳 SaaS 多租户多应用身份平台（backend=${getApiMode()}）…`,
-    );
+    this.status.set({
+      key: "login.status.redirecting",
+      params: { backend: getApiMode() },
+    });
     // from 存 sessionStorage 随 state 走（redirect_uri 保持裸 /login 精确匹配白名单）
     if (from) sessionStorage.setItem(SSO_FROM_STORAGE_KEY, from);
     // 幂等：effect 多次跑时复用已存的 csrfState，避免用不同 state 覆盖
@@ -292,12 +331,15 @@ export class LoginPageComponent {
       );
       const url = resp.authorizeUrl;
       if (url) {
-        window.location.href = url;
+        window.location.href = withLocaleParam(url);
       } else {
-        this.status.set("authorizeUrl 缺失，请检查 saas 配置");
+        this.status.set({ key: "login.status.authorizeUrlMissing" });
       }
     } catch (err) {
-      this.status.set(`SSO 跳转失败（${(err as Error).message ?? "unknown"}）`);
+      this.status.set({
+        key: "login.status.authorizeFailed",
+        params: { message: (err as Error).message ?? "unknown" },
+      });
       sessionStorage.removeItem(SSO_STATE_STORAGE_KEY);
     }
   }

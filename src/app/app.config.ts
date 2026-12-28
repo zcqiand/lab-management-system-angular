@@ -1,4 +1,8 @@
-import { ApplicationConfig, provideZonelessChangeDetection } from "@angular/core";
+import {
+  ApplicationConfig,
+  provideAppInitializer,
+  provideZonelessChangeDetection,
+} from "@angular/core";
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { provideRouter } from "@angular/router";
 import { provideTanStackQuery, QueryClient } from "@tanstack/angular-query";
@@ -10,6 +14,7 @@ import {
   authInterceptor,
   unauthorizedInterceptor,
 } from "../api/interceptors";
+import { initLocale } from "../i18n";
 
 /**
  * zoneless 是 Angular 21+ 新项目的默认形态：无 zone.js，
@@ -25,5 +30,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideTanStackQuery(() => new QueryClient()),
     provideAnimationsAsync(),
+    provideAppInitializer(() => {
+      initLocale();
+    }),
   ],
 };

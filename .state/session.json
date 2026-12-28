@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "REQ-2026-044 批② 树镜像 descope 落盘收口",
+  "current_task": "六语登录镜像波（2026-12-26）：按用户需求在 saas+lab 案例仓增加英/日/简/繁/德/西六语，登录页选语言、持久化、SSO locale 收发，且保持界面不变形",
   "done": [
-    "批② 树镜像 descope 81 行落盘（byte-equal 验讫）",
-    "1.C-5 接收端（2026-12-13 人裁，正典镜像 lab-nextjs 接收端）：login-page.ts 阶段 2 authorize 抽 runAuthorize(from) 私有方法（流尾+重走共用；getApiMode 调用时新鲜读）；backend apply 块 state 校验通过后（KNOWN_BACKENDS.some+同值不写覆盖；落地即清 code/state/backend→replaceState→重走 authorize）；interceptors.ts 双 clone 分支补 withCredentials:true（react/vue http-client 同语义，绝对 URL 透传不加工）；login-page-backend-param.spec 4 例 + interceptors-with-credentials.spec 2 例（of({}) 须 as HttpEvent<unknown> 编译钉）；全量门 L0-L5 exit 0（2026-12-13）；angular 不在 phase_paths 红先注记同 saas-angular 前例",
-    "ng test 新指纹：--watch=false（及 --no-watch）跑完不退进程、输出缓冲到进程退出才落盘——「后台任务零输出+久不完成」先疑假挂，收官须杀进程；台账 1.C-5 行在案",
-    "前批（1.B⑫ UI 对齐三批 d2170bb/70d09a9）已收官并推远端"
+    "零依赖 i18n 内核 src/i18n/{messages,index}.ts（signal 驱动 OnPush；zh-CN 默认 + zh-TW/en/ja/de/es；lab.locale localStorage + lab_locale cookie 回退 + <html lang>；zh-CN 键集类型基 + 占位符替换与回退 + withLocaleParam）+ app.config.ts provideAppInitializer(initLocale)",
+    "LoginPage 文案全量 t() 化、状态改 key+params 即时重译、构造器先 initLocale；src/app/app-shell/language-switcher.ts 挂登录页（当前项 aria-current=true）；BackendSwitcher title/菜单标签本地化；标题/说明/状态/流程 overflow-wrap:anywhere+word-break:break-word、切换器 min-w-0+ellipsis 防长德语/西语撑破布局",
+    "SSO locale 收发：callback 仅在 state 校验通过后落地 ?locale=（非法忽略；state 不匹配不落地），清 URL locale 参数；authorize 发起端 withLocaleParam 仅非默认语言追加 ?locale= 且保留原参数；重走 authorize 分支同批清 locale",
+    "TDD：src/i18n/i18n.spec.ts 10 例 + src/app/pages/login-i18n.spec.ts 8 例 + src/app/pages/login-locale-param.spec.ts 5 例；phase lock 合规（L4 红证——新增 aria-current 可访问性标记例实红 → 出红区 → 实现）；全量门 L0-L5 exit 0（2026-12-26）",
+    "CHANGELOG [Unreleased] 增记六语登录镜像波 + 兄弟仓同步清单（lab-nextjs 试点；lab-react/vue、saas-react/vue/angular 本轮同批回归）"
   ],
-  "next": "①--all 已收口（06:39 正主总出口 REAL_EXIT=2，52 腿 17 真红六类定性全在台账 item 22「红名单全量定性」段）——**最大真因=lab_dev/lab_test 基线库缺 inspection_objects.inspection_specialty_code 列（=2.4-13「0000_target_ddl refresh 人批面」实体化，go/laravel 42703 同因），修复归 2.4-13 人批** ②干净环境整门复跑 lab-angular 刷新 L4 绿证（隔离绿证 bdjsdpgvf 仍有效，红再定性别改代码）③向用户报人裁清单④下批队列：#19 catch→toast 三态（lab-angular contracts-list.ts:342 console.error→页内 error 条）→ #10 SSO 六仓回放 → #11 rules tr 8 键 TDD → #21 saas-react 官方 L4 绿证补跑",
+  "next": "①剩余仓（移动栈等）同需求另批；提交/推送待人裁 ②跨仓共享 i18n SSOT 升格 shared 需人批（禁消费仓单方面修改 shared 契约） ③Phase 2 参考数据 code→label 翻译（方案 A 后置；Phase 1 不改 DB/种子/契约，CT 无需同步）",
   "open_questions": [
-    "**--all 红名单全量定性 17 真红六类已收口台账 item 22（2026-12-09 09:15 审计）**：最大真因=lab_dev/lab_test 基线库缺 inspection_specialty_code 列（现版 0000_target_ddl 有、增量迁移无、两库皆无 drizzle 迁移表）——go/laravel L4 42703 同因，修复=rebaseline-db 或 ALTER，**属 2.4-13 人批面禁擅动**；另 aspnetcore JWT IDX14100 / django check_exception / rails summary_api 2/188 三仓零散待隔离复跑归并；swift L2=Mac 离线；CT L5=5.87 dev 栈活违例（prewarm 未停）",
-    "事故新指纹：压缩前「误发」的后台 gate --all 迟到 ~2.7h 执行（08:52:52 才起进程），与正主双实例互踩——后台 gate 发出后要核对进程表只许一个实例；另逮到 w3d-digital-twin twinGuard vitest 挂死 5h（已杀）",
-    "angular phase_paths 映射补录待人裁（写 spec 不入红无锁）；react parameters pageSize 500 vs nextjs BIG_PAGE 10000 mirror-gap 挂账"
+    "angular 栈不在 phase_paths 映射（写 spec 不入红无锁，映射补录挂账人裁，2026-12-06）",
+    "六仓 i18n 内核为同构复制（各仓零依赖），是否升格为 shared 生成物需人裁"
   ],
   "dont": [
-    "**--all 红先隔离复跑再定性，别改代码**——但「隔离」要核对进程表：2026-12-09 实证双 gate --all 并发时隔离复跑也超时（08:53 复跑撞正主+误发实例+挂死 vitest 三重负载），进程清净后再复跑才算隔离",
-    "后台命令必须绝对 cd（Bash cwd 跨调用漂移两次实付）；pre_bash_guard 拦 scripts/+重定向/tee 组合，gate 走 run_in_background 裸命令",
-    "模板绑定 computed 必须显式 html()（不调用=净化器剥皮 KaTeX annotation 丢失）；KaTeX CSS 只能 styles.css 顶部 @import（TS 侧 import=TS2882，@import 非置顶=invalid-@import）",
-    "整门 L4 间歇假红=负载族（87-105s 超时红，单跑恒绿；gate.json 4000 字截断无法归因用例）——别为它改代码或放宽超时（禁为门绿放宽）",
-    "--all 起 gate 前同调用 export harmonyos SDK PATH+DEVECO_SDK_HOME（否则 harmonyos L1 codelinter 必红）；saas 前端三仓+e2e L4 共占 5101/saas_test 必须串行",
-    "5201 prewarm dev server（bbg92hrxb）别杀——global-setup 复用现有进程"
+    "angular 不在 phase_paths（写 spec 自动入红）；本次新增 aria-current 行为测试触发红区，red.json 已实证再 --to green，禁 --force",
+    "ng test --watch=false 跑完不退进程输出缓冲到退出才落盘（后台零输出=假挂先疑）",
+    "pre_bash_guard 拦 scripts/+重定向/tee 组合，gate 走 run_in_background 裸命令",
+    "整门 L4 间歇假红=负载族——别为它改代码或放宽超时（禁为门绿放宽）",
+    "i18n 默认语言不追加 ?locale= 保持既有 URL 形状，?locale= 非法值忽略不 throw",
+    "Phase 1 只译 UI chrome，禁把测试/演示数据或后端契约字面量硬翻"
   ],
-  "last_gate_passed_at": "2026-12-13（1.C-5 接收端批全量门 L0-L5 exit 0）",
-  "updated_at": "2026-12-14"
+  "last_gate_passed_at": "2026-12-26（六语登录镜像波 L0-L5 全绿 exit 0）",
+  "updated_at": "2026-12-26"
 }
