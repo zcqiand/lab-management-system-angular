@@ -14,44 +14,30 @@ import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { EmptyStateComponent } from "../../ui/empty-state.component";
+import { t } from "../../../i18n";
 import { SummaryService } from "../../../api/endpoints/summary/summary.service";
 import { compactParams } from "../../../api/params";
 import type { SummaryData } from "../../../api/endpoints/model/summaryData";
 import type { DashboardStats } from "../../../api/endpoints/model/dashboardStats";
 import type { DashboardStatsFunnelByStage } from "../../../api/endpoints/model/dashboardStatsFunnelByStage";
 
-/** flowStatus → 中文标签（表内 Badge 文本，react STATUS_LABEL 1:1）。 */
-const STATUS_LABEL: Record<string, string> = {
-  receiving: "接样",
-  task_assignment: "任务分配",
-  data_entry: "数据录入",
-  review: "审核",
-  approval: "批准",
-  issuance: "发放",
-  archived: "归档",
-  completed: "已完成",
-};
+// 流程状态 / 漏斗段 / 材质显示名走 dash.* 六语目录（2026-12-28 内页波 R-C；
+// 本地 zh 字面 map 退役——模板/方法内 t() 即时取译，OnPush signal 语义）。
 
 /** REQ-2026-017 I03/I04：与 nextjs SummaryPage 同款常量（key 顺序即漏斗段序）。 */
-const FUNNEL_LABELS: Array<{
-  key: keyof DashboardStatsFunnelByStage;
-  label: string;
-}> = [
-  { key: "pending_collect", label: "待取样" },
-  { key: "received", label: "已收样" },
-  { key: "testing", label: "试验中" },
-  { key: "reporting", label: "报告编制" },
-  { key: "reviewing", label: "待审核" },
-  { key: "issued", label: "已签发" },
+const FUNNEL_LABELS: Array<{ key: keyof DashboardStatsFunnelByStage }> = [
+  { key: "pending_collect" },
+  { key: "received" },
+  { key: "testing" },
+  { key: "reporting" },
+  { key: "reviewing" },
+  { key: "issued" },
 ];
 
-const MATERIAL_LABELS: Array<{
-  key: "concrete" | "rebar" | "sand";
-  label: string;
-}> = [
-  { key: "concrete", label: "混凝土" },
-  { key: "rebar", label: "钢筋" },
-  { key: "sand", label: "砂石" },
+const MATERIAL_LABELS: Array<{ key: "concrete" | "rebar" | "sand" }> = [
+  { key: "concrete" },
+  { key: "rebar" },
+  { key: "sand" },
 ];
 
 /** 合格率小数 → "97.5%" 形状。 */
@@ -70,24 +56,24 @@ function pct(n: number): string {
     } @else {
       <div class="stack" data-fn="M05.F01.I01">
         <div class="card">
-          <h2>报告汇总</h2>
-          <p class="desc">M05.F01 报告汇总表（按报告类别 categoryCode 过滤）</p>
+          <h2>{{ t("dash.summaryTitle") }}</h2>
+          <p class="desc">{{ t("dash.summaryDesc") }}</p>
 
           <div class="filter-row">
             <div>
-              <label for="categoryCode">报告类别</label>
+              <label for="categoryCode">{{ t("dash.categoryLabel") }}</label>
               <select
                 id="categoryCode"
                 name="categoryCode"
                 [ngModel]="categoryCode()"
                 (ngModelChange)="categoryCode.set($event); load()"
               >
-                <option value="ALL">全部</option>
-                <option value="RC">建材检测（RC）</option>
-                <option value="ST">主体结构（ST）</option>
-                <option value="MT">钢结构（MT）</option>
-                <option value="AD">建筑节能（AD）</option>
-                <option value="ID">室内环境（ID）</option>
+                <option value="ALL">{{ t("dash.category.all") }}</option>
+                <option value="RC">{{ t("dash.category.rc") }}</option>
+                <option value="ST">{{ t("dash.category.st") }}</option>
+                <option value="MT">{{ t("dash.category.mt") }}</option>
+                <option value="AD">{{ t("dash.category.ad") }}</option>
+                <option value="ID">{{ t("dash.category.id") }}</option>
               </select>
             </div>
           </div>
@@ -98,7 +84,10 @@ function pct(n: number): string {
 
           @if (!loading() && data(); as d) {
             @if (d.rows.length === 0) {
-              <app-empty-state title="暂无报告" descriptionText="该类别下还没有接样单" />
+              <app-empty-state
+                [title]="t('dash.noReports')"
+                [descriptionText]="t('dash.noReportsDesc')"
+              />
             } @else {
               <table>
                 <thead>
@@ -115,14 +104,15 @@ function pct(n: number): string {
                         <td>
                           @if (c.key === "flowStatus") {
                             <span class="badge">{{
-                              STATUS_LABEL[strOf(row[c.key] ?? "")] ??
-                                (strOf(row[c.key] ?? "") || "-")
+                              statusLabel(strOf(row[c.key] ?? ""))
                             }}</span>
                           } @else if (c.key === "result") {
                             @if (row[c.key] === "qualified") {
-                              <span class="badge">合格</span>
+                              <span class="badge">{{ t("flow.result.pass") }}</span>
                             } @else if (row[c.key] === "unqualified") {
-                              <span class="badge badge-destructive">不合格</span>
+                              <span class="badge badge-destructive">{{
+                                t("flow.result.fail")
+                              }}</span>
                             } @else {
                               -
                             }
@@ -140,7 +130,7 @@ function pct(n: number): string {
 
           <div class="muted">
             @if (data(); as d) {
-              共 {{ d.rows.length }} 条 — {{ d.summaryName }}
+              {{ t("dash.totalLine", { count: d.rows.length, name: d.summaryName }) }}
             }
           </div>
         </div>
@@ -148,56 +138,75 @@ function pct(n: number): string {
         <!-- @entry M05.F01.I02 仪表盘统计卡片 -->
         <div class="grid grid5" data-fn="M05.F01.I02">
           <div class="card">
-            <div class="stat-label">合同数</div>
+            <div class="stat-label">{{ t("dash.contractCount") }}</div>
             <div class="stat-value">{{ stats()?.contractCount ?? "-" }}</div>
           </div>
           <div class="card">
-            <div class="stat-label">接样数</div>
+            <div class="stat-label">{{ t("dash.receiptCount") }}</div>
             <div class="stat-value">{{ stats()?.receiptCount ?? "-" }}</div>
           </div>
           <div class="card">
-            <div class="stat-label">样品数</div>
+            <div class="stat-label">{{ t("dash.sampleCount") }}</div>
             <div class="stat-value">{{ stats()?.sampleCount ?? "-" }}</div>
           </div>
           <div class="card">
-            <div class="stat-label">待办任务</div>
+            <div class="stat-label">{{ t("dash.pendingTaskCount") }}</div>
             <div class="stat-value stat-amber">
               {{ stats()?.pendingTaskCount ?? "-" }}
             </div>
           </div>
           <div class="card">
-            <div class="stat-label">按状态分布</div>
+            <div class="stat-label">{{ t("dash.byStatus") }}</div>
             <div class="status-list">
-              <div>草稿：{{ stats()?.reportCountByStatus?.draft ?? 0 }}</div>
-              <div>审核中：{{ stats()?.reportCountByStatus?.reviewing ?? 0 }}</div>
-              <div>已发：{{ stats()?.reportCountByStatus?.issued ?? 0 }}</div>
+              <div>
+                {{
+                  t("dash.draftCount", {
+                    count: stats()?.reportCountByStatus?.draft ?? 0,
+                  })
+                }}
+              </div>
+              <div>
+                {{
+                  t("dash.reviewingCount", {
+                    count: stats()?.reportCountByStatus?.reviewing ?? 0,
+                  })
+                }}
+              </div>
+              <div>
+                {{
+                  t("dash.issuedCount", {
+                    count: stats()?.reportCountByStatus?.issued ?? 0,
+                  })
+                }}
+              </div>
             </div>
           </div>
         </div>
 
         <!-- —— @entry M05.F01.I03 核心指标卡（REQ-2026-017，镜像 nextjs SummaryPage）—— -->
         <section class="stack" data-fn="M05.F01.I03" data-testid="dashboard-metrics">
-          <h2 class="section-title">核心指标</h2>
+          <h2 class="section-title">{{ t("dash.metricsTitle") }}</h2>
           <div class="grid grid3">
             <div class="card" data-testid="metric-today-tests">
-              <div class="stat-label">今日试验总数</div>
+              <div class="stat-label">{{ t("dash.todayTests") }}</div>
               <div class="stat-value">
                 {{ stats()?.todayTestCount ?? "—" }}
-                <span class="muted-sm">项</span>
+                <span class="muted-sm">{{ t("dash.unit") }}</span>
               </div>
             </div>
             <div class="card" data-testid="metric-output">
-              <div class="stat-label">报告产出量</div>
+              <div class="stat-label">{{ t("dash.reportOutput") }}</div>
               @if (stats(); as s) {
                 <div class="status-list" data-testid="metric-output-detail">
                   <div>
-                    已生成：<b>{{ s.reportOutputByStatus.generated }}</b>
+                    {{ t("dash.generated") }}<b>{{ s.reportOutputByStatus.generated }}</b>
                   </div>
                   <div>
-                    待审核：<b>{{ s.reportOutputByStatus.pending }}</b>
+                    {{ t("dash.pendingReview")
+                    }}<b>{{ s.reportOutputByStatus.pending }}</b>
                   </div>
                   <div>
-                    已签发：<b>{{ s.reportOutputByStatus.issued }}</b>
+                    {{ t("dash.issued") }}<b>{{ s.reportOutputByStatus.issued }}</b>
                   </div>
                 </div>
               } @else {
@@ -205,12 +214,12 @@ function pct(n: number): string {
               }
             </div>
             <div class="card" data-testid="metric-qualified-rate">
-              <div class="stat-label">检测合格率</div>
+              <div class="stat-label">{{ t("dash.qualifiedRate") }}</div>
               @if (stats(); as s) {
                 <ul class="status-list" data-testid="metric-qualified-detail">
                   @for (m of MATERIAL_LABELS; track m.key) {
                     <li>
-                      {{ m.label }}：<b>{{
+                      {{ t("dash.material." + m.key) }}：<b>{{
                         pct(s.qualifiedRateByMaterial[m.key].rate)
                       }}</b>
                       <span class="muted-sm">
@@ -230,11 +239,13 @@ function pct(n: number): string {
 
         <!-- —— @entry M05.F01.I04 任务状态漏斗（REQ-2026-017，镜像 nextjs SummaryPage）—— -->
         <section class="stack" data-fn="M05.F01.I04" data-testid="dashboard-funnel">
-          <h2 class="section-title">试验任务状态</h2>
+          <h2 class="section-title">{{ t("dash.funnelTitle") }}</h2>
           @if (stats(); as s) {
             <div class="card">
               @if (funnelTotal(s.funnelByStage) === 0) {
-                <div class="muted" data-testid="funnel-empty">当前无任务</div>
+                <div class="muted" data-testid="funnel-empty">
+                  {{ t("dash.noTasks") }}
+                </div>
               } @else {
                 <div class="funnel-bars stack" data-testid="funnel-bars">
                   @for (st of FUNNEL_LABELS; track st.key; let i = $index) {
@@ -242,7 +253,7 @@ function pct(n: number): string {
                       class="funnel-stage"
                       [attr.data-testid]="'funnel-stage-' + st.key"
                     >
-                      <div class="stage-label">{{ st.label }}</div>
+                      <div class="stage-label">{{ t("dash.stage." + st.key) }}</div>
                       <div class="stage-bar">
                         <div
                           class="stage-fill"
@@ -254,18 +265,20 @@ function pct(n: number): string {
                             )
                           "
                         ></div>
-                        <div class="stage-count">{{ s.funnelByStage[st.key] }} 项</div>
+                        <div class="stage-count">
+                          {{ t("common.itemsCount", { count: s.funnelByStage[st.key] }) }}
+                        </div>
                       </div>
                     </div>
                   }
                   <div class="muted funnel-total">
-                    合计 {{ funnelTotal(s.funnelByStage) }} 项
+                    {{ t("dash.total", { count: funnelTotal(s.funnelByStage) }) }}
                   </div>
                 </div>
               }
             </div>
           } @else {
-            <div class="muted">载入中…</div>
+            <div class="muted">{{ t("dash.loading") }}</div>
           }
         </section>
       </div>
@@ -449,7 +462,7 @@ function pct(n: number): string {
   ],
 })
 export class SummaryListComponent {
-  protected readonly STATUS_LABEL = STATUS_LABEL;
+  readonly t = t;
   protected readonly FUNNEL_LABELS = FUNNEL_LABELS;
   protected readonly MATERIAL_LABELS = MATERIAL_LABELS;
   protected readonly pct = pct;
@@ -457,6 +470,21 @@ export class SummaryListComponent {
   /** 模板禁直调全局（String/Number 同坑）：单元格值 → 字符串。 */
   protected strOf(v: unknown): string {
     return String(v);
+  }
+
+  /** 流程状态 Badge 显示名（dash.status.* 六语目录；未知值回退原值/“-”）。 */
+  protected statusLabel(v: string): string {
+    const map: Record<string, string> = {
+      receiving: t("dash.status.receiving"),
+      task_assignment: t("dash.status.task_assignment"),
+      data_entry: t("dash.status.data_entry"),
+      review: t("dash.status.review"),
+      approval: t("dash.status.approval"),
+      issuance: t("dash.status.issuance"),
+      archived: t("dash.status.archived"),
+      completed: t("dash.status.completed"),
+    };
+    return map[v] ?? (v || "-");
   }
 
   private readonly api = inject(SummaryService);
@@ -492,7 +520,9 @@ export class SummaryListComponent {
       await Promise.all([
         summaryP.catch((e: unknown) => {
           this.data.set(null);
-          this.error.set((e as { message?: string }).message || "汇总加载失败");
+          this.error.set(
+            (e as { message?: string }).message || t("dash.summaryLoadFailed"),
+          );
         }),
         statsP.catch(() => undefined),
       ]);

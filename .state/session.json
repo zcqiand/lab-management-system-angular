@@ -1,35 +1,36 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "六语内页波 R-B（字典/合同）收官落账——全门 L0-L5 exit 0（222 tests），提交后推进 R-C",
+  "current_task": "六语内页波 R-C 收官落账——全门 L0-L5 门禁全绿（2026-12-28），phase 红→绿翻转入批挂账，提交后推进 R-D1",
   "done": [
     "登录镜像波收官（9d237bb，2026-12-26）",
-    "R-A 目录三件 + 接线四组件（PageLoading/TenantSwitcher/AppShell/SidebarNav）+ 6 例 spec，全门 exit 0（216 tests）；提交 d0b4b82",
-    "R-B 目录两件：inner-dict-messages.ts（27 dict.*，逐字 react，零本仓化）/ inner-contracts-messages.ts（43 contracts.*，两键本仓化 委托日期：col.signedDate/field.entrustedDate）；inner-messages.ts 合流 DICT+CONTRACTS",
-    "R-B 接线：CategoryDictList（新建/树头/未分类/空态/拖拽 aria/编辑删除/错误回退；**弹窗标题改 ENTITY_KEY 目录键译文，退役 title().replace 派生**）+ Form/Confirm 弹窗 + 4 字典页 wrapper [title]=t；ContractsList（标题/筛选/表头/状态徽标/（无数据）/弹窗 16 字段+状态+保存创建）——「确认删除」无正典键保持字面量；common.* 键随接线复用",
-    "R-B 测试 inner-i18n-rb.spec.ts 6 例绿（双目录 zh-CN 逐字断言含本仓化两键 + en 正典 + 六语键集 + 双确认弹窗 MAT_DIALOG_DATA/MatDialogRef stub 挂载双语重译；不挂功能 ID，1.A⑯ 先例）",
-    "全门 L0-L5 exit 0（222 tests，2026-12-28）；CHANGELOG R-B 条目落账；phase lock 全程正门零 --force（红证 16:53 → 出红写实现 → spec 修 stub 二度入红 → L4 真红 NG0201 取证 17:08 → 全门绿 → 凭证出红）"
+    "R-A 目录三件 + 接线四组件 + 6 例 spec，全门 exit 0（216 tests）；提交 d0b4b82",
+    "R-B 全收官（提交 1259925）：目录两件（dict 27 键零本仓化 / contracts 43 键两键本仓化 委托日期）+ 接线 8 文件 + 6 例 spec，全门 exit 0（222 tests）",
+    "R-C 目录三件：inner-flow-messages.ts（44 flow.*，逐字 react，零本仓化）/ inner-task-report-messages.ts（18 task./report.*，两键本仓化 task.title=任务分配、report.archive.submit=归档完成，zh-TW 随本仓语义 任務分配/歸檔完成）/ inner-dashboard-messages.ts（56 dash.*，逐字 react，零本仓化——dash.summaryDesc 与正典同文，vue 仓的本仓化不适用本仓）；inner-messages.ts 合流 FLOW+TASK_REPORT+DASHBOARD",
+    "R-C 接线 11 文件：report-phase-page（搜索/全选 aria/表头委托书编号+检测结果+操作/合格不合格/flowStageLabel/退回/退回弹窗 prevStageLabel 改目录代理）+ 4 报告 wrapper（[title]/[submitLabel] 改 report.* 键绑定，副题无键不动）+ task-assignment-list（task.title/搜索/加载中/委托书编号/操作/待安排/安排/取消任务/弹窗 task.dialogTitle+assignee+plannedDate+placeholder+save，星号放模板；表头 检测人员/计划日期 vue 同款不接线）+ summary-list（dash.* 全接线：STATUS_LABEL→statusLabel() 方法内 t() 即时取译、未知值回退原值/-，FUNNEL/MATERIAL 收缩 key-only 数组，共N条 dash.totalLine、阶段计数 common.itemsCount、合计 dash.total）+ flow-labels.ts 增 flowStageLabel 六语代理（FLOW_STAGE_LABELS zh map 保留，data-entry/receipts 未接线 R-D1 随波退役）",
+    "测试 inner-i18n-rc.spec.ts 7 例绿（三目录 zh-CN 逐字 + en 正典 + 六语键集对齐 + flowStageLabel 双语即时重译；不挂功能 ID，1.A⑯ 先例）",
+    "全门 L0-L5 门禁全绿（2026-12-28）；CHANGELOG R-C 条目落账；**phase lock 流程注记：spec 修复（import 深度 ../lib）发生在绿期→二度入红→全门绿跑焚证不翻 phase=卡红区，残余改动=纯修测试类，--force 人批挂账（vue R-C 同例）**"
   ],
   "next": [
-    "提交 R-B 批（i18n 目录 3 文件 + 接线 8 文件 + spec + CHANGELOG + session.json），message 形如 feat(i18n): 六语内页波 R-B——字典/合同页词条与接线（2026-12-28，镜像 lab-react R-B）",
-    "R-C：inner-flow 44 + inner-task-report 18 + inner-dashboard 56 目录 → 接线 report-phase-page.ts + report-{approve,archive,issue,review}-page.ts + task-assignment-list.ts + summary-list.ts + dashboard-page.ts；退役 src/app/lib/flow-labels.ts 本地 zh 映射（vue R-C 同款）",
-    "R-D1：inner-receipt-list 17 + inner-receipt-detail 51 目录 → 接线 receipts-list.ts + receipt-detail.ts；**维护 receipts-list.anchors.spec.ts 源级正则护栏改目录键调用**（vue R-D1 同款，勿挂 skip）"
+    "【人批件】交互式跑 `python scripts/phase.py -p lab-management-system-angular --to green --force`（残余改动=本批 spec import 路径修复，纯修测试类，全门绿在案）→ 翻 green 后提交 R-C 批（目录 3 新件 + flow-labels + 接线 9 文件 + spec + CHANGELOG + session.json + .state/phase.json），message 形如 feat(i18n): 六语内页批 R-C——流程/任务/报告/汇总页词条与接线（2026-12-28，镜像 lab-react R-C）",
+    "R-D1：inner-receipt-list 17 + inner-receipt-detail 51 两目录 → 接线 receipts-list.ts + receipt-detail.ts；**receipts-list.anchors.spec.ts 守卫 regex 代理 zh 字面量→目录键调用**（vue R-D1 同款，勿挂 skip）；data-entry/receipts 消费 FLOW_STAGE_LABELS zh map 退役随此批",
+    "R-C 接线细节正典=lab-vue 5a95153（vue R-C+R-D1 同批）；接线原则：无正典键字面量不动、表头 检测人员/计划日期 不接线（react 表头值与本仓字面量不同文）、弹窗标签星号放模板"
   ],
   "open_questions": [
-    "六仓 i18n 内核为同构复制（各仓零依赖），是否升格为 shared 生成物需人裁"
+    "六仓 i18n 内核为同构复制（各仓零依赖），是否升格为 shared 生成物需人裁",
+    "lab-angular R-C phase=red 卡红区：残余改动=本批 spec import 修复纯修测试类，需人交互跑 `python scripts/phase.py -p lab-management-system-angular --to green --force`（ADR-0044 人批通道）"
   ],
   "dont": [
-    "裸 npx vitest run 挂不了带装饰器的组件（无 angular transform 插件→SyntaxError 套件级 0 tests）——定向跑必须 DATABASE_URL=... npx --no -- ng test --include=**/<spec>（global-setup 要显式 DATABASE_URL，值=postgresql://postgres:postgres@127.0.0.1:54321/lab_test）",
-    "i18n 目录导入别从 ../../i18n 取域目录符号——index.ts 只再导出 messages 符号，从 inner-*-messages.ts 直导",
+    "裸 npx vitest run 挂不了带装饰器的 angular 组件（无 angular transform 插件→SyntaxError 套件级 0 tests）——定向跑必须 DATABASE_URL=... npx --no -- ng test --include=**/<spec>（global-setup 要显式 DATABASE_URL，值=postgresql://postgres:postgres@127.0.0.1:54321/lab_test）",
+    "i18n 域目录符号从 src/i18n/inner-*-messages.ts 直导（index.ts 只再导出 messages 符号）；app-shell 到 lib 是 ../lib（up 1 级）非 ../../lib——本批 spec import 深度写错实付一次红",
     "弹窗组件直接 mount 须 stub MAT_DIALOG_DATA + MatDialogRef 两 provider（缺一 NG0201）",
-    "page wrapper（src/app/pages/）import t 相对路径是 ../../i18n（up 2 级），features/ 下是 ../../../i18n——写错编译红",
-    "phase lock：angular 写 tests 路径即自动入红（in phase_paths）；出红正门=spec 先行→L4 真红取证→凭证 --to green（非交互可用）；红证只认 evidence_at > phase.since，绿门跑过红证即焚——绿后补写测试再全绿会卡红区等人 --force，spec 修复尽量与取证同一红期完成",
+    "page wrapper（src/app/pages/）import t 相对路径 ../../i18n（up 2 级），features/ 下 ../../../i18n（up 3 级）",
+    "phase lock：写 tests 路径自动入红（in phase_paths）；出红正门=spec 先行→L4 真红取证→凭证 --to green（非交互可用）；**红证只认 evidence_at > phase.since，绿门跑过红证即焚——绿后补写测试再全绿会卡红区等人 --force（R-C 实付，spec 修复尽量与取证同一红期完成）**",
     "ng test --watch=false 跑完不退进程输出缓冲到退出才落盘（后台零输出=假挂先疑）",
     "整门 L4 间歇假红=负载族——别为它改代码或放宽超时（禁为门绿放宽）",
     "i18n 默认语言不追加 ?locale= 保持既有 URL 形状，?locale= 非法值忽略不 throw",
     "Phase 1 只译 UI chrome，禁把测试/演示数据或后端契约字面量硬翻",
     "angular 门 L4 绿后挂死=强杀门孤儿 ng/esbuild 互卡，清孤儿即愈"
   ],
-  "last_gate_passed_at": "2026-12-28 (L0-L5 全绿, 222/222, R-B 在册)",
   "updated_at": "2026-12-28"
 }

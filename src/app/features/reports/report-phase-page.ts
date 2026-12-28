@@ -36,7 +36,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { FLOW_STAGE_LABELS } from "../../lib/flow-labels";
+import { t } from "../../../i18n";
+import { flowStageLabel } from "../../lib/flow-labels";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { compactParams } from "../../../api/params";
 import type { FlowStatus } from "../../../api/endpoints/model/flowStatus";
@@ -96,7 +97,7 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
             (keyup.enter)="load()"
           />
         </mat-form-field>
-        <button mat-button (click)="load()">搜索</button>
+        <button mat-button (click)="load()">{{ t("common.search") }}</button>
         <div class="spacer"></div>
         <!-- @entry 提交按钮（actionDataFn=act 语义 ID，由 page wrapper 透传） -->
         <button
@@ -113,7 +114,7 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
         <div class="card-head">
           <h3>{{ title() }}（{{ total() || "…" }}）</h3>
           @if (loading()) {
-            <span class="muted-xs">加载中…</span>
+            <span class="muted-xs">{{ t("common.loading") }}</span>
           }
         </div>
         <table>
@@ -124,14 +125,14 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
                   type="checkbox"
                   [checked]="allSelected()"
                   (change)="toggleAll()"
-                  aria-label="全选"
+                  [attr.aria-label]="t('common.selectAll')"
                 />
               </th>
-              <th>委托书编号</th>
+              <th>{{ t("flow.col.commissionCode") }}</th>
               <th>工程名称</th>
-              <th>检测结果</th>
+              <th>{{ t("flow.col.result") }}</th>
               <th>流程状态</th>
-              <th class="ops">操作</th>
+              <th class="ops">{{ t("common.actions") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -162,15 +163,19 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
                 <td>{{ r.projectName ?? "—" }}</td>
                 <td>
                   {{
-                    r.result === "pass" ? "合格" : r.result === "fail" ? "不合格" : "—"
+                    r.result === "pass"
+                      ? t("flow.result.pass")
+                      : r.result === "fail"
+                        ? t("flow.result.fail")
+                        : "—"
                   }}
                 </td>
                 <td class="stage">
-                  {{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}
+                  {{ flowStageLabel(r.flowStatus) }}
                 </td>
                 <td class="ops">
                   <button mat-button class="return-btn" (click)="openReturn(r)">
-                    退回
+                    {{ t("flow.action.return") }}
                   </button>
                 </td>
               </tr>
@@ -290,7 +295,8 @@ const PREV_STAGE: Record<PhaseStage, FlowStatus> = {
   ],
 })
 export class ReportPhasePageComponent {
-  protected readonly FLOW_STAGE_LABELS = FLOW_STAGE_LABELS;
+  readonly t = t;
+  readonly flowStageLabel = flowStageLabel;
 
   readonly title = input.required<string>();
   readonly subtitle = input.required<string>();
@@ -415,7 +421,7 @@ export class ReportPhasePageComponent {
       width: "28rem",
       data: {
         receipt: r,
-        prevStageLabel: FLOW_STAGE_LABELS[PREV_STAGE[this.stage()]] ?? "上一环节",
+        prevStageLabel: flowStageLabel(PREV_STAGE[this.stage()]),
       },
     });
     void firstValueFrom(ref.afterClosed()).then(async (returned) => {

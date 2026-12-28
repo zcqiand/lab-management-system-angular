@@ -17,7 +17,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { FLOW_STAGE_LABELS } from "../../lib/flow-labels";
+import { t } from "../../../i18n";
+import { flowStageLabel } from "../../lib/flow-labels";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { compactParams } from "../../../api/params";
 import type { FlowStatus } from "../../../api/endpoints/model/flowStatus";
@@ -43,7 +44,7 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
       <div class="header">
         <div>
           <!-- @entry M03.F02.I01 任务分配队列页 -->
-          <h1>任务分配</h1>
+          <h1>{{ t("task.title") }}</h1>
           <p class="desc">
             M03.F02 为接样单指定检测人员与计划日期（flowStatus=task_assignment）
           </p>
@@ -59,7 +60,7 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
 
       <div class="toolbar">
         <mat-form-field class="w56">
-          <mat-label>搜索</mat-label>
+          <mat-label>{{ t("common.search") }}</mat-label>
           <input
             matInput
             placeholder="按委托书编号搜索"
@@ -68,25 +69,25 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
             (keyup.enter)="load()"
           />
         </mat-form-field>
-        <button mat-button (click)="load()">搜索</button>
+        <button mat-button (click)="load()">{{ t("common.search") }}</button>
       </div>
 
       <div class="card">
         <div class="card-head">
           <h3>待安排接样单（{{ total() || "…" }}）</h3>
           @if (loading()) {
-            <span class="muted-xs">加载中…</span>
+            <span class="muted-xs">{{ t("common.loading") }}</span>
           }
         </div>
         <table>
           <thead>
             <tr>
-              <th>委托书编号</th>
+              <th>{{ t("flow.col.commissionCode") }}</th>
               <th>工程名称</th>
               <th>检测人员</th>
               <th>计划日期</th>
               <th>流程状态</th>
-              <th class="ops">操作</th>
+              <th class="ops">{{ t("common.actions") }}</th>
             </tr>
           </thead>
           <tbody>
@@ -104,16 +105,16 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
                 </td>
                 <td>{{ r.projectName ?? "—" }}</td>
                 <td>
-                  {{ r.assigneeName || "待安排" }}
+                  {{ r.assigneeName || t("task.unassigned") }}
                 </td>
                 <td>{{ r.plannedTestDate ?? "—" }}</td>
                 <td class="stage">
-                  {{ FLOW_STAGE_LABELS[r.flowStatus] ?? r.flowStatus }}
+                  {{ flowStageLabel(r.flowStatus) }}
                 </td>
                 <td class="ops">
                   <!-- @entry M03.F02.I01 安排按钮开弹窗 -->
                   <button mat-button (click)="openAssign(r)" data-fn="M03.F02.I01">
-                    安排
+                    {{ t("task.assign") }}
                   </button>
                   @if (r.assigneeName) {
                     <!-- @entry M03.F02.I03 任务取消（已安排的接样单「取消任务」按钮，
@@ -124,7 +125,7 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
                       (click)="cancelAssign(r)"
                       data-fn="M03.F02.I03"
                     >
-                      取消任务
+                      {{ t("task.cancel") }}
                     </button>
                   }
                 </td>
@@ -241,7 +242,8 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
   ],
 })
 export class TaskAssignmentListComponent {
-  protected readonly FLOW_STAGE_LABELS = FLOW_STAGE_LABELS;
+  readonly t = t;
+  readonly flowStageLabel = flowStageLabel;
 
   private readonly api = inject(ReceiptsService);
   private readonly dialog = inject(MatDialog);
@@ -320,7 +322,9 @@ export class TaskAssignmentListComponent {
     MatButtonModule,
   ],
   template: `
-    <h2 mat-dialog-title>任务安排 — {{ data.receipt.commissionCode }}</h2>
+    <h2 mat-dialog-title>
+      {{ t("task.dialogTitle", { code: data.receipt.commissionCode }) }}
+    </h2>
     <mat-dialog-content>
       <p class="desc">指定检测人员与计划检测日期。</p>
       @if (saveError(); as err) {
@@ -328,17 +332,17 @@ export class TaskAssignmentListComponent {
       }
       <div class="fields">
         <mat-form-field>
-          <mat-label>检测人员 *</mat-label>
+          <mat-label>{{ t("task.assignee") }} *</mat-label>
           <input
             matInput
             name="assigneeName"
-            placeholder="如：张三"
+            [placeholder]="t('task.assigneePlaceholder')"
             [value]="assigneeName()"
             (input)="assigneeName.set($any($event.target).value)"
           />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>计划检测日期 *</mat-label>
+          <mat-label>{{ t("task.plannedDate") }} *</mat-label>
           <input
             matInput
             name="plannedTestDate"
@@ -357,7 +361,7 @@ export class TaskAssignmentListComponent {
         [disabled]="saving() || !assigneeName().trim() || !plannedTestDate()"
         data-fn="M03.F02.I02"
       >
-        保存
+        {{ t("common.save") }}
       </button>
     </mat-dialog-actions>
   `,
@@ -393,6 +397,8 @@ export class TaskAssignDialogComponent {
 
   private readonly api = inject(ReceiptsService);
 
+  readonly t = t;
+
   readonly saving = signal(false);
   readonly saveError = signal<string | null>(null);
   readonly assigneeName = signal(this.data.receipt.assigneeName ?? "");
@@ -414,7 +420,7 @@ export class TaskAssignDialogComponent {
       );
       this.ref.close(true);
     } catch (err) {
-      this.saveError.set((err as { message?: string }).message || "保存失败");
+      this.saveError.set((err as { message?: string }).message || t("common.saveFailed"));
     } finally {
       this.saving.set(false);
     }

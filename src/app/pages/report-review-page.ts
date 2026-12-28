@@ -4,6 +4,7 @@
 //   viewDataFn=I02 查看详情面（委托书编号链接）；actionDataFn=I07 act 语义
 //   （审核通过/退回按钮族），原 i02DataFn 错挂批次提交钮已退役。
 import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { t } from "../../i18n";
 import { ReportPhasePageComponent } from "../features/reports/report-phase-page";
 
 @Component({
@@ -13,10 +14,10 @@ import { ReportPhasePageComponent } from "../features/reports/report-phase-page"
   imports: [ReportPhasePageComponent],
   template: `
     <app-report-phase-page
-      title="报告审核"
+      [title]="t('report.review.title')"
       subtitle="审核通过后进入报告批准（flowStatus=review）"
       stage="review"
-      submitLabel="审核通过"
+      [submitLabel]="t('report.review.submit')"
       i01DataFn="M03.F05.I01"
       viewDataFn="M03.F05.I02"
       actionDataFn="M03.F05.I07"
@@ -26,4 +27,6 @@ import { ReportPhasePageComponent } from "../features/reports/report-phase-page"
 // @entry M03.F05.I01 审核队列
 // @entry M03.F05.I02 查看详情面（viewDataFn 透传 ReportPhasePage）
 // @entry M03.F05.I07 审核通过按钮（actionDataFn 透传 ReportPhasePage）
-export class ReportReviewPageComponent {}
+export class ReportReviewPageComponent {
+  readonly t = t;
+}
