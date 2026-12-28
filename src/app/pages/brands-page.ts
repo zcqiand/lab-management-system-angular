@@ -1,6 +1,7 @@
 // BrandsPage — 薄 wrapper（react src/pages/BrandsPage.tsx 1:1 转写）。
 // M04.F09 牌号维护 — CategoryDictList endpoint=/brands（saas 菜单 m-brands）。
 import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { t } from "../../i18n";
 import { CategoryDictListComponent } from "../features/dicts/category-dict-list";
 
 @Component({
@@ -11,7 +12,7 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
   template: `
     <app-category-dict-list
       endpoint="/brands"
-      title="牌号维护"
+      [title]="t('dict.brands.title')"
       dataFn="M04.F09.I01"
       createDataFn="M04.F09.I02"
       editDataFn="M04.F09.I03"
@@ -19,4 +20,6 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
     />
   `,
 })
-export class BrandsPageComponent {}
+export class BrandsPageComponent {
+  readonly t = t;
+}

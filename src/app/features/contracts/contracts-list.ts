@@ -23,6 +23,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
+import { t } from "../../../i18n";
 import { ContractsService } from "../../../api/endpoints/contracts/contracts.service";
 import { compactParams } from "../../../api/params";
 import type { Contract } from "../../../api/endpoints/model/contract";
@@ -72,12 +73,12 @@ const EMPTY_BODY: ContractBody = {
       } @else {
         <div class="header">
           <div>
-            <h1>合同管理</h1>
-            <p class="desc">M02.F01 合同 CRUD 与工程信息维护</p>
+            <h1>{{ t("contracts.title") }}</h1>
+            <p class="desc">{{ t("contracts.subtitle") }}</p>
           </div>
           <!-- @entry M02.F01.I02 新建合同按钮 -->
           <button mat-button (click)="openCreate()" data-fn="M02.F01.I02">
-            新建合同
+            {{ t("contracts.new") }}
           </button>
         </div>
 
@@ -91,46 +92,46 @@ const EMPTY_BODY: ContractBody = {
             [value]="status()"
             (change)="status.set($any($event.target).value)"
           >
-            <option value="">全部状态</option>
-            <option value="active">在用</option>
-            <option value="archived">已归档</option>
+            <option value="">{{ t("contracts.filters.allStatuses") }}</option>
+            <option value="active">{{ t("contracts.filters.active") }}</option>
+            <option value="archived">{{ t("contracts.filters.archived") }}</option>
           </select>
           <mat-form-field class="w56">
-            <mat-label>搜索</mat-label>
+            <mat-label>{{ t("common.search") }}</mat-label>
             <input
               matInput
-              placeholder="按合同编号 / 项目名称搜索"
+              [placeholder]="t('contracts.filters.searchPlaceholder')"
               [value]="keyword()"
               (input)="keyword.set($any($event.target).value)"
               (keyup.enter)="load()"
             />
           </mat-form-field>
-          <button mat-button (click)="load()">搜索</button>
+          <button mat-button (click)="load()">{{ t("common.search") }}</button>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <h3>合同列表（{{ total() || "…" }}）</h3>
+            <h3>{{ t("contracts.listTitle", { total: total() || "…" }) }}</h3>
             @if (loading()) {
-              <span class="muted-xs">加载中…</span>
+              <span class="muted-xs">{{ t("common.loading") }}</span>
             }
           </div>
           <table>
             <thead>
               <tr>
-                <th>合同编号</th>
-                <th>项目名称</th>
-                <th>委托单位</th>
-                <th>见证人</th>
-                <th>状态</th>
-                <th>委托日期</th>
-                <th class="ops">操作</th>
+                <th>{{ t("contracts.col.code") }}</th>
+                <th>{{ t("contracts.col.projectName") }}</th>
+                <th>{{ t("contracts.col.clientUnit") }}</th>
+                <th>{{ t("contracts.col.witness") }}</th>
+                <th>{{ t("common.status") }}</th>
+                <th>{{ t("contracts.col.signedDate") }}</th>
+                <th class="ops">{{ t("common.actions") }}</th>
               </tr>
             </thead>
             <tbody>
               @if (items().length === 0) {
                 <tr>
-                  <td colspan="7" class="empty">（无数据）</td>
+                  <td colspan="7" class="empty">{{ t("contracts.noData") }}</td>
                 </tr>
               }
               @for (c of items(); track c.id) {
@@ -141,19 +142,23 @@ const EMPTY_BODY: ContractBody = {
                   <td>{{ c.witness }}</td>
                   <td>
                     <span class="badge" [class.archived]="c.status !== 'active'">{{
-                      c.status === "active" ? "在用" : "已归档"
+                      c.status === "active"
+                        ? t("contracts.status.active")
+                        : t("contracts.status.archived")
                     }}</span>
                   </td>
                   <td class="muted-xs">{{ c.entrustedDate ?? "—" }}</td>
                   <td class="ops">
-                    <button mat-button (click)="openEdit(c)">编辑</button>
+                    <button mat-button (click)="openEdit(c)">
+                      {{ t("common.edit") }}
+                    </button>
                     <button
                       mat-button
                       class="danger"
                       (click)="askDelete(c)"
                       data-fn="M02.F01.I03"
                     >
-                      删除
+                      {{ t("common.delete") }}
                     </button>
                   </td>
                 </tr>
@@ -286,6 +291,8 @@ export class ContractsListComponent {
   private readonly api = inject(ContractsService);
   private readonly dialog = inject(MatDialog);
 
+  readonly t = t;
+
   readonly items = signal<Contract[]>([]);
   readonly total = signal(0);
   readonly status = signal("");
@@ -354,7 +361,7 @@ export class ContractsListComponent {
       } catch (err) {
         // react toast.error 语义等价：错误可见不吞（console 仅留档）
         console.error("delete failed:", err);
-        this.error.set((err as { message?: string }).message || "删除失败");
+        this.error.set((err as { message?: string }).message || t("common.deleteFailed"));
       }
     });
   }
@@ -375,14 +382,18 @@ export class ContractsListComponent {
   ],
   template: `
     <h2 mat-dialog-title>
-      {{ data.editing ? "编辑合同 " + data.editing.contractCode : "新建合同" }}
+      {{
+        data.editing
+          ? t("contracts.editTitleWithCode", { code: data.editing.contractCode })
+          : t("contracts.createTitle")
+      }}
     </h2>
     <mat-dialog-content>
       <p class="desc">
         @if (data.editing) {
-          修改合同字段后保存。
+          {{ t("contracts.editDesc") }}
         } @else {
-          创建一条合同记录（带 * 字段必填）。
+          {{ t("contracts.createDesc") }}
         }
       </p>
       @if (saveError(); as err) {
@@ -390,27 +401,27 @@ export class ContractsListComponent {
       }
       <div class="grid2">
         <mat-form-field>
-          <mat-label>合同编号 *</mat-label>
+          <mat-label>{{ t("contracts.field.code") }}</mat-label>
           <input matInput name="contractCode" [(ngModel)]="body.contractCode" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>委托单位 *</mat-label>
+          <mat-label>{{ t("contracts.field.clientUnit") }}</mat-label>
           <input matInput name="clientUnit" [(ngModel)]="body.clientUnit" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>项目名称 *</mat-label>
+          <mat-label>{{ t("contracts.field.projectName") }}</mat-label>
           <input matInput name="projectName" [(ngModel)]="body.projectName" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>项目地点</mat-label>
+          <mat-label>{{ t("contracts.field.projectLocation") }}</mat-label>
           <input matInput name="projectLocation" [(ngModel)]="body.projectLocation" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>施工单位 *</mat-label>
+          <mat-label>{{ t("contracts.field.constructionUnit") }}</mat-label>
           <input matInput name="constructionUnit" [(ngModel)]="body.constructionUnit" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>检测专项</mat-label>
+          <mat-label>{{ t("contracts.field.specialty") }}</mat-label>
           <input
             matInput
             name="inspectionSpecialtyCode"
@@ -418,59 +429,59 @@ export class ContractsListComponent {
           />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>建设单位</mat-label>
+          <mat-label>{{ t("contracts.field.buildingUnit") }}</mat-label>
           <input matInput name="buildingUnit" [(ngModel)]="body.buildingUnit" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>监理单位</mat-label>
+          <mat-label>{{ t("contracts.field.supervisorUnit") }}</mat-label>
           <input matInput name="supervisorUnit" [(ngModel)]="body.supervisorUnit" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>检测人</mat-label>
+          <mat-label>{{ t("contracts.field.inspectionPerson") }}</mat-label>
           <input matInput name="inspectionPerson" [(ngModel)]="body.inspectionPerson" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>检测人电话</mat-label>
+          <mat-label>{{ t("contracts.field.inspectionPhone") }}</mat-label>
           <input matInput name="inspectionPhone" [(ngModel)]="body.inspectionPhone" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>见证单位 *</mat-label>
+          <mat-label>{{ t("contracts.field.witnessUnit") }}</mat-label>
           <input matInput name="witnessUnit" [(ngModel)]="body.witnessUnit" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>见证人 *</mat-label>
+          <mat-label>{{ t("contracts.field.witness") }}</mat-label>
           <input matInput name="witness" [(ngModel)]="body.witness" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>见证人电话</mat-label>
+          <mat-label>{{ t("contracts.field.witnessPhone") }}</mat-label>
           <input matInput name="witnessPhone" [(ngModel)]="body.witnessPhone" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>联系人</mat-label>
+          <mat-label>{{ t("contracts.field.contactPerson") }}</mat-label>
           <input matInput name="contactPerson" [(ngModel)]="body.contactPerson" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>联系人电话</mat-label>
+          <mat-label>{{ t("contracts.field.contactPhone") }}</mat-label>
           <input matInput name="contactPhone" [(ngModel)]="body.contactPhone" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>委托日期 (YYYY-MM-DD)</mat-label>
+          <mat-label>{{ t("contracts.field.entrustedDate") }}</mat-label>
           <input matInput name="entrustedDate" [(ngModel)]="body.entrustedDate" />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>状态</mat-label>
+          <mat-label>{{ t("common.status") }}</mat-label>
           <mat-select name="status" [(ngModel)]="body.status">
-            <mat-option value="active">在用</mat-option>
-            <mat-option value="archived">已归档</mat-option>
+            <mat-option value="active">{{ t("contracts.status.active") }}</mat-option>
+            <mat-option value="archived">{{ t("contracts.status.archived") }}</mat-option>
           </mat-select>
         </mat-form-field>
       </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="ref.close(false)">取消</button>
+      <button mat-button (click)="ref.close(false)">{{ t("common.cancel") }}</button>
       <!-- @entry M02.F01.I02 表单内保存（新建/编辑共用同一按钮） -->
       <button mat-button (click)="submit()" data-fn="M02.F01.I02">
-        {{ data.editing ? "保存" : "创建" }}
+        {{ data.editing ? t("common.save") : t("common.create") }}
       </button>
     </mat-dialog-actions>
   `,
@@ -507,6 +518,8 @@ export class ContractFormDialogComponent {
   readonly ref = inject<MatDialogRef<ContractFormDialogComponent, boolean>>(MatDialogRef);
 
   private readonly api = inject(ContractsService);
+
+  readonly t = t;
 
   readonly saveError = signal<string | null>(null);
 
@@ -545,7 +558,7 @@ export class ContractFormDialogComponent {
       }
       this.ref.close(true);
     } catch (err) {
-      this.saveError.set((err as { message?: string }).message || "保存失败");
+      this.saveError.set((err as { message?: string }).message || t("common.saveFailed"));
     }
   }
 }
@@ -557,12 +570,12 @@ export class ContractFormDialogComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatDialogModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>删除合同</h2>
+    <h2 mat-dialog-title>{{ t("contracts.deleteTitle") }}</h2>
     <mat-dialog-content>
-      <p>确认删除合同 {{ data.code }}？此操作不可撤销。</p>
+      <p>{{ t("contracts.deleteConfirm", { code: data.code }) }}</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="ref.close(false)">取消</button>
+      <button mat-button (click)="ref.close(false)">{{ t("common.cancel") }}</button>
       <button mat-button class="danger" (click)="ref.close(true)">确认删除</button>
     </mat-dialog-actions>
   `,
@@ -578,4 +591,6 @@ export class ContractConfirmDialogComponent {
   readonly data: { code: string } = inject(MAT_DIALOG_DATA);
   readonly ref =
     inject<MatDialogRef<ContractConfirmDialogComponent, boolean>>(MatDialogRef);
+
+  readonly t = t;
 }

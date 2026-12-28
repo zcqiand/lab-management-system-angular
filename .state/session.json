@@ -1,35 +1,35 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "六语内页波 R-A（壳层/共享组件）收官落账——全门 L0-L5 exit 0（216 tests），提交后推进 R-B",
+  "current_task": "六语内页波 R-B（字典/合同）收官落账——全门 L0-L5 exit 0（222 tests），提交后推进 R-C",
   "done": [
     "登录镜像波收官（9d237bb，2026-12-26）",
-    "R-A 目录三件：src/i18n/inner-common-messages.ts（38 common.*）/ inner-shell-messages.ts（34 shell/sidebar/tenant/console/catchall）/ inner-messages.ts（merge 导出 INNER_MESSAGES，R-B/C/D1 域随波追加）；messages.ts 六语表 spread ...INNER_MESSAGES[<locale>]",
-    "R-A 零本仓化：shell.logout=「登出」与 react 正典同文（vue 仓「退出登录」才本仓化）",
-    "R-A 接线四组件：PageLoading / TenantSwitcher / AppShell / SidebarNav.html（aria+title+占位符；data-fn M01.F05.I04、M01.F04.I01 未动）",
-    "R-A 测试 src/app/app-shell/inner-i18n-shell.spec.ts 6 例绿（目录断言+六语键集+三组件双语挂载；不挂功能 ID，1.A⑯ 先例）",
-    "全量门 L0-L5 exit 0（2026-12-28，216 tests）；CHANGELOG R-A 条目落账"
+    "R-A 目录三件 + 接线四组件（PageLoading/TenantSwitcher/AppShell/SidebarNav）+ 6 例 spec，全门 exit 0（216 tests）；提交 d0b4b82",
+    "R-B 目录两件：inner-dict-messages.ts（27 dict.*，逐字 react，零本仓化）/ inner-contracts-messages.ts（43 contracts.*，两键本仓化 委托日期：col.signedDate/field.entrustedDate）；inner-messages.ts 合流 DICT+CONTRACTS",
+    "R-B 接线：CategoryDictList（新建/树头/未分类/空态/拖拽 aria/编辑删除/错误回退；**弹窗标题改 ENTITY_KEY 目录键译文，退役 title().replace 派生**）+ Form/Confirm 弹窗 + 4 字典页 wrapper [title]=t；ContractsList（标题/筛选/表头/状态徽标/（无数据）/弹窗 16 字段+状态+保存创建）——「确认删除」无正典键保持字面量；common.* 键随接线复用",
+    "R-B 测试 inner-i18n-rb.spec.ts 6 例绿（双目录 zh-CN 逐字断言含本仓化两键 + en 正典 + 六语键集 + 双确认弹窗 MAT_DIALOG_DATA/MatDialogRef stub 挂载双语重译；不挂功能 ID，1.A⑯ 先例）",
+    "全门 L0-L5 exit 0（222 tests，2026-12-28）；CHANGELOG R-B 条目落账；phase lock 全程正门零 --force（红证 16:53 → 出红写实现 → spec 修 stub 二度入红 → L4 真红 NG0201 取证 17:08 → 全门绿 → 凭证出红）"
   ],
   "next": [
-    "提交 R-A 批（i18n 11 文件 + CHANGELOG + session.json），message 形如 feat(i18n): 六语内页波 R-A——壳层/共享组件词条与接线（2026-12-28，镜像 lab-react R-A）",
-    "R-B：inner-dict 27 键 + inner-contracts 43 键目录 → 接线 category-dict-list.ts + contracts-list.ts + pages/*-page.ts 字典页包装（正典 lab-react R-B 形状）",
-    "R-C：inner-flow 44 + inner-task-report 18 + inner-dashboard 56 → report-phase/approve/archive/issue/review-page.ts + task-assignment-list.ts + summary-list.ts + dashboard-page.ts；退役 src/app/lib/flow-labels.ts 本地 zh 映射（vue R-C 同款）",
-    "R-D1：inner-receipt-list 17 + inner-receipt-detail 51 → receipts-list.ts + receipt-detail.ts；**维护 receipts-list.anchors.spec.ts 源级正则护栏改目录键调用**（vue R-D1 同款，勿挂 skip）"
+    "提交 R-B 批（i18n 目录 3 文件 + 接线 8 文件 + spec + CHANGELOG + session.json），message 形如 feat(i18n): 六语内页波 R-B——字典/合同页词条与接线（2026-12-28，镜像 lab-react R-B）",
+    "R-C：inner-flow 44 + inner-task-report 18 + inner-dashboard 56 目录 → 接线 report-phase-page.ts + report-{approve,archive,issue,review}-page.ts + task-assignment-list.ts + summary-list.ts + dashboard-page.ts；退役 src/app/lib/flow-labels.ts 本地 zh 映射（vue R-C 同款）",
+    "R-D1：inner-receipt-list 17 + inner-receipt-detail 51 目录 → 接线 receipts-list.ts + receipt-detail.ts；**维护 receipts-list.anchors.spec.ts 源级正则护栏改目录键调用**（vue R-D1 同款，勿挂 skip）"
   ],
   "open_questions": [
-    "angular 栈不在 phase_paths 映射（写 spec 不入红无锁，映射补录挂账人裁，2026-12-06）",
     "六仓 i18n 内核为同构复制（各仓零依赖），是否升格为 shared 生成物需人裁"
   ],
   "dont": [
     "裸 npx vitest run 挂不了带装饰器的组件（无 angular transform 插件→SyntaxError 套件级 0 tests）——定向跑必须 DATABASE_URL=... npx --no -- ng test --include=**/<spec>（global-setup 要显式 DATABASE_URL，值=postgresql://postgres:postgres@127.0.0.1:54321/lab_test）",
-    "i18n 目录导入别从 ../../i18n 取 COMMON/SHELL_MESSAGES——index.ts 只再导出 messages 符号，从 inner-common-messages.ts / inner-shell-messages.ts 直导",
+    "i18n 目录导入别从 ../../i18n 取域目录符号——index.ts 只再导出 messages 符号，从 inner-*-messages.ts 直导",
+    "弹窗组件直接 mount 须 stub MAT_DIALOG_DATA + MatDialogRef 两 provider（缺一 NG0201）",
+    "page wrapper（src/app/pages/）import t 相对路径是 ../../i18n（up 2 级），features/ 下是 ../../../i18n——写错编译红",
+    "phase lock：angular 写 tests 路径即自动入红（in phase_paths）；出红正门=spec 先行→L4 真红取证→凭证 --to green（非交互可用）；红证只认 evidence_at > phase.since，绿门跑过红证即焚——绿后补写测试再全绿会卡红区等人 --force，spec 修复尽量与取证同一红期完成",
     "ng test --watch=false 跑完不退进程输出缓冲到退出才落盘（后台零输出=假挂先疑）",
-    "pre_bash_guard 拦 scripts/+重定向/tee 组合，gate 走 run_in_background 裸命令",
     "整门 L4 间歇假红=负载族——别为它改代码或放宽超时（禁为门绿放宽）",
     "i18n 默认语言不追加 ?locale= 保持既有 URL 形状，?locale= 非法值忽略不 throw",
     "Phase 1 只译 UI chrome，禁把测试/演示数据或后端契约字面量硬翻",
     "angular 门 L4 绿后挂死=强杀门孤儿 ng/esbuild 互卡，清孤儿即愈"
   ],
-  "last_gate_passed_at": "2026-12-28 (L0-L5 全绿, 216/216, R-A 在册)",
+  "last_gate_passed_at": "2026-12-28 (L0-L5 全绿, 222/222, R-B 在册)",
   "updated_at": "2026-12-28"
 }

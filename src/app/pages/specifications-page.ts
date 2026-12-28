@@ -1,6 +1,7 @@
 // SpecificationsPage — 薄 wrapper（react src/pages/SpecificationsPage.tsx 1:1 转写）。
 // M04.F07 规格维护 — CategoryDictList endpoint=/specifications（saas 菜单 m-specs）。
 import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { t } from "../../i18n";
 import { CategoryDictListComponent } from "../features/dicts/category-dict-list";
 
 @Component({
@@ -11,7 +12,7 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
   template: `
     <app-category-dict-list
       endpoint="/specifications"
-      title="规格维护"
+      [title]="t('dict.specifications.title')"
       dataFn="M04.F07.I01"
       createDataFn="M04.F07.I02"
       editDataFn="M04.F07.I03"
@@ -19,4 +20,6 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
     />
   `,
 })
-export class SpecificationsPageComponent {}
+export class SpecificationsPageComponent {
+  readonly t = t;
+}

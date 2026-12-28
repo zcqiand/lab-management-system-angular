@@ -3,6 +3,7 @@
 // ④批 B3 归位：editDataFn I02→I03（更新语义正主，react 正典四页同形；
 // 旧注记「react I03 已废弃不入镜像」已证伪——react 树 M04.F06.I03=更新型号 已上线）。
 import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { t } from "../../i18n";
 import { CategoryDictListComponent } from "../features/dicts/category-dict-list";
 
 @Component({
@@ -13,7 +14,7 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
   template: `
     <app-category-dict-list
       endpoint="/models"
-      title="型号维护"
+      [title]="t('dict.models.title')"
       dataFn="M04.F06.I01"
       createDataFn="M04.F06.I02"
       editDataFn="M04.F06.I03"
@@ -21,4 +22,6 @@ import { CategoryDictListComponent } from "../features/dicts/category-dict-list"
     />
   `,
 })
-export class ModelsPageComponent {}
+export class ModelsPageComponent {
+  readonly t = t;
+}

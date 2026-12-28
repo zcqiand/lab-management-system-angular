@@ -37,6 +37,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { firstValueFrom, Observable } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
+import { t } from "../../../i18n";
 import { InspectionCatalogService } from "../../../api/endpoints/inspection-catalog/inspection-catalog.service";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
 import { compactParams } from "../../../api/params";
@@ -108,6 +109,14 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
   "/brands": "brands",
 };
 
+/** 弹窗标题基础词（entity）目录键（react ENTITY_KEY 同款；R-B i18n 波接线）。 */
+const ENTITY_KEY: Record<CatalogEndpoint, `dict.entity.${string}`> = {
+  "/models": "dict.entity.models",
+  "/specifications": "dict.entity.specifications",
+  "/grades": "dict.entity.grades",
+  "/brands": "dict.entity.brands",
+};
+
 // @entry M04.F06.I01
 // @entry M04.F07.I01
 // @entry M04.F08.I01
@@ -142,7 +151,7 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
             [disabled]="!selectedCode() && objects().length === 0"
             [attr.data-fn]="createDataFn()"
           >
-            新建
+            {{ t("common.new") }}
           </button>
         </div>
 
@@ -153,10 +162,10 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
         <div class="grid">
           <!-- 左侧：检测专项→检测项目 两级树（1.B⑫ batch 2 镜像正典） -->
           <aside class="tree">
-            <div class="tree-head">检测项目</div>
+            <div class="tree-head">{{ t("dict.objectsHeader") }}</div>
             <ul>
               @if (groups().length === 0) {
-                <li class="tree-empty">暂无检测项目</li>
+                <li class="tree-empty">{{ t("dict.noObjects") }}</li>
               }
               @for (g of groups(); track g.code) {
                 <li>
@@ -206,20 +215,20 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
                 @if (selectedObject(); as so) {
                   <span class="arrow">▸</span> {{ so.name }}
                 } @else {
-                  请选择左侧检测项目
+                  {{ t("dict.selectObject") }}
                 }
               </span>
               @if (items().length > 1) {
-                <span class="muted-xs">拖拽行调整顺序</span>
+                <span class="muted-xs">{{ t("dict.dragToSort") }}</span>
               }
             </div>
 
             @if (loading() && items().length === 0) {
-              <div class="empty">加载中...</div>
+              <div class="empty">{{ t("common.loadingDots") }}</div>
             }
             @if (!loading() && items().length === 0) {
               <div class="empty">
-                {{ selectedCode() ? "暂无数据" : "请先选择左侧检测项目" }}
+                {{ selectedCode() ? t("dict.noData") : t("dict.selectObjectFirst") }}
               </div>
             }
 
@@ -234,7 +243,7 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
                     <button
                       type="button"
                       class="drag-handle"
-                      aria-label="拖拽手柄"
+                      [attr.aria-label]="t('dict.dragHandle')"
                       [attr.data-testid]="'drag-handle-' + item.code"
                       cdkDragHandle
                     >
@@ -251,7 +260,7 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
                         (click)="openEdit(item)"
                         [attr.data-fn]="editDataFn()"
                       >
-                        编辑
+                        {{ t("common.edit") }}
                       </button>
                       <button
                         mat-button
@@ -259,7 +268,7 @@ const CATALOG_KIND: Record<CatalogEndpoint, CatalogKind> = {
                         (click)="askDelete(item)"
                         [attr.data-fn]="deleteDataFn()"
                       >
-                        删除
+                        {{ t("common.delete") }}
                       </button>
                     </span>
                   </li>
@@ -449,6 +458,8 @@ export class CategoryDictListComponent implements OnInit {
   readonly editDataFn = input<string | undefined>(undefined);
   readonly deleteDataFn = input<string | undefined>(undefined);
 
+  readonly t = t;
+
   private readonly catalogSvc = inject(InspectionCatalogService);
   private readonly dictionary = inject(InspectionDictionaryService);
   private readonly dialog = inject(MatDialog);
@@ -513,7 +524,7 @@ export class CategoryDictListComponent implements OnInit {
     if (unlinked.length > 0) {
       out.push({
         code: UNLINKED_GROUP,
-        name: "未分类",
+        name: t("dict.unlinked"),
         objects: unlinked,
         total: unlinked.reduce((s, o) => s + (this.counts()[o.code] ?? 0), 0),
       });
@@ -661,7 +672,7 @@ export class CategoryDictListComponent implements OnInit {
       this.items.set(items);
     } catch (e) {
       if (seq !== this.fetchSeq) return;
-      this.error.set((e as Error).message || "加载失败");
+      this.error.set((e as Error).message || t("common.loadFailed"));
     } finally {
       if (seq === this.fetchSeq) this.loading.set(false);
     }
@@ -679,11 +690,6 @@ export class CategoryDictListComponent implements OnInit {
     void this.openForm(item);
   }
 
-  /** 弹窗标题基础词：去尾「管理/维护」（react title.replace 同款）→ 型号/规格/等级/牌号。 */
-  get formBaseTitle(): string {
-    return this.title().replace(/(管理|维护)/, "");
-  }
-
   private async openForm(editing: CatalogRow | null): Promise<void> {
     const ref = this.dialog.open(CategoryDictFormDialogComponent, {
       // 1.B⑫ batch 2 镜像正典 w-[768px]（2026-12-02 用户指令形状，溯源备注长码表弹窗）
@@ -691,7 +697,10 @@ export class CategoryDictListComponent implements OnInit {
       data: {
         editing,
         objects: this.objects(),
-        baseTitle: this.formBaseTitle,
+        // 弹窗标题基础词=entity 目录键译文（react t(ENTITY_KEY[endpoint]) 同款；
+        // R-B i18n 波替换旧 title().replace(/(管理|维护)/,"") 派生——en 标题
+        // "Model Maintenance" 派生不出 "Model"，目录键才是唯一可靠来源）
+        baseTitle: t(ENTITY_KEY[this.endpoint()]),
         resource: this.resource(),
       },
     });
@@ -721,7 +730,7 @@ export class CategoryDictListComponent implements OnInit {
         // 删除改变码表条目数 → 树计数徽标随批刷新（正典同款）
         await this.fetchCounts();
       } catch (e) {
-        this.error.set((e as { message?: string }).message || "删除失败");
+        this.error.set((e as { message?: string }).message || t("common.deleteFailed"));
       }
     });
   }
@@ -740,7 +749,7 @@ export class CategoryDictListComponent implements OnInit {
         ),
       );
     } catch (e) {
-      this.error.set((e as { message?: string }).message || "排序保存失败");
+      this.error.set((e as { message?: string }).message || t("dict.sortSaveFailed"));
       // 失败时回滚到服务端顺序
       await this.load();
     }
@@ -762,7 +771,11 @@ export class CategoryDictListComponent implements OnInit {
   ],
   template: `
     <h2 mat-dialog-title>
-      {{ data.editing ? "编辑" + data.baseTitle : "新建" + data.baseTitle }}
+      {{
+        data.editing
+          ? t("dict.dialog.edit", { entity: data.baseTitle })
+          : t("dict.dialog.create", { entity: data.baseTitle })
+      }}
     </h2>
     <mat-dialog-content>
       @if (saveError(); as err) {
@@ -770,7 +783,7 @@ export class CategoryDictListComponent implements OnInit {
       }
       <div class="fields">
         <mat-form-field>
-          <mat-label>检测项目</mat-label>
+          <mat-label>{{ t("dict.objectField") }}</mat-label>
           <mat-select [(ngModel)]="body.inspectionObjectCode" [disabled]="!!data.editing">
             @for (o of data.objects; track o.code) {
               <mat-option [value]="o.code">{{ o.name }}</mat-option>
@@ -778,7 +791,7 @@ export class CategoryDictListComponent implements OnInit {
           </mat-select>
         </mat-form-field>
         <mat-form-field>
-          <mat-label>编码</mat-label>
+          <mat-label>{{ t("dict.code") }}</mat-label>
           <input
             matInput
             name="code"
@@ -787,12 +800,12 @@ export class CategoryDictListComponent implements OnInit {
           />
         </mat-form-field>
         <mat-form-field>
-          <mat-label>名称</mat-label>
+          <mat-label>{{ t("dict.name") }}</mat-label>
           <input matInput name="name" [(ngModel)]="body.name" />
         </mat-form-field>
         <!-- 1.B⑫ batch 2 镜像正典：备注 input→textarea rows=4 resize-y（写 md 说明留行） -->
         <mat-form-field>
-          <mat-label>备注</mat-label>
+          <mat-label>{{ t("dict.remark") }}</mat-label>
           <textarea
             matInput
             name="remark"
@@ -804,8 +817,10 @@ export class CategoryDictListComponent implements OnInit {
       </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="ref.close(false)">取消</button>
-      <button mat-button (click)="submit()">{{ data.editing ? "保存" : "创建" }}</button>
+      <button mat-button (click)="ref.close(false)">{{ t("common.cancel") }}</button>
+      <button mat-button (click)="submit()">
+        {{ data.editing ? t("common.save") : t("common.create") }}
+      </button>
     </mat-dialog-actions>
   `,
   styles: [
@@ -839,6 +854,8 @@ export class CategoryDictFormDialogComponent {
   readonly ref =
     inject<MatDialogRef<CategoryDictFormDialogComponent, boolean>>(MatDialogRef);
 
+  readonly t = t;
+
   readonly saveError = signal<string | null>(null);
 
   body = {
@@ -870,7 +887,7 @@ export class CategoryDictFormDialogComponent {
       }
       this.ref.close(true);
     } catch (e) {
-      this.saveError.set((e as { message?: string }).message || "保存失败");
+      this.saveError.set((e as { message?: string }).message || t("common.saveFailed"));
     }
   }
 }
@@ -882,13 +899,15 @@ export class CategoryDictFormDialogComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatDialogModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>删除确认</h2>
+    <h2 mat-dialog-title>{{ t("dict.deleteTitle") }}</h2>
     <mat-dialog-content>
-      <p>确定删除「{{ data.name }}」？</p>
+      <p>{{ t("dict.deleteMessage", { name: data.name }) }}</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button (click)="ref.close(false)">取消</button>
-      <button mat-button class="danger" (click)="ref.close(true)">确认</button>
+      <button mat-button (click)="ref.close(false)">{{ t("common.cancel") }}</button>
+      <button mat-button class="danger" (click)="ref.close(true)">
+        {{ t("common.confirm") }}
+      </button>
     </mat-dialog-actions>
   `,
   styles: [
@@ -903,4 +922,6 @@ export class CategoryDictConfirmDialogComponent {
   readonly data: { name: string } = inject(MAT_DIALOG_DATA);
   readonly ref =
     inject<MatDialogRef<CategoryDictConfirmDialogComponent, boolean>>(MatDialogRef);
+
+  readonly t = t;
 }
