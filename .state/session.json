@@ -1,27 +1,35 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "六语登录镜像波（2026-12-26）：按用户需求在 saas+lab 案例仓增加英/日/简/繁/德/西六语，登录页选语言、持久化、SSO locale 收发，且保持界面不变形",
+  "current_task": "六语内页波 R-A（壳层/共享组件）收官落账——全门 L0-L5 exit 0（216 tests），提交后推进 R-B",
   "done": [
-    "零依赖 i18n 内核 src/i18n/{messages,index}.ts（signal 驱动 OnPush；zh-CN 默认 + zh-TW/en/ja/de/es；lab.locale localStorage + lab_locale cookie 回退 + <html lang>；zh-CN 键集类型基 + 占位符替换与回退 + withLocaleParam）+ app.config.ts provideAppInitializer(initLocale)",
-    "LoginPage 文案全量 t() 化、状态改 key+params 即时重译、构造器先 initLocale；src/app/app-shell/language-switcher.ts 挂登录页（当前项 aria-current=true）；BackendSwitcher title/菜单标签本地化；标题/说明/状态/流程 overflow-wrap:anywhere+word-break:break-word、切换器 min-w-0+ellipsis 防长德语/西语撑破布局",
-    "SSO locale 收发：callback 仅在 state 校验通过后落地 ?locale=（非法忽略；state 不匹配不落地），清 URL locale 参数；authorize 发起端 withLocaleParam 仅非默认语言追加 ?locale= 且保留原参数；重走 authorize 分支同批清 locale",
-    "TDD：src/i18n/i18n.spec.ts 10 例 + src/app/pages/login-i18n.spec.ts 8 例 + src/app/pages/login-locale-param.spec.ts 5 例；phase lock 合规（L4 红证——新增 aria-current 可访问性标记例实红 → 出红区 → 实现）；全量门 L0-L5 exit 0（2026-12-26）",
-    "CHANGELOG [Unreleased] 增记六语登录镜像波 + 兄弟仓同步清单（lab-nextjs 试点；lab-react/vue、saas-react/vue/angular 本轮同批回归）"
+    "登录镜像波收官（9d237bb，2026-12-26）",
+    "R-A 目录三件：src/i18n/inner-common-messages.ts（38 common.*）/ inner-shell-messages.ts（34 shell/sidebar/tenant/console/catchall）/ inner-messages.ts（merge 导出 INNER_MESSAGES，R-B/C/D1 域随波追加）；messages.ts 六语表 spread ...INNER_MESSAGES[<locale>]",
+    "R-A 零本仓化：shell.logout=「登出」与 react 正典同文（vue 仓「退出登录」才本仓化）",
+    "R-A 接线四组件：PageLoading / TenantSwitcher / AppShell / SidebarNav.html（aria+title+占位符；data-fn M01.F05.I04、M01.F04.I01 未动）",
+    "R-A 测试 src/app/app-shell/inner-i18n-shell.spec.ts 6 例绿（目录断言+六语键集+三组件双语挂载；不挂功能 ID，1.A⑯ 先例）",
+    "全量门 L0-L5 exit 0（2026-12-28，216 tests）；CHANGELOG R-A 条目落账"
   ],
-  "next": "①剩余仓（移动栈等）同需求另批；提交/推送待人裁 ②跨仓共享 i18n SSOT 升格 shared 需人批（禁消费仓单方面修改 shared 契约） ③Phase 2 参考数据 code→label 翻译（方案 A 后置；Phase 1 不改 DB/种子/契约，CT 无需同步）",
+  "next": [
+    "提交 R-A 批（i18n 11 文件 + CHANGELOG + session.json），message 形如 feat(i18n): 六语内页波 R-A——壳层/共享组件词条与接线（2026-12-28，镜像 lab-react R-A）",
+    "R-B：inner-dict 27 键 + inner-contracts 43 键目录 → 接线 category-dict-list.ts + contracts-list.ts + pages/*-page.ts 字典页包装（正典 lab-react R-B 形状）",
+    "R-C：inner-flow 44 + inner-task-report 18 + inner-dashboard 56 → report-phase/approve/archive/issue/review-page.ts + task-assignment-list.ts + summary-list.ts + dashboard-page.ts；退役 src/app/lib/flow-labels.ts 本地 zh 映射（vue R-C 同款）",
+    "R-D1：inner-receipt-list 17 + inner-receipt-detail 51 → receipts-list.ts + receipt-detail.ts；**维护 receipts-list.anchors.spec.ts 源级正则护栏改目录键调用**（vue R-D1 同款，勿挂 skip）"
+  ],
   "open_questions": [
     "angular 栈不在 phase_paths 映射（写 spec 不入红无锁，映射补录挂账人裁，2026-12-06）",
     "六仓 i18n 内核为同构复制（各仓零依赖），是否升格为 shared 生成物需人裁"
   ],
   "dont": [
-    "angular 不在 phase_paths（写 spec 自动入红）；本次新增 aria-current 行为测试触发红区，red.json 已实证再 --to green，禁 --force",
+    "裸 npx vitest run 挂不了带装饰器的组件（无 angular transform 插件→SyntaxError 套件级 0 tests）——定向跑必须 DATABASE_URL=... npx --no -- ng test --include=**/<spec>（global-setup 要显式 DATABASE_URL，值=postgresql://postgres:postgres@127.0.0.1:54321/lab_test）",
+    "i18n 目录导入别从 ../../i18n 取 COMMON/SHELL_MESSAGES——index.ts 只再导出 messages 符号，从 inner-common-messages.ts / inner-shell-messages.ts 直导",
     "ng test --watch=false 跑完不退进程输出缓冲到退出才落盘（后台零输出=假挂先疑）",
     "pre_bash_guard 拦 scripts/+重定向/tee 组合，gate 走 run_in_background 裸命令",
     "整门 L4 间歇假红=负载族——别为它改代码或放宽超时（禁为门绿放宽）",
     "i18n 默认语言不追加 ?locale= 保持既有 URL 形状，?locale= 非法值忽略不 throw",
-    "Phase 1 只译 UI chrome，禁把测试/演示数据或后端契约字面量硬翻"
+    "Phase 1 只译 UI chrome，禁把测试/演示数据或后端契约字面量硬翻",
+    "angular 门 L4 绿后挂死=强杀门孤儿 ng/esbuild 互卡，清孤儿即愈"
   ],
-  "last_gate_passed_at": "2026-12-26（六语登录镜像波 L0-L5 全绿 exit 0）",
-  "updated_at": "2026-12-26"
+  "last_gate_passed_at": "2026-12-28 (L0-L5 全绿, 216/216, R-A 在册)",
+  "updated_at": "2026-12-28"
 }

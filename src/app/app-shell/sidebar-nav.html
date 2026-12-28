@@ -2,7 +2,7 @@
   [attr.data-collapsed]="collapsed()"
   data-fn="M01.F04.I01"
   data-testid="sidebar-nav"
-  aria-label="主导航"
+  [attr.aria-label]="t('sidebar.mainNav')"
 >
   <div class="brand" [class.expanded]="!collapsed()" [class.collapsed]="collapsed()">
     <div class="brand-inner" [class.center]="collapsed()">
@@ -19,8 +19,8 @@
       type="button"
       class="toggle"
       (click)="toggleCollapsed()"
-      title="收起菜单"
-      aria-label="收起菜单"
+      [title]="t('sidebar.collapseMenu')"
+      [attr.aria-label]="t('sidebar.collapseMenu')"
       aria-expanded="true"
       data-testid="sidebar-toggle"
     >
@@ -31,8 +31,8 @@
       type="button"
       class="toggle"
       (click)="toggleCollapsed()"
-      title="展开菜单"
-      aria-label="展开菜单"
+      [title]="t('sidebar.expandMenu')"
+      [attr.aria-label]="t('sidebar.expandMenu')"
       aria-expanded="false"
       data-testid="sidebar-toggle"
     >
@@ -40,14 +40,14 @@
     </button>
     }
   </div>
-  <nav aria-label="菜单树">
+  <nav [attr.aria-label]="t('sidebar.menuTree')">
     @if (menus() === null) {
     <p class="hint" [class.center]="collapsed()" data-testid="sidebar-menus-loading">
-      {{ collapsed() ? "…" : "（菜单加载中）" }}
+      {{ collapsed() ? "…" : t("sidebar.menuLoading") }}
     </p>
     } @else if (menus()!.length === 0) {
     <p class="hint" [class.center]="collapsed()">
-      {{ collapsed() ? "—" : "（无菜单）" }}
+      {{ collapsed() ? "—" : t("sidebar.noMenus") }}
     </p>
     } @else { @for (row of rows(); track row.node.id) { @if (row.kind === "group") {
     <div
@@ -57,15 +57,25 @@
       [attr.data-group-collapsed]="row.collapsed"
     >
       @if (collapsed()) {
-      <span [matTooltip]="row.node.name + ' · ' + row.childCount + ' 项'">
+      <span
+        [matTooltip]="t('sidebar.groupTitle', { name: row.node.name, count: row.childCount })"
+      >
         <mat-icon>{{ iconOf(row.node.icon) }}</mat-icon>
       </span>
       } @else {
       <button
         type="button"
         (click)="toggleGroup(row.node.code)"
-        [title]="row.collapsed ? '展开「' + row.node.name + '」' : '收起「' + row.node.name + '」'"
-        [attr.aria-label]="row.collapsed ? '展开「' + row.node.name + '」' : '收起「' + row.node.name + '」'"
+        [title]="
+          row.collapsed
+            ? t('sidebar.expandGroup', { name: row.node.name })
+            : t('sidebar.collapseGroup', { name: row.node.name })
+        "
+        [attr.aria-label]="
+          row.collapsed
+            ? t('sidebar.expandGroup', { name: row.node.name })
+            : t('sidebar.collapseGroup', { name: row.node.name })
+        "
         [attr.aria-expanded]="!row.collapsed"
         [attr.data-testid]="'sidebar-group-toggle-' + row.node.code"
       >

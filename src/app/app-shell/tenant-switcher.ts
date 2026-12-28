@@ -12,6 +12,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatButtonModule } from "@angular/material/button";
 import { AuthStoreService, isErrorResponse } from "../../state/auth-store.service";
+import { t } from "../../i18n";
 
 function defaultReload(): void {
   window.location.reload();
@@ -29,15 +30,15 @@ function defaultReload(): void {
         [matMenuTriggerFor]="menu"
         data-testid="tenant-switcher"
         data-fn="M00.F02.I01"
-        [title]="current()?.name ?? '选择租户'"
+        [title]="current()?.name ?? t('tenant.select')"
         class="trigger"
       >
         <mat-icon>apartment</mat-icon>
-        <span class="name">{{ current()?.name ?? "选择租户" }}</span>
+        <span class="name">{{ current()?.name ?? t("tenant.select") }}</span>
         <mat-icon class="small">unfold_more</mat-icon>
       </button>
       <mat-menu #menu="matMenu">
-        <div class="menu-label">切换租户</div>
+        <div class="menu-label">{{ t("tenant.switch") }}</div>
         @for (t of tenants(); track t.tenantId) {
           <button
             mat-menu-item
@@ -107,6 +108,8 @@ function defaultReload(): void {
 export class TenantSwitcher {
   private readonly store = inject(AuthStoreService);
 
+  readonly t = t;
+
   readonly error = signal("");
   private readonly pending = signal(false);
 
@@ -129,8 +132,8 @@ export class TenantSwitcher {
       // "Http failure response ... 404"），404=目标租户不存在或非成员
       this.error.set(
         resp.message.includes("404")
-          ? "该租户不存在或你不是其成员"
-          : `切换失败：${resp.message}`,
+          ? t("tenant.notFound")
+          : t("tenant.switchFailed", { message: resp.message }),
       );
       return;
     }

@@ -1,16 +1,13 @@
 <div class="layout">
   @if (menusLoading()) {
   <aside class="loading" data-testid="appshell-menu-loading">
-    <span>菜单加载中…</span>
+    <span>{{ t("shell.menuLoading") }}</span>
   </aside>
   } @else if (menusError(); as err) {
   <aside class="menu-error" data-testid="appshell-menu-error">
-    <h2>菜单加载失败</h2>
+    <h2>{{ t("shell.menuLoadError.title") }}</h2>
     <p class="msg" data-testid="appshell-menu-error-msg">{{ err.message }}</p>
-    <p class="hint">
-      后端 /api/auth/menus miss（503 MENUS_UNAVAILABLE）；demo
-      兜底已删除，请重登或联系管理员。
-    </p>
+    <p class="hint">{{ t("shell.menuLoadError.desc") }}</p>
   </aside>
   } @else {
   <app-sidebar-nav [menus]="menus()" [appCode]="appCode" [appName]="appName">
@@ -35,7 +32,7 @@
           (click)="onLogout()"
         >
           <mat-icon>logout</mat-icon>
-          登出
+          {{ t("shell.logout") }}
         </button>
         }
       </div>

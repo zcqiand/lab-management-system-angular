@@ -23,6 +23,7 @@ import { AuthStoreService } from "../../state/auth-store.service";
 import { APP_CODE, APP_NAME } from "../menus";
 import { adaptContractMenu, SidebarNavComponent } from "./sidebar-nav";
 import { TenantSwitcher } from "./tenant-switcher";
+import { t } from "../../i18n";
 
 @Component({
   selector: "app-app-shell",
@@ -130,6 +131,8 @@ export class AppShell {
   private readonly store = inject(AuthStoreService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+
+  readonly t = t;
 
   readonly appName = APP_NAME;
   readonly appCode = APP_CODE;

@@ -28,6 +28,7 @@ import { NavigationEnd, Router } from "@angular/router";
 import { filter, map } from "rxjs";
 
 import { APP_VERSION } from "../../lib/app-meta";
+import { t } from "../../i18n";
 
 /** 与 saas 的 EffectiveMenuNode 对齐（手写，避免跨仓依赖；react sidebar-nav 同款） */
 export interface MenuNode {
@@ -321,6 +322,8 @@ export class SidebarNavComponent {
   readonly menus = input<MenuNode[] | null>(null);
   readonly appCode = input.required<string>();
   readonly appName = input<string | null>(null);
+
+  readonly t = t;
 
   private readonly router = inject(Router);
 
