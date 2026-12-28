@@ -1,32 +1,30 @@
 {
   "schema": 1,
   "project": "lab-management-system-angular",
-  "current_task": "六语 i18n 内页波 R-D1 收官落账——全门 L0-L5 exit 0（233 tests）",
+  "current_task": "菜单 i18n B 案镜像波 Task 11 收官——AppShell menus 查询透传 Accept-Language，全门 L0-L5 exit 0（235 tests）",
   "done": [
-    "登录镜像波收官（9d237bb）",
-    "R-A d0b4b82 / R-B 1259925 / R-C 4629360 三批全门 exit 0",
-    "R-D1 目录两件：inner-receipt-list-messages.ts 17 键（本仓化两键 deleteTitle=删除接样 / deleteConfirm=确认删除接样单 {code}？；zh-TW 保持正典）+ inner-receipt-detail-messages.ts 50 键（逐字 react 零本仓化）；inner-messages.ts 合流",
-    "R-D1 接线：receipts-list + receipt-detail + data-entry 改 flowStageLabel + flow-labels.ts FLOW_STAGE_LABELS zh map 整体退役",
-    "测试 inner-i18n-rd1.spec.ts 4 例 + anchors 守卫 regex 迁目录键代理，全门 L0-L5 exit 0（233 tests）",
-    "phase lock 全程正门零 --force：R-C 卡红区由 rd1 spec TS2307 真红合法出红销案；本批二度入红由 L4 真红（键数断言 51→50）取证后同红期修完翻绿"
+    "菜单 i18n B 案镜像波 Task 11（2f90583）：app-shell.ts menusQ queryFn 非默认 locale 透传 Accept-Language（默认 zh-CN 不带头，与 withLocaleParam 同口径）；menus-accept-language.spec.ts 2 例（en 带头 / zh-CN 无头，HttpTestingController）",
+    "门全绿 exit 0（235 tests，2026-12-29）；suite gitlink 81fae04 + plan Task 11/12 全勾",
+    "phase lock 正门：angular 不在 phase_paths（手动 --to red）→ 红证 02:42:34 → 出红 → 实现 → 门绿"
   ],
   "next": [
     "R-D2 内页收尾盘点：receipts 域外残留未接线字面量盘点，产物进 _work/，人批后随波推进"
   ],
   "open_questions": [
     "六仓 i18n 内核升格 shared 生成物需人裁",
-    "push 时机人定（lab-angular 现有 5 个未推送提交）"
+    "push 时机人定（lab-angular 现有 6 个未推送提交）"
   ],
   "dont": [
-    "定向 ng test 必须带 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54321/lab_test，npx --no -- ng test --include=**/<spec>",
+    "AppShell spec 测试形状：settle 必须在 flush 之后——query pending 且 HttpTestingController 请求未 flush 时 zoneless whenStable 永不稳定的 30s 假死；残留 open 请求使 afterEach verify 抛出跳过 resetTestingModule（须 try/finally）→ 下例 configure 撞 already instantiated + 邻 spec NG0406 级联污染二连",
+    "定向 ng test 必须带 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54321/lab_test（gate 走 L4_DB_INJECT_REPOS 注入，本地裸跑须自备），npx --no -- ng test",
     "app-shell spec 到 lib 是 ../lib（up 1 级）非 ../../lib——R-C 实付",
     "弹窗组件 mount 须 stub MAT_DIALOG_DATA + MatDialogRef 两 provider",
     "page wrapper ../../i18n（up 2）、features 下 ../../../i18n（up 3）",
-    "phase lock：红证只认 evidence_at > since，绿跑焚证不翻 phase；spec 修复须与取证同一红期完成，绿后补写测试=卡红区等人 --force（R-C 实付，R-D1 正门闭环）",
-    "i18n 默认语言不追加 ?locale=；Phase 1 只译 UI chrome 禁翻测试/演示数据/后端契约字面量",
+    "phase lock：红证只认 evidence_at > since；spec 修复须与取证同一红期完成（angular/django/ktor 不在 phase_paths，写测试手动 --to red）",
+    "i18n 默认语言不追加 ?locale= 不带头；Phase 1 只译 UI chrome 禁翻测试/演示数据/后端契约字面量",
     "session.json 长 CJK Write 三度退化——小骨架+小步 Edit+json.loads 回验",
     "ng test --watch=false 输出缓冲到退出才落盘（后台零输出=假挂先疑）",
     "整门 L4 间歇假红=负载族，先隔离复跑再定性（禁为门绿放宽）"
   ],
-  "updated_at": "2026-12-28"
+  "updated_at": "2026-12-29"
 }
