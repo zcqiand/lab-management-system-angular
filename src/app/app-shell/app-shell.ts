@@ -23,7 +23,7 @@ import { AuthStoreService } from "../../state/auth-store.service";
 import { APP_CODE, APP_NAME } from "../menus";
 import { adaptContractMenu, SidebarNavComponent } from "./sidebar-nav";
 import { TenantSwitcher } from "./tenant-switcher";
-import { t } from "../../i18n";
+import { DEFAULT_LOCALE, getLocale, t } from "../../i18n";
 
 @Component({
   selector: "app-app-shell",
@@ -141,9 +141,21 @@ export class AppShell {
 
   // 菜单从 lab 后端 /api/auth/menus 拉：失败上抛语义 → 内联错误态
   //（demo 兜底删除后不再静默回退静态树）
+  // B 案镜像波（2026-12-29，正典=lab-nextjs menus route，react ca133dd/vue
+  // 5a3caf2 同批）：非 default locale 透传 Accept-Language，后端按首主子标签
+  // 选 en 孪生树；默认 zh-CN 不带头（请求形状不变）。
   private readonly menusQ = injectQuery(() => ({
     queryKey: ["authGetMenus"],
-    queryFn: () => firstValueFrom(this.auth.authGetMenus()),
+    queryFn: () => {
+      const locale = getLocale();
+      return firstValueFrom(
+        this.auth.authGetMenus(
+          locale === DEFAULT_LOCALE
+            ? undefined
+            : { headers: { "Accept-Language": locale } },
+        ),
+      );
+    },
     retry: false,
     staleTime: 5 * 60 * 1000,
   }));
