@@ -1140,8 +1140,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-x",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-x",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "Ⅰ型",
     "sortOrder": 115,
     "remark": "",
@@ -1150,8 +1150,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-x-2",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-x-2",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "Ⅱ型",
     "sortOrder": 116,
     "remark": "",
@@ -1160,8 +1160,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-B",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-B",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "一等品(B)",
     "sortOrder": 117,
     "remark": "",
@@ -1170,8 +1170,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-C",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-C",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "合格品(C)",
     "sortOrder": 118,
     "remark": "",
@@ -1180,8 +1180,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-x-3",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-x-3",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "——",
     "sortOrder": 119,
     "remark": "",
@@ -1190,8 +1190,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水卷材-x-4",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "GR-OBJ-SP01-P10-waterproof-membrane-x-4",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "Ⅲ型",
     "sortOrder": 120,
     "remark": "",
@@ -1640,8 +1640,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-40IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-40IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "40IRHD",
     "sortOrder": 165,
     "remark": "",
@@ -1650,8 +1650,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-50IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-50IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "50IRHD",
     "sortOrder": 166,
     "remark": "",
@@ -1660,8 +1660,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-60IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-60IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "60IRHD",
     "sortOrder": 167,
     "remark": "",
@@ -1670,8 +1670,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-70IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-70IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "70IRHD",
     "sortOrder": 168,
     "remark": "",
@@ -1680,8 +1680,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-80IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-80IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "80IRHD",
     "sortOrder": 169,
     "remark": "",
@@ -1690,8 +1690,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P10-防水密封材料及其他防水材料-90IRHD",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "code": "GR-OBJ-SP01-P10-sealing-and-other-waterproofing-materials-90IRHD",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "name": "90IRHD",
     "sortOrder": 170,
     "remark": "",
@@ -1700,8 +1700,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-金属管材-x",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "GR-OBJ-SP01-P12-metal-pipe-x",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "——",
     "sortOrder": 171,
     "remark": "",
@@ -1710,8 +1710,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-金属管材-A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "GR-OBJ-SP01-P12-metal-pipe-A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "A",
     "sortOrder": 172,
     "remark": "",
@@ -1720,8 +1720,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-金属管材-B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "GR-OBJ-SP01-P12-metal-pipe-B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "B",
     "sortOrder": 173,
     "remark": "",
@@ -1730,8 +1730,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-金属管材-C",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "GR-OBJ-SP01-P12-metal-pipe-C",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "C",
     "sortOrder": 174,
     "remark": "",
@@ -1740,8 +1740,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-金属管材-D",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "GR-OBJ-SP01-P12-metal-pipe-D",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "D",
     "sortOrder": 175,
     "remark": "",
@@ -1780,8 +1780,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-x",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-x",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "——",
     "sortOrder": 179,
     "remark": "",
@@ -1790,8 +1790,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-A",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-A",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "A",
     "sortOrder": 180,
     "remark": "",
@@ -1800,8 +1800,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-B",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-B",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "B",
     "sortOrder": 181,
     "remark": "",
@@ -1870,8 +1870,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-x",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-x",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "——",
     "sortOrder": 188,
     "remark": "",
@@ -1880,8 +1880,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-III",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-III",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "III类",
     "sortOrder": 189,
     "remark": "",
@@ -1890,8 +1890,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-II",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-II",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "II类",
     "sortOrder": 190,
     "remark": "",
@@ -1900,8 +1900,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-I",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-I",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "I类",
     "sortOrder": 191,
     "remark": "",
@@ -1970,8 +1970,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-x",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-x",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "——",
     "sortOrder": 198,
     "remark": "",
@@ -1980,8 +1980,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-H12",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-H12",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "H12",
     "sortOrder": 199,
     "remark": "",
@@ -1990,8 +1990,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-H14",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-H14",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "H14",
     "sortOrder": 200,
     "remark": "",
@@ -2000,8 +2000,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-H16",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-H16",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "H16",
     "sortOrder": 201,
     "remark": "",
@@ -2010,8 +2010,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-H18",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-H18",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "H18",
     "sortOrder": 202,
     "remark": "",
@@ -2020,8 +2020,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-H20",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-H20",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "H20",
     "sortOrder": 203,
     "remark": "",
@@ -2140,8 +2140,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-CA2-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-CA2-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "CA2.5",
     "sortOrder": 215,
     "remark": "",
@@ -2150,8 +2150,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-CA3-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-CA3-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "CA3.5",
     "sortOrder": 216,
     "remark": "",
@@ -2160,8 +2160,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-CA5-0",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-CA5-0",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "CA5.0",
     "sortOrder": 217,
     "remark": "",
@@ -2170,8 +2170,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-CA7-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-CA7-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "CA7.5",
     "sortOrder": 218,
     "remark": "",
@@ -2180,8 +2180,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-MU2-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-MU2-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "MU2.5",
     "sortOrder": 219,
     "remark": "",
@@ -2190,8 +2190,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-MU3-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-MU3-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "MU3.5",
     "sortOrder": 220,
     "remark": "",
@@ -2200,8 +2200,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-MU5-0",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-MU5-0",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "MU5.0",
     "sortOrder": 221,
     "remark": "",
@@ -2210,8 +2210,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-MU7-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-MU7-5",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "MU7.5",
     "sortOrder": 222,
     "remark": "",
@@ -2610,8 +2610,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-B05",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-B05",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "B05",
     "sortOrder": 262,
     "remark": "",
@@ -2620,8 +2620,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-B06",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-B06",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "B06",
     "sortOrder": 263,
     "remark": "",
@@ -2630,8 +2630,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-B07",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-B07",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "B07",
     "sortOrder": 264,
     "remark": "",
@@ -2640,8 +2640,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-B08",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-B08",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "B08",
     "sortOrder": 265,
     "remark": "",
@@ -2650,8 +2650,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-600",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-600",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "600",
     "sortOrder": 266,
     "remark": "",
@@ -2660,8 +2660,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-700",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-700",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "700",
     "sortOrder": 267,
     "remark": "",
@@ -2670,8 +2670,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-800",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-800",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "800",
     "sortOrder": 268,
     "remark": "",
@@ -2680,8 +2680,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-900",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-900",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "900",
     "sortOrder": 269,
     "remark": "",
@@ -2690,8 +2690,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-x-2",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-x-2",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "Ⅰ级",
     "sortOrder": 270,
     "remark": "",
@@ -2700,8 +2700,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-x-3",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-x-3",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "Ⅱ级",
     "sortOrder": 271,
     "remark": "",
@@ -2710,8 +2710,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P12-塑料管材-x-4",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "GR-OBJ-SP01-P12-plastic-pipe-x-4",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "Ⅲ级",
     "sortOrder": 272,
     "remark": "",
@@ -3250,8 +3250,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-A",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-A",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "优等品(A)",
     "sortOrder": 326,
     "remark": "",
@@ -3260,8 +3260,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-轻集料-B",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "code": "GR-OBJ-SP01-P3-lightweight-aggregate-B",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "name": "合格品(B)",
     "sortOrder": 327,
     "remark": "",
@@ -3280,8 +3280,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-x-2",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-x-2",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "高速公路、一级公路",
     "sortOrder": 329,
     "remark": "",
@@ -3290,8 +3290,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "GR-OBJ-SP01-P3-粗骨料-x-3",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "code": "GR-OBJ-SP01-P3-coarse-aggregate-x-3",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "name": "其他等级公路",
     "sortOrder": 330,
     "remark": "",

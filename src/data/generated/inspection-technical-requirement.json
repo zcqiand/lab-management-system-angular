@@ -237,7 +237,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0004",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -264,7 +264,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0004",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -291,7 +291,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0004",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -318,7 +318,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -345,7 +345,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -372,7 +372,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -399,7 +399,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0172",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -426,7 +426,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0172",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -453,7 +453,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0172",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -480,7 +480,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0173",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -507,7 +507,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0173",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -534,7 +534,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0173",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -561,7 +561,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0175",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -588,7 +588,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0175",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -615,7 +615,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0175",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -642,7 +642,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0177",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -668,7 +668,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0177",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -694,7 +694,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0177",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -720,7 +720,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0179",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -747,7 +747,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0179",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -774,7 +774,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0179",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -801,7 +801,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0185",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -828,7 +828,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0185",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -855,7 +855,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0185",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -882,7 +882,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0442",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -909,7 +909,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0442",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -936,7 +936,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0442",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -963,7 +963,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0561",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅰ类",
@@ -990,7 +990,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0561",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅱ类",
@@ -1017,7 +1017,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0561",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "Ⅲ类",
@@ -1071,7 +1071,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14685-2022",
     "grade": "Ⅰ类",
@@ -1098,7 +1098,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14685-2022",
     "grade": "Ⅱ类",
@@ -1125,7 +1125,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "inspectionParameterCode": "IP-0171",
     "judgmentStandardCode": "GB/T 14685-2022",
     "grade": "Ⅲ类",
@@ -3239,7 +3239,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3266,7 +3266,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3293,7 +3293,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3320,7 +3320,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3347,7 +3347,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3374,7 +3374,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "1区",
@@ -3401,7 +3401,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3428,7 +3428,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3455,7 +3455,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3482,7 +3482,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3509,7 +3509,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3536,7 +3536,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "2区",
@@ -3563,7 +3563,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3590,7 +3590,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3617,7 +3617,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3644,7 +3644,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3671,7 +3671,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3698,7 +3698,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "GB/T 14684-2022",
     "grade": "3区",
@@ -3725,7 +3725,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3752,7 +3752,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3779,7 +3779,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3806,7 +3806,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3833,7 +3833,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3860,7 +3860,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅰ区",
@@ -3887,7 +3887,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -3914,7 +3914,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -3941,7 +3941,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -3968,7 +3968,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -3995,7 +3995,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -4022,7 +4022,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅱ区",
@@ -4049,7 +4049,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",
@@ -4076,7 +4076,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",
@@ -4103,7 +4103,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",
@@ -4130,7 +4130,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",
@@ -4157,7 +4157,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",
@@ -4184,7 +4184,7 @@
     "tenantId": "TENANT-001"
   },
   {
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "inspectionParameterCode": "IP-0577",
     "judgmentStandardCode": "JGJ 52",
     "grade": "Ⅲ区",

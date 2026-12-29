@@ -150,8 +150,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-SBS",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-SBS",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "SBS 弹性体改性沥青防水卷材",
     "sortOrder": 16,
     "remark": "",
@@ -160,8 +160,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-APP",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-APP",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "APP 塑性体改性沥青防水卷材",
     "sortOrder": 17,
     "remark": "",
@@ -170,8 +170,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "沥青复合胎柔性防水卷材",
     "sortOrder": 18,
     "remark": "",
@@ -180,8 +180,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-2",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-2",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "改性沥青聚乙烯胎防水卷",
     "sortOrder": 19,
     "remark": "",
@@ -190,8 +190,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-3",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-3",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "石油沥青纸胎油毡",
     "sortOrder": 20,
     "remark": "",
@@ -280,8 +280,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-50",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-50",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-50",
     "sortOrder": 29,
     "remark": "",
@@ -290,8 +290,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-F-72",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-F-72",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "F-72",
     "sortOrder": 30,
     "remark": "",
@@ -300,8 +300,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-F-90",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-F-90",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "F-90",
     "sortOrder": 31,
     "remark": "",
@@ -310,8 +310,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-60",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-60",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-60",
     "sortOrder": 32,
     "remark": "",
@@ -320,8 +320,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-75",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-75",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-75",
     "sortOrder": 33,
     "remark": "",
@@ -330,8 +330,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-90",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-90",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-90",
     "sortOrder": 34,
     "remark": "",
@@ -340,8 +340,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-100",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-100",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-100",
     "sortOrder": 35,
     "remark": "",
@@ -350,8 +350,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-115",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-115",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-115",
     "sortOrder": 36,
     "remark": "",
@@ -360,8 +360,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-C-130",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-C-130",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "C-130",
     "sortOrder": 37,
     "remark": "",
@@ -370,8 +370,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-F-41",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-F-41",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "F-41",
     "sortOrder": 38,
     "remark": "",
@@ -380,8 +380,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-塑料管材-F-55",
-    "inspectionObjectCode": "OBJ-SP01-P12-塑料管材",
+    "code": "MO-OBJ-SP01-P12-plastic-pipe-F-55",
+    "inspectionObjectCode": "OBJ-SP01-P12-plastic-pipe",
     "name": "F-55",
     "sortOrder": 39,
     "remark": "",
@@ -390,8 +390,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-4",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-4",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "卷材与卷材",
     "sortOrder": 40,
     "remark": "",
@@ -400,8 +400,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-5",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-5",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "卷材与铝板",
     "sortOrder": 41,
     "remark": "",
@@ -410,8 +410,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-6",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-6",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "卷材与铝板(上表面)",
     "sortOrder": 42,
     "remark": "",
@@ -420,8 +420,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P10-防水卷材-x-7",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "code": "MO-OBJ-SP01-P10-waterproof-membrane-x-7",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "name": "卷材与铝板(下表面)",
     "sortOrder": 43,
     "remark": "",
@@ -430,8 +430,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-金属管材-B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "MO-OBJ-SP01-P12-metal-pipe-B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "B型",
     "sortOrder": 44,
     "remark": "",
@@ -440,8 +440,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "MO-OBJ-SP01-P12-金属管材-Z",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "MO-OBJ-SP01-P12-metal-pipe-Z",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Z型",
     "sortOrder": 45,
     "remark": "",

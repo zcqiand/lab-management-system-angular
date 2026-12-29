@@ -25,31 +25,31 @@
   },
   {
     "reportNameCode": "RN-103-1",
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-103-2",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-103-3",
-    "inspectionObjectCode": "OBJ-SP01-P3-细骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-fine-aggregate",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-103-4",
-    "inspectionObjectCode": "OBJ-SP01-P3-粗骨料",
+    "inspectionObjectCode": "OBJ-SP01-P3-coarse-aggregate",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-103-5",
-    "inspectionObjectCode": "OBJ-SP01-P3-轻集料",
+    "inspectionObjectCode": "OBJ-SP01-P3-lightweight-aggregate",
     "createdAt": "",
     "updatedAt": ""
   },
@@ -157,37 +157,37 @@
   },
   {
     "reportNameCode": "RN-110-1",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-110-2",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-110-3",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水卷材",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-membrane",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-110-3",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水涂料",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-coating",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-110-3",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水密封材料及其他防水材料",
+    "inspectionObjectCode": "OBJ-SP01-P10-sealing-and-other-waterproofing-materials",
     "createdAt": "",
     "updatedAt": ""
   },
   {
     "reportNameCode": "RN-110-4",
-    "inspectionObjectCode": "OBJ-SP01-P10-防水涂料",
+    "inspectionObjectCode": "OBJ-SP01-P10-waterproof-coating",
     "createdAt": "",
     "updatedAt": ""
   }

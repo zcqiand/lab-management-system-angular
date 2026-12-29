@@ -540,8 +540,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q215A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q215A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q215A",
     "sortOrder": 55,
     "remark": "",
@@ -550,8 +550,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q235C",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q235C",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q235C",
     "sortOrder": 56,
     "remark": "",
@@ -560,8 +560,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q355B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q355B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q355B",
     "sortOrder": 57,
     "remark": "",
@@ -570,8 +570,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q355C",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q355C",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q355C",
     "sortOrder": 58,
     "remark": "",
@@ -580,8 +580,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q355D",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q355D",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q355D",
     "sortOrder": 59,
     "remark": "",
@@ -590,8 +590,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q345C",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q345C",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q345C",
     "sortOrder": 60,
     "remark": "",
@@ -600,8 +600,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-8",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-8",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "8",
     "sortOrder": 61,
     "remark": "",
@@ -610,8 +610,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-10",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-10",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "10",
     "sortOrder": 62,
     "remark": "",
@@ -620,8 +620,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-15",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-15",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "15",
     "sortOrder": 63,
     "remark": "",
@@ -630,8 +630,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-20",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-20",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "20",
     "sortOrder": 64,
     "remark": "",
@@ -640,8 +640,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q275A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q275A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q275A",
     "sortOrder": 65,
     "remark": "",
@@ -650,8 +650,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q275B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q275B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q275B",
     "sortOrder": 66,
     "remark": "",
@@ -660,8 +660,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q195a",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q195a",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q195a",
     "sortOrder": 67,
     "remark": "",
@@ -670,8 +670,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q215B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q215B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q215B",
     "sortOrder": 68,
     "remark": "",
@@ -680,8 +680,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q235A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q235A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q235A",
     "sortOrder": 69,
     "remark": "",
@@ -690,8 +690,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q235B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q235B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q235B",
     "sortOrder": 70,
     "remark": "",
@@ -700,8 +700,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q295A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q295A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q295A",
     "sortOrder": 71,
     "remark": "",
@@ -710,8 +710,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q295B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q295B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q295B",
     "sortOrder": 72,
     "remark": "",
@@ -720,8 +720,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q345A",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q345A",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q345A",
     "sortOrder": 73,
     "remark": "",
@@ -730,8 +730,8 @@
     "tenantId": "TENANT-001"
   },
   {
-    "code": "BR-OBJ-SP01-P12-金属管材-Q345B",
-    "inspectionObjectCode": "OBJ-SP01-P12-金属管材",
+    "code": "BR-OBJ-SP01-P12-metal-pipe-Q345B",
+    "inspectionObjectCode": "OBJ-SP01-P12-metal-pipe",
     "name": "Q345B",
     "sortOrder": 74,
     "remark": "",
