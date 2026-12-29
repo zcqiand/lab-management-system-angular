@@ -24,6 +24,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { ReportNamesService } from "../../../api/endpoints/report-names/report-names.service";
 import { compactParams } from "../../../api/params";
 import type { InspectionReportName } from "../../../api/endpoints/model/inspectionReportName";
@@ -280,8 +282,8 @@ export class ReportNameConfirmDialogComponent {
               @for (r of items(); track r.code) {
                 <tr data-fn="M06.F07.I01">
                   <td class="mono">{{ r.code }}</td>
-                  <td>{{ r.name }}</td>
-                  <td>{{ r.fullName ?? "—" }}</td>
+                  <td>{{ nameOf(r) }}</td>
+                  <td>{{ fullNameOf(r) }}</td>
                   <td class="mono">{{ r.templatePath ?? "—" }}</td>
                   <td class="muted-xs">{{ r.sortOrder }}</td>
                   <td class="ops">
@@ -391,6 +393,13 @@ export class ReportNameConfirmDialogComponent {
 })
 export class ReportNameListComponent {
   private readonly api = inject(ReportNamesService);
+
+  /** refdata-i18n ①数据孪生消费点：模板内调用（渲染期读 locale signal 被追踪）。 */
+  readonly nameOf = (r: InspectionReportName): string =>
+    pickI18n(r.name, r.nameI18n, getLocale());
+  readonly fullNameOf = (r: InspectionReportName): string =>
+    r.fullName ? pickI18n(r.fullName, r.fullNameI18n, getLocale()) : "—";
+
   private readonly dialog = inject(MatDialog);
 
   readonly items = signal<InspectionReportName[]>([]);

@@ -36,6 +36,8 @@ import { MatSelectModule } from "@angular/material/select";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { EmptyStateComponent } from "../../ui/empty-state.component";
 import { ParameterStandardLinkDialogComponent } from "./parameter-standard-link-dialog";
 import { SpecialtyObjectTreeComponent, type TreeGroup } from "./specialty-object-tree";
@@ -59,6 +61,9 @@ const UNLINKED_GROUP = "__unlinked";
 export interface ListItem {
   code: string;
   name: string;
+  /** refdata-i18n ①数据孪生：五语译文（可空=未灌） */
+  nameI18n?: Record<string, string>;
+  unitI18n?: Record<string, string>;
   officialNo?: string;
   sortOrder?: number;
   enabled?: boolean;
@@ -888,6 +893,15 @@ export class InspectionCapabilityListComponent {
 
   statusCn(status: string | undefined): string {
     return STANDARD_STATUS_CN[status ?? ""] ?? status ?? "-";
+  }
+
+  /** refdata-i18n ①数据孪生消费点：模板内调用（渲染期读 locale signal 被追踪，setLocale 即重渲）。 */
+  nameOf(item: ListItem): string {
+    return pickI18n(item.name, item.nameI18n, getLocale());
+  }
+
+  unitOf(item: ListItem): string {
+    return item.unit ? pickI18n(item.unit, item.unitI18n, getLocale()) : "-";
   }
 
   onSpecialtyFilter(v: string): void {

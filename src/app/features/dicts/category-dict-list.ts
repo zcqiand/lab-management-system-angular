@@ -49,6 +49,8 @@ import type { InspectionSpecialty } from "../../../api/endpoints/model/inspectio
 import type { SpecialtyObjectLink } from "../../../api/endpoints/model/specialtyObjectLink";
 import type { InspectionSpec } from "../../../api/endpoints/model/inspectionSpec";
 import type { CreateCatalogEntryRequest } from "../../../api/endpoints/model/createCatalogEntryRequest";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import type { UpdateCatalogEntryRequest } from "../../../api/endpoints/model/updateCatalogEntryRequest";
 
 /** 型号/规格/等级/牌号 通用行结构（4 个 InspectionModel/Spec/Grade/Brand 同构，code 为主键）。 */
@@ -252,8 +254,8 @@ const ENTITY_KEY: Record<CatalogEndpoint, `dict.entity.${string}`> = {
                     <span class="sort" [attr.data-testid]="'sort-' + item.code">{{
                       item.sortOrder
                     }}</span>
-                    <span class="truncate name">{{ item.name }}</span>
-                    <span class="truncate remark">{{ item.remark ?? "" }}</span>
+                    <span class="truncate name">{{ nameOf(item) }}</span>
+                    <span class="truncate remark">{{ remarkOf(item) }}</span>
                     <span class="ops">
                       <button
                         mat-button
@@ -459,6 +461,12 @@ export class CategoryDictListComponent implements OnInit {
   readonly deleteDataFn = input<string | undefined>(undefined);
 
   readonly t = t;
+
+  /** refdata-i18n ①数据孪生消费点：模板内调用（渲染期读 locale signal 被追踪）。 */
+  readonly nameOf = (item: CatalogRow): string =>
+    pickI18n(item.name, item.nameI18n, getLocale());
+  readonly remarkOf = (item: CatalogRow): string =>
+    pickI18n(item.remark ?? "", item.remarkI18n, getLocale());
 
   private readonly catalogSvc = inject(InspectionCatalogService);
   private readonly dictionary = inject(InspectionDictionaryService);

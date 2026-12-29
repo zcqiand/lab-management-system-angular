@@ -100,7 +100,7 @@
           @for (item of items(); track item.code) {
           <tr>
             <td><span class="mono">{{ item.code }}</span></td>
-            <td>{{ item.name }}</td>
+            <td>{{ nameOf(item) }}</td>
             @if (resource() === "specialties") {
             <td>{{ item.officialNo ?? "-" }}</td>
             <td>
@@ -120,7 +120,7 @@
               >
             </td>
             } @if (resource() === "parameters") {
-            <td>{{ item.unit ?? "-" }}</td>
+            <td>{{ unitOf(item) }}</td>
             <td>
               <span class="badge" [class.outline]="item.sourceType !== 'official'"
                 >{{ item.sourceType === "official" ? "官方" : "自定义" }}</span

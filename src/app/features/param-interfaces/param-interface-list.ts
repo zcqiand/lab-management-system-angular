@@ -23,6 +23,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { ParamInterfacesService } from "../../../api/endpoints/param-interfaces/param-interfaces.service";
 import { compactParams } from "../../../api/params";
 import type { ParamInterface } from "../../../api/endpoints/model/paramInterface";
@@ -283,7 +285,7 @@ export class ParamInterfaceConfirmDialogComponent {
               @for (r of items(); track r.code) {
                 <tr data-fn="M06.F08.I01">
                   <td class="mono">{{ r.code }}</td>
-                  <td>{{ r.name ?? "—" }}</td>
+                  <td>{{ nameOf(r) }}</td>
                   <td class="muted-xs">{{ r.version }}</td>
                   <td class="ops">
                     <button mat-button (click)="openEdit(r)">编辑</button>
@@ -389,6 +391,11 @@ export class ParamInterfaceConfirmDialogComponent {
 })
 export class ParamInterfaceListComponent {
   private readonly api = inject(ParamInterfacesService);
+
+  /** refdata-i18n ①数据孪生消费点：模板内调用（渲染期读 locale signal 被追踪）。 */
+  readonly nameOf = (r: ParamInterface): string =>
+    r.name ? pickI18n(r.name, r.nameI18n, getLocale()) : "—";
+
   private readonly dialog = inject(MatDialog);
 
   readonly items = signal<ParamInterface[]>([]);

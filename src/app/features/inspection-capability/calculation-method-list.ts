@@ -34,6 +34,8 @@ import { MarkdownRemarkComponent } from "../../ui/markdown-remark";
 import { CalculationMethodsService } from "../../../api/endpoints/calculation-methods/calculation-methods.service";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
 import { compactParams } from "../../../api/params";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import type { CalculationMethod } from "../../../api/endpoints/model/calculationMethod";
 import type { CalculationAlgorithmType } from "../../../api/endpoints/model/calculationAlgorithmType";
 
@@ -43,6 +45,8 @@ type CalcRule = CalculationMethod;
 interface Opt {
   code: string;
   name: string;
+  /** refdata-i18n ①数据孪生：五语译文（可空=未灌） */
+  nameI18n?: Record<string, string>;
 }
 
 const ALGORITHMS: Array<{ value: string; label: string }> = [
@@ -298,7 +302,7 @@ export class CalcMethodFormDialogComponent {
                         algoLabel(row.algorithmType)
                       }}</span>
                     </td>
-                    <td><app-markdown-remark [text]="row.remark ?? ''" /></td>
+                    <td><app-markdown-remark [text]="remarkOf(row)" /></td>
                     <td class="ops">
                       <button
                         mat-button
@@ -442,13 +446,26 @@ export class CalculationMethodListComponent {
     );
   });
 
-  /** 契约实体不带 objectName/parameterName 冗余列——由字典 code 反查。 */
+  /** 契约实体不带 objectName/parameterName 冗余列——由字典 code 反查。
+   * refdata-i18n：反查名经 pickI18n 按当前 locale 取值（computed 读 locale signal，
+   * setLocale 即重算重渲）。 */
   readonly objectNameByCode = computed(
-    () => new Map(this.objects().map((o) => [o.code, o.name])),
+    () =>
+      new Map(
+        this.objects().map((o) => [o.code, pickI18n(o.name, o.nameI18n, getLocale())]),
+      ),
   );
   readonly parameterNameByCode = computed(
-    () => new Map(this.parameters().map((p) => [p.code, p.name])),
+    () =>
+      new Map(
+        this.parameters().map((p) => [p.code, pickI18n(p.name, p.nameI18n, getLocale())]),
+      ),
   );
+
+  /** refdata-i18n：说明 Markdown 经 pickI18n 按当前 locale 取值。 */
+  remarkOf(row: CalcRule): string {
+    return row.remark ? pickI18n(row.remark, row.remarkI18n, getLocale()) : "";
+  }
 
   constructor() {
     effect(() => {
