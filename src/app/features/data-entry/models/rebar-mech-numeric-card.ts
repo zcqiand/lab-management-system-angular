@@ -27,6 +27,7 @@ import {
   rounderFor,
 } from "./rebar-mechanics";
 import type { RebarMechResult, RebarMechFormula } from "./rebar-mechanics";
+import { dictVerdict, getLocale } from "../../../../i18n";
 
 const MANUAL_VERDICTS = ["合格", "不合格"] as const;
 
@@ -58,7 +59,7 @@ interface NumericConfig {
         </span>
         <span class="verdict-wrap">
           @if (verdict(); as v) {
-            <span [class]="verdictClass()">{{ v }}</span>
+            <span [class]="verdictClass()">{{ verdictDisplay() }}</span>
           } @else {
             <select
               [value]="record()?.verdict ?? ''"
@@ -381,6 +382,11 @@ export class RebarMechNumericCardComponent extends ParamCardBase {
   protected readonly mean = computed(() => meanOf(this.strengths(), this.round()));
 
   protected readonly verdict = computed(() => autoVerdict(this.mean(), this.req()));
+
+  /** refdata-i18n Task 12：verdict 展示面走 ②UI 字典闭集映射。 */
+  protected readonly verdictDisplay = computed(() =>
+    dictVerdict(this.verdict(), getLocale()),
+  );
 
   protected readonly verdictClass = computed(() =>
     this.verdict() === "合格"

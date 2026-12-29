@@ -17,6 +17,7 @@ import { TASK_REPORT_MESSAGES } from "./inner-task-report-messages";
 import { DASHBOARD_MESSAGES } from "./inner-dashboard-messages";
 import { RECEIPT_LIST_MESSAGES } from "./inner-receipt-list-messages";
 import { RECEIPT_DETAIL_MESSAGES } from "./inner-receipt-detail-messages";
+import { VERDICT_MESSAGES } from "./inner-verdict-messages";
 
 function merge<L extends "zh-CN" | "zh-TW" | "en" | "ja" | "de" | "es">(locale: L) {
   return {
@@ -29,6 +30,7 @@ function merge<L extends "zh-CN" | "zh-TW" | "en" | "ja" | "de" | "es">(locale: 
     ...DASHBOARD_MESSAGES[locale],
     ...RECEIPT_LIST_MESSAGES[locale],
     ...RECEIPT_DETAIL_MESSAGES[locale],
+    ...VERDICT_MESSAGES[locale],
   };
 }
 

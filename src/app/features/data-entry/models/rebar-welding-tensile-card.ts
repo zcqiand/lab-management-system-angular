@@ -20,6 +20,7 @@ import {
 import type { TensileSpecimen } from "./rebar-welding";
 import { ParamCardBase } from "./param-card-base";
 import { requirementLabel, techReqKey } from "./types";
+import { dictVerdict, getLocale } from "../../../../i18n";
 
 /** 断裂特征枚举（按 JGJ/T 27-2014 习惯）。 */
 const FRACTURE_OPTIONS = ["母材断裂", "焊缝断裂", "热影响区断裂", "其他"];
@@ -58,7 +59,7 @@ function autoVerdict(
         </span>
         <span class="verdict-wrap">
           @if (verdict(); as v) {
-            <span [class]="verdictClass()">{{ v }}</span>
+            <span [class]="verdictClass()">{{ verdictDisplay() }}</span>
           } @else {
             <select
               [value]="record()?.verdict ?? ''"
@@ -278,6 +279,11 @@ export class RebarWeldingTensileCardComponent extends ParamCardBase {
   );
 
   protected readonly verdict = computed(() => autoVerdict(this.mean(), this.req()));
+
+  /** refdata-i18n Task 12：verdict 展示面走 ②UI 字典闭集映射。 */
+  protected readonly verdictDisplay = computed(() =>
+    dictVerdict(this.verdict(), getLocale()),
+  );
 
   protected readonly verdictClass = computed(() =>
     this.verdict() === "合格"

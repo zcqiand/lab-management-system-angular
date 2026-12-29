@@ -133,3 +133,5 @@ export function withLocaleParam(rawUrl: string): string {
     return rawUrl;
   }
 }
+
+export { dictVerdict } from "./dict-verdict";

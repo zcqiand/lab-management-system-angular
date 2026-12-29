@@ -14,6 +14,7 @@ import {
 } from "@angular/core";
 
 import { ParamCardBase } from "./param-card-base";
+import { dictVerdict, getLocale } from "../../../../i18n";
 
 export interface CompactionDegreeRow {
   code: string;
@@ -216,7 +217,7 @@ function parseResult(raw: string | undefined, count: number): ParsedState {
                       : 'v-none'
                 "
               >
-                {{ r.verdict || "—" }}
+                {{ vDict(r.verdict) || "—" }}
               </td>
             </tr>
           }
@@ -290,6 +291,11 @@ function parseResult(raw: string | undefined, count: number): ParsedState {
   ],
 })
 export class SoilCompactionDegreeCardComponent extends ParamCardBase {
+  /** refdata-i18n Task 12：verdict 展示面走 ②UI 字典闭集映射（模板经类成员取用）。 */
+  protected vDict(v: string): string {
+    return dictVerdict(v, getLocale());
+  }
+
   protected readonly cfg = computed(
     () => (this.config() ?? {}) as { rowCount?: number; showMaxDensityColumn?: boolean },
   );

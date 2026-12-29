@@ -16,6 +16,7 @@ import { autoVerdict, parseStrengthRecord } from "./cement-strength";
 import type { StrengthResult } from "./cement-strength";
 import { ParamCardBase } from "./param-card-base";
 import { requirementLabel, techReqKey } from "./types";
+import { dictVerdict, getLocale } from "../../../../i18n";
 
 const MANUAL_VERDICTS = ["合格", "不合格"] as const;
 
@@ -34,7 +35,7 @@ const MANUAL_VERDICTS = ["合格", "不合格"] as const;
           class="verdict"
           [class.v-pass]="verdict() === '合格'"
           [class.v-fail]="verdict() === '不合格'"
-          >{{ verdict() || "未评定" }}</span
+          >{{ verdictDisplay() || "未评定" }}</span
         >
       </div>
       <table>
@@ -231,6 +232,11 @@ export class StrengthCardBaseComponent extends ParamCardBase {
     }
     return this.record()?.verdict ?? "";
   });
+
+  /** refdata-i18n Task 12：verdict 展示面走 ②UI 字典闭集映射（手选输入侧仍 zh 值）。 */
+  protected readonly verdictDisplay = computed(() =>
+    dictVerdict(this.verdict(), getLocale()),
+  );
 
   constructor() {
     super();
