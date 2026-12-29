@@ -4,6 +4,10 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionReportNameNameI18n } from "./inspectionReportNameNameI18n";
+import type { InspectionReportNameFullNameI18n } from "./inspectionReportNameFullNameI18n";
+import type { InspectionReportNameSummaryNameI18n } from "./inspectionReportNameSummaryNameI18n";
+import type { InspectionReportNameDescriptionI18n } from "./inspectionReportNameDescriptionI18n";
 
 /**
  * 报告名称（检测报告模板的字典条目，接样单 categoryCode 引用）
@@ -13,14 +17,22 @@ export interface InspectionReportName {
   code: string;
   /** 报告名称简称 */
   name: string;
+  /** 报告名称简称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  nameI18n?: InspectionReportNameNameI18n;
   /** 报告全称 */
   fullName?: string;
+  /** 报告全称五语孪生（refdata-i18n ①） */
+  fullNameI18n?: InspectionReportNameFullNameI18n;
   /** 报告模板路径 */
   templatePath?: string;
   /** 汇总表用名称 */
   summaryName?: string;
+  /** 汇总表用名称五语孪生（refdata-i18n ①） */
+  summaryNameI18n?: InspectionReportNameSummaryNameI18n;
   /** 描述 */
   description?: string;
+  /** 描述五语孪生（refdata-i18n ①） */
+  descriptionI18n?: InspectionReportNameDescriptionI18n;
   /** 排序号 */
   sortOrder: number;
   /** 创建时间 */

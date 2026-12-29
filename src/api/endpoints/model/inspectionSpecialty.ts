@@ -4,6 +4,7 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionSpecialtyNameI18n } from "./inspectionSpecialtyNameI18n";
 
 /**
  * 检测专项（能力字典顶层分类）
@@ -15,6 +16,8 @@ export interface InspectionSpecialty {
   officialNo: string;
   /** 专项名称 */
   name: string;
+  /** 专项名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；基行有 en，可空=未灌译文的行） */
+  nameI18n?: InspectionSpecialtyNameI18n;
   /** 是否官方专项 */
   isOfficial: boolean;
   /** 是否启用 */

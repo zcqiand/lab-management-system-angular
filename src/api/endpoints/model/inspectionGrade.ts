@@ -4,6 +4,8 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionGradeNameI18n } from "./inspectionGradeNameI18n";
+import type { InspectionGradeRemarkI18n } from "./inspectionGradeRemarkI18n";
 
 /**
  * 等级码表（M04 四码表之一）
@@ -15,8 +17,12 @@ export interface InspectionGrade {
   inspectionObjectCode?: string;
   /** 等级名称 */
   name: string;
+  /** 名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  nameI18n?: InspectionGradeNameI18n;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: InspectionGradeRemarkI18n;
   /** 排序号 */
   sortOrder: number;
   /** 创建时间 */

@@ -4,9 +4,28 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { SampleReceiptProjectNameI18n } from "./sampleReceiptProjectNameI18n";
+import type { SampleReceiptClientUnitI18n } from "./sampleReceiptClientUnitI18n";
+import type { SampleReceiptBuildingUnitI18n } from "./sampleReceiptBuildingUnitI18n";
+import type { SampleReceiptSupervisorUnitI18n } from "./sampleReceiptSupervisorUnitI18n";
+import type { SampleReceiptConstructionUnitI18n } from "./sampleReceiptConstructionUnitI18n";
+import type { SampleReceiptWitnessUnitI18n } from "./sampleReceiptWitnessUnitI18n";
+import type { SampleReceiptSamplingLocationI18n } from "./sampleReceiptSamplingLocationI18n";
+import type { SampleReceiptWitnessI18n } from "./sampleReceiptWitnessI18n";
+import type { SampleReceiptInspectorI18n } from "./sampleReceiptInspectorI18n";
+import type { SampleReceiptReceivedByI18n } from "./sampleReceiptReceivedByI18n";
+import type { SampleReceiptSampleSourceI18n } from "./sampleReceiptSampleSourceI18n";
+import type { SampleReceiptTestCategoryI18n } from "./sampleReceiptTestCategoryI18n";
+import type { SampleReceiptTestEnvironmentI18n } from "./sampleReceiptTestEnvironmentI18n";
+import type { SampleReceiptMainEquipmentI18n } from "./sampleReceiptMainEquipmentI18n";
+import type { SampleReceiptTestOperatorI18n } from "./sampleReceiptTestOperatorI18n";
 import type { RetestMode } from "./retestMode";
+import type { SampleReceiptRemarkI18n } from "./sampleReceiptRemarkI18n";
 import type { FlowStatus } from "./flowStatus";
 import type { FlowHistoryEntry } from "./flowHistoryEntry";
+import type { SampleReceiptLastSubmittedByI18n } from "./sampleReceiptLastSubmittedByI18n";
+import type { SampleReceiptAssigneeNameI18n } from "./sampleReceiptAssigneeNameI18n";
+import type { SampleReceiptConclusionI18n } from "./sampleReceiptConclusionI18n";
 import type { ReceiptResult } from "./receiptResult";
 
 /**
@@ -31,38 +50,68 @@ export interface SampleReceipt {
   categoryCode: string;
   /** 工程名称 */
   projectName?: string;
+  /** 五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  projectNameI18n?: SampleReceiptProjectNameI18n;
   /** 委托单位 */
   clientUnit?: string;
+  /** clientUnit五语孪生（refdata-i18n ①） */
+  clientUnitI18n?: SampleReceiptClientUnitI18n;
   /** 建设单位 */
   buildingUnit?: string;
+  /** buildingUnit五语孪生（refdata-i18n ①） */
+  buildingUnitI18n?: SampleReceiptBuildingUnitI18n;
   /** 监理单位 */
   supervisorUnit?: string;
+  /** supervisorUnit五语孪生（refdata-i18n ①） */
+  supervisorUnitI18n?: SampleReceiptSupervisorUnitI18n;
   /** 施工单位 */
   constructionUnit?: string;
+  /** constructionUnit五语孪生（refdata-i18n ①） */
+  constructionUnitI18n?: SampleReceiptConstructionUnitI18n;
   /** 见证单位 */
   witnessUnit?: string;
+  /** witnessUnit五语孪生（refdata-i18n ①） */
+  witnessUnitI18n?: SampleReceiptWitnessUnitI18n;
   /** 取样地点 */
   samplingLocation?: string;
+  /** samplingLocation五语孪生（refdata-i18n ①） */
+  samplingLocationI18n?: SampleReceiptSamplingLocationI18n;
   /** 见证人 */
   witness?: string;
+  /** witness五语孪生（refdata-i18n ①） */
+  witnessI18n?: SampleReceiptWitnessI18n;
   /** 见证人电话 */
   witnessPhone?: string;
   /** 取样人 */
   inspector?: string;
+  /** inspector五语孪生（refdata-i18n ①） */
+  inspectorI18n?: SampleReceiptInspectorI18n;
   /** 取样人电话 */
   inspectorPhone?: string;
   /** 接样人 */
   receivedBy: string;
+  /** receivedBy五语孪生（refdata-i18n ①） */
+  receivedByI18n?: SampleReceiptReceivedByI18n;
   /** 样品来源 */
   sampleSource: string;
+  /** sampleSource五语孪生（refdata-i18n ①） */
+  sampleSourceI18n?: SampleReceiptSampleSourceI18n;
   /** 检测类别（业务分类文案） */
   testCategory: string;
+  /** testCategory五语孪生（refdata-i18n ①） */
+  testCategoryI18n?: SampleReceiptTestCategoryI18n;
   /** 检测环境 */
   testEnvironment?: string;
+  /** testEnvironment五语孪生（refdata-i18n ①） */
+  testEnvironmentI18n?: SampleReceiptTestEnvironmentI18n;
   /** 主要设备 */
   mainEquipment?: string;
+  /** mainEquipment五语孪生（refdata-i18n ①） */
+  mainEquipmentI18n?: SampleReceiptMainEquipmentI18n;
   /** 检测人员 */
   testOperator?: string;
+  /** testOperator五语孪生（refdata-i18n ①） */
+  testOperatorI18n?: SampleReceiptTestOperatorI18n;
   /** 检测开始日期 */
   testStartDate?: string;
   /** 检测结束日期 */
@@ -73,6 +122,8 @@ export interface SampleReceipt {
   retestMode?: RetestMode;
   /** 备注 */
   remark?: string;
+  /** remark五语孪生（refdata-i18n ①） */
+  remarkI18n?: SampleReceiptRemarkI18n;
   /** 判定依据标准 code 数组 */
   judgmentBasis?: string[];
   /** 检测依据标准 code 数组 */
@@ -85,10 +136,14 @@ export interface SampleReceipt {
   flowHistory: FlowHistoryEntry[];
   /** 最近一次提交人 */
   lastSubmittedBy?: string;
+  /** lastSubmittedBy五语孪生（refdata-i18n ①） */
+  lastSubmittedByI18n?: SampleReceiptLastSubmittedByI18n;
   /** 检测任务负责人 ID */
   assigneeId?: string;
   /** 检测任务负责人姓名 */
   assigneeName?: string;
+  /** assigneeName五语孪生（refdata-i18n ①） */
+  assigneeNameI18n?: SampleReceiptAssigneeNameI18n;
   /** 计划检测日期 */
   plannedTestDate?: string;
   /** 报告编号 */
@@ -97,6 +152,8 @@ export interface SampleReceipt {
   reportDate?: string;
   /** 报告结论 */
   conclusion?: string;
+  /** conclusion五语孪生（refdata-i18n ①） */
+  conclusionI18n?: SampleReceiptConclusionI18n;
   /** 检测结果（通过/不通过/未评定） */
   result?: ReceiptResult;
   /** 报告签发时间 */

@@ -4,6 +4,7 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionStandardNameI18n } from "./inspectionStandardNameI18n";
 import type { InspectionStandardStatus } from "./inspectionStandardStatus";
 
 /**
@@ -14,6 +15,8 @@ export interface InspectionStandard {
   code: string;
   /** 标准名称（含编号，如 GB/T 50081-2019） */
   name: string;
+  /** 标准名称五语孪生（refdata-i18n ①） */
+  nameI18n?: InspectionStandardNameI18n;
   /** 版本号 */
   version?: string;
   /** 标准状态 */

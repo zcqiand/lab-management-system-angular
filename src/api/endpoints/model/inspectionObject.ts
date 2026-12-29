@@ -4,6 +4,8 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionObjectSourceProjectNameI18n } from "./inspectionObjectSourceProjectNameI18n";
+import type { InspectionObjectNameI18n } from "./inspectionObjectNameI18n";
 
 /**
  * 检测项目（挂在专项下，来源标准原文的项目条目）
@@ -17,8 +19,12 @@ export interface InspectionObject {
   sourceProjectNo: string;
   /** 来源项目名称（标准原文条目名） */
   sourceProjectName: string;
+  /** 来源项目名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  sourceProjectNameI18n?: InspectionObjectSourceProjectNameI18n;
   /** 项目名称 */
   name: string;
+  /** 项目名称五语孪生（refdata-i18n ①） */
+  nameI18n?: InspectionObjectNameI18n;
   /** 是否资质可选项目 */
   isOptionalForQualification: boolean;
   /** 是否官方项目 */

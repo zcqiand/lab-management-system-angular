@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.0
  */
 import type { QualificationLevel } from "./qualificationLevel";
+import type { ObjectParameterLinkRemarkI18n } from "./objectParameterLinkRemarkI18n";
 
 /**
  * 项目↔参数关联行（携带资质等级与出处页码）
@@ -20,4 +21,6 @@ export interface ObjectParameterLink {
   sourcePage?: number;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: ObjectParameterLinkRemarkI18n;
 }

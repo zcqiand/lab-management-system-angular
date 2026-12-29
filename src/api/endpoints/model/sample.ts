@@ -4,6 +4,13 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { SampleSampleNameI18n } from "./sampleSampleNameI18n";
+import type { SampleSpecificationI18n } from "./sampleSpecificationI18n";
+import type { SampleManufacturerI18n } from "./sampleManufacturerI18n";
+import type { SampleStructuralPartI18n } from "./sampleStructuralPartI18n";
+import type { SampleRepresentQuantityI18n } from "./sampleRepresentQuantityI18n";
+import type { SampleSampleQuantityI18n } from "./sampleSampleQuantityI18n";
+import type { SampleSupplyUnitI18n } from "./sampleSupplyUnitI18n";
 import type { SampleExt } from "./sampleExt";
 
 /**
@@ -20,26 +27,40 @@ export interface Sample {
   sampleCode: string;
   /** 样品名称 */
   sampleName?: string;
+  /** 样品名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  sampleNameI18n?: SampleSampleNameI18n;
   /** 型号（逻辑引用 M04 检测字典型号码表，不强制） */
   model?: string;
   /** 规格（逻辑引用 M04 规格码表） */
   specification?: string;
+  /** 规格五语孪生（refdata-i18n ①） */
+  specificationI18n?: SampleSpecificationI18n;
   /** 等级（逻辑引用 M04 等级码表） */
   grade?: string;
   /** 品牌（逻辑引用 M04 品牌码表） */
   brand?: string;
   /** 生产单位 */
   manufacturer?: string;
+  /** 生产单位五语孪生（refdata-i18n ①） */
+  manufacturerI18n?: SampleManufacturerI18n;
   /** 结构部位 */
   structuralPart?: string;
+  /** 结构部位五语孪生（refdata-i18n ①） */
+  structuralPartI18n?: SampleStructuralPartI18n;
   /** 代表数量（该样品代表的工程量，如 250 m³） */
   representQuantity?: string;
+  /** 代表数量五语孪生（refdata-i18n ①） */
+  representQuantityI18n?: SampleRepresentQuantityI18n;
   /** 样品数量 */
   sampleQuantity?: string;
+  /** 样品数量五语孪生（refdata-i18n ①） */
+  sampleQuantityI18n?: SampleSampleQuantityI18n;
   /** 批号 */
   batchNumber?: string;
   /** 供应单位 */
   supplyUnit?: string;
+  /** 供应单位五语孪生（refdata-i18n ①） */
+  supplyUnitI18n?: SampleSupplyUnitI18n;
   /** 进场日期 */
   arrivalDate?: string;
   /** 取样日期 */

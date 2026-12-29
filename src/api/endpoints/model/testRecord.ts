@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.0
  */
 import type { TestRecordExt } from "./testRecordExt";
+import type { TestRecordRequirementI18n } from "./testRecordRequirementI18n";
 
 /**
  * 检测记录（样品 × 检测参数一条实测记录，动态表单采集原值落 ext）
@@ -24,6 +25,8 @@ export interface TestRecord {
   ext: TestRecordExt;
   /** 技术要求快照（录入时点的要求文案，报告/列表直读） */
   requirement: string;
+  /** 技术要求快照五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  requirementI18n?: TestRecordRequirementI18n;
   /** 实测结果快照 */
   result: string;
   /** 判定结论快照（自动/人工判定产物） */

@@ -4,6 +4,8 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { ParamInterfaceNameI18n } from "./paramInterfaceNameI18n";
+import type { ParamInterfaceDescriptionI18n } from "./paramInterfaceDescriptionI18n";
 import type { ParamInterfaceConfig } from "./paramInterfaceConfig";
 
 /**
@@ -14,8 +16,12 @@ export interface ParamInterface {
   code: string;
   /** 界面名称 */
   name?: string;
+  /** 界面名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  nameI18n?: ParamInterfaceNameI18n;
   /** 描述 */
   description?: string;
+  /** 描述五语孪生（refdata-i18n ①） */
+  descriptionI18n?: ParamInterfaceDescriptionI18n;
   /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
   version: number;
   /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */

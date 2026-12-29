@@ -5,6 +5,8 @@
  * OpenAPI spec version: 0.0.0
  */
 import type { CalculationAlgorithmType } from "./calculationAlgorithmType";
+import type { CalculationMethodRoundingRuleI18n } from "./calculationMethodRoundingRuleI18n";
+import type { CalculationMethodRemarkI18n } from "./calculationMethodRemarkI18n";
 
 /**
  * 检测对象 × 检测参数的计算方法（复合主键 inspectionObjectCode + inspectionParameterCode）
@@ -24,8 +26,12 @@ export interface CalculationMethod {
   conditions?: string;
   /** 修约规则（展示/判定前的数值修约口径） */
   roundingRule?: string;
+  /** 修约规则五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  roundingRuleI18n?: CalculationMethodRoundingRuleI18n;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: CalculationMethodRemarkI18n;
   /** 排序号 */
   sortOrder: number;
   /** 创建时间 */

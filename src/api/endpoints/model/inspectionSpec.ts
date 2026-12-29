@@ -4,6 +4,8 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionSpecNameI18n } from "./inspectionSpecNameI18n";
+import type { InspectionSpecRemarkI18n } from "./inspectionSpecRemarkI18n";
 
 /**
  * 规格码表（M04 四码表之一）
@@ -15,8 +17,12 @@ export interface InspectionSpec {
   inspectionObjectCode?: string;
   /** 规格名称 */
   name: string;
+  /** 名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  nameI18n?: InspectionSpecNameI18n;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: InspectionSpecRemarkI18n;
   /** 排序号 */
   sortOrder: number;
   /** 创建时间 */

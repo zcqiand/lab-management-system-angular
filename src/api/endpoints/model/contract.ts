@@ -4,6 +4,16 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { ContractClientUnitI18n } from "./contractClientUnitI18n";
+import type { ContractProjectNameI18n } from "./contractProjectNameI18n";
+import type { ContractProjectLocationI18n } from "./contractProjectLocationI18n";
+import type { ContractConstructionUnitI18n } from "./contractConstructionUnitI18n";
+import type { ContractBuildingUnitI18n } from "./contractBuildingUnitI18n";
+import type { ContractSupervisorUnitI18n } from "./contractSupervisorUnitI18n";
+import type { ContractInspectionPersonI18n } from "./contractInspectionPersonI18n";
+import type { ContractWitnessUnitI18n } from "./contractWitnessUnitI18n";
+import type { ContractWitnessI18n } from "./contractWitnessI18n";
+import type { ContractContactPersonI18n } from "./contractContactPersonI18n";
 import type { ContractStatus } from "./contractStatus";
 
 /**
@@ -18,30 +28,50 @@ export interface Contract {
   contractCode: string;
   /** 委托单位 */
   clientUnit: string;
+  /** 委托单位五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  clientUnitI18n?: ContractClientUnitI18n;
   /** 工程名称 */
   projectName: string;
+  /** 工程名称五语孪生（refdata-i18n ①） */
+  projectNameI18n?: ContractProjectNameI18n;
   /** 工程地点 */
   projectLocation?: string;
+  /** 工程地点五语孪生（refdata-i18n ①） */
+  projectLocationI18n?: ContractProjectLocationI18n;
   /** 施工单位 */
   constructionUnit: string;
+  /** 施工单位五语孪生（refdata-i18n ①） */
+  constructionUnitI18n?: ContractConstructionUnitI18n;
   /** 检测专项 code（逻辑引用 M06 检测专项，不强制） */
   inspectionSpecialtyCode?: string;
   /** 建设单位 */
   buildingUnit?: string;
+  /** 建设单位五语孪生（refdata-i18n ①） */
+  buildingUnitI18n?: ContractBuildingUnitI18n;
   /** 监理单位 */
   supervisorUnit?: string;
+  /** 监理单位五语孪生（refdata-i18n ①） */
+  supervisorUnitI18n?: ContractSupervisorUnitI18n;
   /** 送样人员 */
   inspectionPerson?: string;
+  /** 送样人员五语孪生（refdata-i18n ①） */
+  inspectionPersonI18n?: ContractInspectionPersonI18n;
   /** 送样人员电话 */
   inspectionPhone?: string;
   /** 见证单位 */
   witnessUnit: string;
+  /** 见证单位五语孪生（refdata-i18n ①） */
+  witnessUnitI18n?: ContractWitnessUnitI18n;
   /** 见证人 */
   witness: string;
+  /** 见证人五语孪生（refdata-i18n ①） */
+  witnessI18n?: ContractWitnessI18n;
   /** 见证人电话 */
   witnessPhone?: string;
   /** 联系人 */
   contactPerson?: string;
+  /** 联系人五语孪生（refdata-i18n ①） */
+  contactPersonI18n?: ContractContactPersonI18n;
   /** 联系电话 */
   contactPhone?: string;
   /** 签订日期 */

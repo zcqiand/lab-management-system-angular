@@ -5,9 +5,12 @@
  * OpenAPI spec version: 0.0.0
  */
 import type { RequirementValueType } from "./requirementValueType";
+import type { TechnicalRequirementUnitI18n } from "./technicalRequirementUnitI18n";
 import type { RequirementComparison } from "./requirementComparison";
 import type { RequirementJudgmentMode } from "./requirementJudgmentMode";
 import type { RequirementVerificationStatus } from "./requirementVerificationStatus";
+import type { TechnicalRequirementClauseI18n } from "./technicalRequirementClauseI18n";
+import type { TechnicalRequirementRemarkI18n } from "./technicalRequirementRemarkI18n";
 
 /**
  * 技术要求（检测对象×参数×判定标准三元组的限值定义，复合主键）
@@ -33,6 +36,8 @@ export interface TechnicalRequirement {
   expression?: string;
   /** 计量单位 */
   unit?: string;
+  /** 计量单位五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+  unitI18n?: TechnicalRequirementUnitI18n;
   /** 判定比较符 */
   comparison: RequirementComparison;
   /** 判定模式 */
@@ -41,6 +46,8 @@ export interface TechnicalRequirement {
   verificationStatus: RequirementVerificationStatus;
   /** 标准原文条款号（溯源） */
   clause?: string;
+  /** 条款号五语孪生（refdata-i18n ①） */
+  clauseI18n?: TechnicalRequirementClauseI18n;
   /** 标准原文出处页码（溯源） */
   sourcePage?: number;
   /** 来源语料哈希（导入版本比对） */
@@ -57,6 +64,8 @@ export interface TechnicalRequirement {
   sieve?: string;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: TechnicalRequirementRemarkI18n;
   /** 排序号 */
   sortOrder: number;
   /** 创建时间 */

@@ -5,6 +5,7 @@
  * OpenAPI spec version: 0.0.0
  */
 import type { InspectionStandardRole } from "./inspectionStandardRole";
+import type { ObjectStandardLinkRemarkI18n } from "./objectStandardLinkRemarkI18n";
 
 /**
  * 项目↔标准关联行（role 区分检测/判定依据）
@@ -18,4 +19,6 @@ export interface ObjectStandardLink {
   role: InspectionStandardRole;
   /** 备注 */
   remark?: string;
+  /** 备注五语孪生（refdata-i18n ①） */
+  remarkI18n?: ObjectStandardLinkRemarkI18n;
 }

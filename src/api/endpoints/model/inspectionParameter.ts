@@ -4,6 +4,8 @@
  * (title)
  * OpenAPI spec version: 0.0.0
  */
+import type { InspectionParameterNameI18n } from "./inspectionParameterNameI18n";
+import type { InspectionParameterUnitI18n } from "./inspectionParameterUnitI18n";
 import type { InspectionParameterSourceType } from "./inspectionParameterSourceType";
 
 /**
@@ -14,8 +16,12 @@ export interface InspectionParameter {
   code: string;
   /** 参数名称 */
   name: string;
+  /** 参数名称五语孪生（refdata-i18n ①） */
+  nameI18n?: InspectionParameterNameI18n;
   /** 计量单位 */
   unit?: string;
+  /** 计量单位五语孪生（refdata-i18n ①） */
+  unitI18n?: InspectionParameterUnitI18n;
   /** 来源类型（官方/自建） */
   sourceType: InspectionParameterSourceType;
   /** 排序号 */
