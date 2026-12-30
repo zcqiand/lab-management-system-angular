@@ -25,7 +25,8 @@ import { MatInputModule } from "@angular/material/input";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { t } from "../../../i18n";
+import { t, getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { flowStageLabel } from "../../lib/flow-labels";
 import { ContractsService } from "../../../api/endpoints/contracts/contracts.service";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
@@ -156,7 +157,8 @@ const EMPTY_BODY: ReceiptBody = {
                 </td>
                 <td>{{ r.projectName ?? "—" }}</td>
                 <td>{{ r.clientUnit ?? "—" }}</td>
-                <td>{{ r.testCategory }}</td>
+                <!-- refdata-i18n 孪生消费点（en 残留收口）：检测类别列经 pickI18n 按 locale 取值 -->
+                <td>{{ twinOf(r.testCategory, r.testCategoryI18n) || "—" }}</td>
                 <td>
                   <span
                     class="badge"
@@ -326,6 +328,13 @@ const EMPTY_BODY: ReceiptBody = {
 export class ReceiptsListComponent {
   readonly t = t;
   readonly flowStageLabel = flowStageLabel;
+
+  /** refdata-i18n 孪生消费点（en 残留收口）：模板内调用（渲染期读 locale signal
+   *  被追踪，setLocale 即重渲）。缺键回基列不跨语言。 */
+  readonly twinOf = (
+    value: string | null | undefined,
+    i18n: Record<string, string> | null | undefined,
+  ): string => pickI18n(value, i18n, getLocale());
 
   private readonly api = inject(ReceiptsService);
   private readonly contractsApi = inject(ContractsService);

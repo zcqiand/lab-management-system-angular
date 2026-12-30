@@ -23,7 +23,8 @@ import { MatSelectModule } from "@angular/material/select";
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { t } from "../../../i18n";
+import { t, getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { ContractsService } from "../../../api/endpoints/contracts/contracts.service";
 import { compactParams } from "../../../api/params";
 import type { Contract } from "../../../api/endpoints/model/contract";
@@ -137,9 +138,10 @@ const EMPTY_BODY: ContractBody = {
               @for (c of items(); track c.id) {
                 <tr data-fn="M02.F01.I01">
                   <td class="mono">{{ c.contractCode }}</td>
-                  <td>{{ c.projectName }}</td>
-                  <td>{{ c.clientUnit }}</td>
-                  <td>{{ c.witness }}</td>
+                  <!-- refdata-i18n 孪生消费点（en 残留收口）：三列经 pickI18n 按 locale 取值 -->
+                  <td>{{ twinOf(c.projectName, c.projectNameI18n) }}</td>
+                  <td>{{ twinOf(c.clientUnit, c.clientUnitI18n) }}</td>
+                  <td>{{ twinOf(c.witness, c.witnessI18n) }}</td>
                   <td>
                     <span class="badge" [class.archived]="c.status !== 'active'">{{
                       c.status === "active"
@@ -292,6 +294,13 @@ export class ContractsListComponent {
   private readonly dialog = inject(MatDialog);
 
   readonly t = t;
+
+  /** refdata-i18n 孪生消费点（en 残留收口）：模板内调用（渲染期读 locale signal
+   *  被追踪，setLocale 即重渲）。缺键回基列不跨语言。 */
+  readonly twinOf = (
+    value: string | null | undefined,
+    i18n: Record<string, string> | null | undefined,
+  ): string => pickI18n(value, i18n, getLocale());
 
   readonly items = signal<Contract[]>([]);
   readonly total = signal(0);

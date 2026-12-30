@@ -21,7 +21,8 @@ import {
 import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
-import { t } from "../../../i18n";
+import { t, getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { flowStageLabel } from "../../lib/flow-labels";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { ReportPreviewModalComponent } from "../data-entry/report-preview-modal";
@@ -60,45 +61,47 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
               <span class="k">{{ t("receiptDetail.commissionDate") }}</span
               >{{ r.commissionDate }}
             </div>
+            <!-- refdata-i18n 孪生消费点（en 残留收口）：12 字段经 pickI18n 按 locale
+                 取值（缺键回基列，zh-CN 永远走基列） -->
             <div>
               <span class="k">{{ t("receiptDetail.projectName") }}</span
-              >{{ r.projectName ?? "—" }}
+              >{{ twinOf(r.projectName, r.projectNameI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.clientUnit") }}</span
-              >{{ r.clientUnit ?? "—" }}
+              >{{ twinOf(r.clientUnit, r.clientUnitI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.buildingUnit") }}</span
-              >{{ r.buildingUnit ?? "—" }}
+              >{{ twinOf(r.buildingUnit, r.buildingUnitI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.supervisorUnit") }}</span
-              >{{ r.supervisorUnit ?? "—" }}
+              >{{ twinOf(r.supervisorUnit, r.supervisorUnitI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.constructionUnit") }}</span
-              >{{ r.constructionUnit ?? "—" }}
+              >{{ twinOf(r.constructionUnit, r.constructionUnitI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.witnessUnit") }}</span
-              >{{ r.witnessUnit ?? "—" }}
+              >{{ twinOf(r.witnessUnit, r.witnessUnitI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.witness") }}</span
-              >{{ r.witness ?? "—" }}
+              >{{ twinOf(r.witness, r.witnessI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.inspector") }}</span
-              >{{ r.inspector ?? "—" }}
+              >{{ twinOf(r.inspector, r.inspectorI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.samplingLocation") }}</span
-              >{{ r.samplingLocation ?? "—" }}
+              >{{ twinOf(r.samplingLocation, r.samplingLocationI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.receivedBy") }}</span
-              >{{ r.receivedBy }}
+              >{{ twinOf(r.receivedBy, r.receivedByI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.reportCategory") }}</span
@@ -106,11 +109,11 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.testCategory") }}</span
-              >{{ r.testCategory }}
+              >{{ twinOf(r.testCategory, r.testCategoryI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.sampleSource") }}</span
-              >{{ r.sampleSource }}
+              >{{ twinOf(r.sampleSource, r.sampleSourceI18n) || "—" }}
             </div>
             <div>
               <span class="k">{{ t("receiptDetail.contractId") }}</span
@@ -266,6 +269,13 @@ import type { SampleReceipt } from "../../../api/endpoints/model/sampleReceipt";
 export class ReceiptDetailComponent {
   readonly t = t;
   readonly flowStageLabel = flowStageLabel;
+
+  /** refdata-i18n 孪生消费点（en 残留收口）：模板内调用（渲染期读 locale signal
+   *  被追踪，setLocale 即重渲）。缺键回基列不跨语言。 */
+  readonly twinOf = (
+    value: string | null | undefined,
+    i18n: Record<string, string> | null | undefined,
+  ): string => pickI18n(value, i18n, getLocale());
 
   private readonly api = inject(ReceiptsService);
   private readonly route = inject(ActivatedRoute);

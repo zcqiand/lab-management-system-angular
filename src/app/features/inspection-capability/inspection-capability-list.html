@@ -42,7 +42,8 @@
           >
             <mat-option value="">全部专项</mat-option>
             @for (s of specialtyOptions(); track s.code) {
-            <mat-option [value]="s.code">{{ s.name }}</mat-option>
+            <!-- refdata-i18n ①数据孪生消费点（en 残留收口）：下拉 option 经 pickI18n -->
+            <mat-option [value]="s.code">{{ nameOf(s) }}</mat-option>
             }
           </mat-select>
         </mat-form-field>
@@ -56,7 +57,7 @@
           >
             <mat-option value="">全部项目</mat-option>
             @for (o of objectOptions(); track o.code) {
-            <mat-option [value]="o.code">{{ o.name }}</mat-option>
+            <mat-option [value]="o.code">{{ nameOf(o) }}</mat-option>
             }
           </mat-select>
         </mat-form-field>

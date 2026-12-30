@@ -537,16 +537,22 @@ export class InspectionCapabilityListComponent {
     for (const s of this.specialtyOptions()) {
       const members = bySp.get(s.code) ?? [];
       if (resource === "objects") {
-        groups.push({ code: s.code, name: s.name, total: members.length, leaves: [] });
+        groups.push({
+          // refdata-i18n ①数据孪生消费点（en 残留收口）：树分组名经 pickI18n 按 locale 取值
+          code: s.code,
+          name: pickI18n(s.name, s.nameI18n, getLocale()),
+          total: members.length,
+          leaves: [],
+        });
       } else {
         const leaves = members.map((o) => ({
           code: o.code,
-          name: o.name,
+          name: pickI18n(o.name, o.nameI18n, getLocale()),
           count: paramCounts[o.code] ?? 0,
         }));
         groups.push({
           code: s.code,
-          name: s.name,
+          name: pickI18n(s.name, s.nameI18n, getLocale()),
           total: leaves.reduce((sum, l) => sum + l.count, 0),
           leaves,
         });
@@ -555,7 +561,7 @@ export class InspectionCapabilityListComponent {
     if (resource === "parameters" && unlinked.length > 0) {
       const leaves = unlinked.map((o) => ({
         code: o.code,
-        name: o.name,
+        name: pickI18n(o.name, o.nameI18n, getLocale()),
         count: paramCounts[o.code] ?? 0,
       }));
       groups.push({
