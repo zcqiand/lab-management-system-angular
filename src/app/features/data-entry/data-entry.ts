@@ -23,6 +23,8 @@ import { firstValueFrom } from "rxjs";
 
 import { PageLoadingComponent } from "../../ui/page-loading.component";
 import { flowStageLabel } from "../../lib/flow-labels";
+import { getLocale } from "../../../i18n";
+import { pickI18n } from "../../../i18n/pick-i18n";
 import { ReceiptsService } from "../../../api/endpoints/receipts/receipts.service";
 import { SamplesService } from "../../../api/endpoints/samples/samples.service";
 import { InspectionDictionaryService } from "../../../api/endpoints/inspection-dictionary/inspection-dictionary.service";
@@ -115,7 +117,7 @@ import type { ParamCardPatch } from "./models/types";
                     r.commissionCode
                   }}</a>
                 </td>
-                <td>{{ r.projectName ?? "—" }}</td>
+                <td>{{ twinOf(r.projectName, r.projectNameI18n) || "—" }}</td>
                 <!-- 人员列回退链：取消任务后 assigneeName=""（空串非 nullish），|| 才回退（react TaskAssignmentList L147 同款）；日期列仅 nullish 回退保持 ?? -->
                 <td>{{ r.assigneeName || "—" }}</td>
                 <td>{{ r.plannedTestDate ?? "—" }}</td>
@@ -242,6 +244,13 @@ import type { ParamCardPatch } from "./models/types";
 })
 export class DataEntryComponent {
   readonly flowStageLabel = flowStageLabel;
+
+  /** refdata-i18n 孪生消费点（en 残留收口）：渲染期读 locale signal 被追踪，
+   *  setLocale 即重渲。缺键回基列不跨语言。 */
+  readonly twinOf = (
+    value: string | null | undefined,
+    i18n: Record<string, string> | null | undefined,
+  ): string => pickI18n(value, i18n, getLocale());
 
   private readonly api = inject(ReceiptsService);
   private readonly dialog = inject(MatDialog);

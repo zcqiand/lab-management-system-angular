@@ -155,8 +155,8 @@ const EMPTY_BODY: ReceiptBody = {
                     r.commissionCode
                   }}</a>
                 </td>
-                <td>{{ r.projectName ?? "—" }}</td>
-                <td>{{ r.clientUnit ?? "—" }}</td>
+                <td>{{ twinOf(r.projectName, r.projectNameI18n) || "—" }}</td>
+                <td>{{ twinOf(r.clientUnit, r.clientUnitI18n) || "—" }}</td>
                 <!-- refdata-i18n 孪生消费点（en 残留收口）：检测类别列经 pickI18n 按 locale 取值 -->
                 <td>{{ twinOf(r.testCategory, r.testCategoryI18n) || "—" }}</td>
                 <td>
@@ -521,7 +521,9 @@ export class ReceiptsListComponent {
           >
             <option value="">请选择合同</option>
             @for (c of data.contracts; track c.id) {
-              <option [value]="c.id">{{ c.contractCode + SEP + c.projectName }}</option>
+              <option [value]="c.id">
+                {{ c.contractCode + SEP + twinOf(c.projectName, c.projectNameI18n) }}
+              </option>
             }
           </select>
         </div>
@@ -636,6 +638,13 @@ export class ReceiptsListComponent {
 })
 export class ReceiptFormDialogComponent {
   readonly t = t;
+
+  /** refdata-i18n 孪生消费点（en 残留收口）：合同下拉 option 项目名按 locale 取
+   *  孪生值（渲染期读 locale signal 被追踪，setLocale 即重渲）。缺键回基列。 */
+  readonly twinOf = (
+    value: string | null | undefined,
+    i18n: Record<string, string> | null | undefined,
+  ): string => pickI18n(value, i18n, getLocale());
 
   // react 选项文案 1:1：编号 + 全角空格(U+3000) + 项目名。全角空格用码点构造——
   // 源码写原始字符会被 no-irregular-whitespace 拦（字符串字面量也不豁免）。
