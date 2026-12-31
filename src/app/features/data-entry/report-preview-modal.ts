@@ -52,9 +52,10 @@ import {
   assembleReport,
   flattenForDocx,
   resolveTemplateCode,
-  type OrgInfo,
   type PrintTemplateManifestItem,
 } from "./report-template-data";
+import { ORG_INFO, type OrgInfo } from "./org-info";
+import { localeSignal, type Locale } from "../../../i18n";
 import {
   SampleExtFieldsModalComponent,
   type ExtFieldDefLike,
@@ -138,6 +139,7 @@ async function assertPrintOk(res: Response): Promise<void> {
 async function renderPdfViaPrintService(opts: {
   basename: string;
   flat: Record<string, unknown>;
+  locale: string;
   isCancelled: () => boolean;
 }): Promise<Blob | null> {
   const manifestRes = await printFetch("/api/print/templates");
@@ -167,7 +169,9 @@ async function renderPdfViaPrintService(opts: {
 
   const renderRes = await printFetch("/api/print/render", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    // Accept-Language：print 侧按头选模板语种（四仓镜像批 2026-12-31，
+    // 正典=lab-nextjs v0.4.0-20261231；仅 render 步带，templates/schema 不带）
+    headers: { "Content-Type": "application/json", "Accept-Language": opts.locale },
     body: JSON.stringify({ templateCode, fields }),
   });
   await assertPrintOk(renderRes);
@@ -320,6 +324,11 @@ export class ReportPreviewModalComponent {
   readonly receipt = input.required<SampleReceipt>();
   readonly closed = output<void>();
 
+  // 语种面（四仓镜像批 2026-12-31）：报告预览的 AL 头与 ORG_INFO 机构名随 UI 语种；
+  // localeSignal() 读数进 constructor effect 依赖面（弹窗开着切语种 → 预览整链
+  // 重跑，对位 nextjs effect deps / vue watch 源 / react deps）。
+  private readonly locale = localeSignal();
+
   private readonly samplesApi = inject(SamplesService);
   private readonly recordsApi = inject(TestRecordsService);
   /** blob: URL 过 iframe [src] 绑定须经 sanitizer 信任（Angular 安全语义，react 无此环节）。 */
@@ -359,9 +368,10 @@ export class ReportPreviewModalComponent {
     effect(() => {
       const receipt = this.receipt();
       const open = this.open();
+      const locale = this.locale(); // 语种入依赖面：切语种触发整链重跑
       const token = ++this.runToken;
       if (open && receipt) {
-        void this.run(receipt, token);
+        void this.run(receipt, locale, token);
       }
       // blob URL 生命周期：effect 重跑（换单）或弹窗关闭时 revoke，
       // 防 blob 泄漏（下一次渲染会 createObjectURL 新 URL）
@@ -408,7 +418,11 @@ export class ReportPreviewModalComponent {
     win.print();
   }
 
-  private async run(receipt: SampleReceipt, token: number): Promise<void> {
+  private async run(
+    receipt: SampleReceipt,
+    locale: Locale,
+    token: number,
+  ): Promise<void> {
     const cancelled = (): boolean => token !== this.runToken;
     this.error.set(null);
     this.loading.set(true);
@@ -423,7 +437,9 @@ export class ReportPreviewModalComponent {
       }
       this.noTemplate.set(false);
       // 样品并发拉取；检测记录按样品归集（见 recordsOfSamples）。
-      // 机构信息：契约无 org-info 端点（GAP），org 恒 null，模板机构字段留空。
+      // per-locale 机构信息（四仓镜像批 2026-12-31）：契约无 org-info 端点——
+      // 本地常量随 UI 语种出对应译名，模板机构栏不再留空（见 org-info.ts 头注释）。
+      const org: OrgInfo = ORG_INFO[locale];
       const samples = await firstValueFrom(
         this.samplesApi
           .samplesListSamples({ receiptId: receipt.id, page: 1, pageSize: 100 })
@@ -435,7 +451,6 @@ export class ReportPreviewModalComponent {
       if (cancelled()) return;
       const records = await this.recordsOfSamples(samples.map((s) => s.id));
       if (cancelled()) return;
-      const org: OrgInfo | null = null;
 
       // 类别级扩展属性补录决策：当前类别若有 extFields 且首个样品未覆盖，
       // 弹窗先开；保存后再继续渲染。
@@ -464,6 +479,7 @@ export class ReportPreviewModalComponent {
         samples,
         records,
         org,
+        locale,
         receipt,
         isCancelled: cancelled,
       });
@@ -500,6 +516,7 @@ export class ReportPreviewModalComponent {
     samples,
     records,
     org,
+    locale,
     receipt: rcpt,
     isCancelled,
   }: {
@@ -507,6 +524,7 @@ export class ReportPreviewModalComponent {
     samples: Sample[];
     records: TestRecord[];
     org: OrgInfo | null;
+    locale: string;
     receipt: SampleReceipt;
     isCancelled: () => boolean;
   }): Promise<void> {
@@ -530,6 +548,7 @@ export class ReportPreviewModalComponent {
     const blob = await renderPdfViaPrintService({
       basename,
       flat: flat as Record<string, unknown>,
+      locale,
       isCancelled,
     });
     if (isCancelled() || !blob) return;
@@ -550,19 +569,21 @@ export class ReportPreviewModalComponent {
       );
       const updatedSamples: Sample[] = [{ ...target, ext: mergedExt }];
       const categoryCode = this.receipt().categoryCode;
+      const locale = this.locale();
       // 登记面外模板不重渲染（docx 退役，显式报错语义同 run()）。
       if (!registeredBasename(categoryCode)) {
         this.extModalOpen.set(false);
         this.noTemplate.set(true);
         return;
       }
-      // 重新拉一次该样品的 records（org 契约无端点，恒 null——见 run() 注释）。
+      // 重新拉一次该样品的 records；org 同样 per-locale（见 run() 注释）。
       const records = await this.recordsOfSamples(updatedSamples.map((s) => s.id));
       await this.renderPreview({
         categoryCode,
         samples: updatedSamples,
         records,
-        org: null,
+        org: ORG_INFO[locale],
+        locale,
         receipt: this.receipt(),
         isCancelled: (): boolean => false,
       });
